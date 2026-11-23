@@ -1639,9 +1639,12 @@
       const screening=document.querySelector('#scr-tbody tr[data-type="screening"]');
       const saved=screening?Object.fromEntries(['.dt-year','.dt-month','.dt-day','.scr-inp'].map(k=>[k,k==='.dt-year'?readYear(screening.querySelector(k)):screening.querySelector(k).value])):null;
       const v1=Object.fromEntries(['v1-uacr','v1-cvd','v1-planned'].map(id=>[id,document.getElementById(id).value]));
+      const drugs=[...document.querySelectorAll('#v1-drugs input:checked')].map(input=>input.value);
       await lookupScreening();if(!lockedBaseline)return;
       const target=document.querySelector('#scr-tbody tr[data-type="screening"]');if(saved)for(const [selector,value] of Object.entries(saved)){if(selector==='.dt-year')setYear(target.querySelector(selector),value);else target.querySelector(selector).value=value;}
       for(const [id,value] of Object.entries(v1))document.getElementById(id).value=value;
+      document.querySelectorAll('#v1-drugs input').forEach(input=>{input.checked=drugs.includes(input.value);});
+      document.getElementById('v1-drugs').hidden=v1['v1-planned']!=='yes';
       return calculateLinked(true);
     }
     function calculate() {
