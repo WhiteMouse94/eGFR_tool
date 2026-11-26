@@ -1400,7 +1400,7 @@
         document.getElementById('result-panel').classList.remove('single-point');
         document.getElementById('r-reference-label').textContent='筛选期 eGFR';
         const c=result.calculation,points=c.points||[],slope=c.state==='ready'?c.annualSlope:null;
-        document.getElementById('r-last-egfr').textContent=points.length?points[points.length-1].egfr.toFixed(1):'待核实';document.getElementById('r-slope').textContent=slope==null?'待核实':(Number(slope.toFixed(2))>0?'+':'')+Number(slope.toFixed(2)).toFixed(2);document.getElementById('r-r2').textContent=c.state==='ready'?c.r2.toFixed(3):'—';
+        document.getElementById('r-last-egfr').textContent=points.length?points[points.length-1].egfr.toFixed(2):'待核实';document.getElementById('r-slope').textContent=slope==null?'待核实':(Number(slope.toFixed(2))>0?'+':'')+Number(slope.toFixed(2)).toFixed(2);document.getElementById('r-r2').textContent=c.state==='ready'?c.r2.toFixed(3):'—';
         document.getElementById('verdict-reasons').textContent=result.conclusion.reasons?.length?'判定详情：'+result.conclusion.reasons.join('；')+'。':'';document.getElementById('verdict-title').textContent=result.conclusion.meetsRequirements?(result.conclusion.annualDecline>5?'符合':'不符合'):'数据不足';document.getElementById('verdict-title').style.color=!result.conclusion.meetsRequirements?'var(--yellow)':result.conclusion.annualDecline>5?'var(--green)':'var(--red)';document.getElementById('verdict-desc').textContent='';button.querySelector('span:first-child').textContent='回传审核中…';document.getElementById('verdict-icon').textContent='';
         const detail=document.getElementById('detail-card');detail.style.whiteSpace='pre-wrap';detail.textContent=result.narrative;
         if(c.state==='ready'&&points.length){const t0=Date.parse(points[0].date);renderChart(points.map(p=>(Date.parse(p.date)-t0)/YEAR_MS),points.map(p=>p.egfr),points.map(p=>p.date),c.annualSlope,c.intercept);}
@@ -1588,7 +1588,7 @@
         return {
           color: 'red', icon: '❗', rapid: annualDecline > PROTOCOL.rapidDecline,
           title: `${referenceLabel} eGFR 范围需核对`,
-          desc: `本工具复算的${referenceLabel} eGFR 为 ${referenceEgfr.toFixed(1)} mL/min/1.73m²，不在入选标准4的20至<90范围。请同时核对原始检验报告；该提示不替代筛选及 V3 中心实验室正式判定。`
+          desc: `本工具复算的${referenceLabel} eGFR 为 ${referenceEgfr.toFixed(2)} mL/min/1.73m²，不在入选标准4的20至<90范围。请同时核对原始检验报告；该提示不替代筛选及 V3 中心实验室正式判定。`
         };
       }
       if (annualDecline > PROTOCOL.rapidDecline) {
@@ -1733,7 +1733,7 @@
       const panel = document.getElementById('result-panel');
       panel.classList.add('single-point');
       document.getElementById('r-reference-label').textContent = '单点 eGFR';
-      document.getElementById('r-last-egfr').textContent = report.referenceEgfr.toFixed(1);
+      document.getElementById('r-last-egfr').textContent = report.referenceEgfr.toFixed(2);
       document.getElementById('r-slope').textContent = '—';
       document.getElementById('r-r2').textContent = '—';
       document.getElementById('verdict-title').textContent = '';
@@ -1750,7 +1750,7 @@
     function renderResults({ slope, annualDecline, referenceEgfr, r2, v, xs, ys, labels, intercept, twoPoint, shortSpan, prescreen, spanDays, included, excluded }) {
       document.getElementById('result-panel').classList.remove('single-point');
       document.getElementById('r-reference-label').textContent = prescreen ? '预筛末次 eGFR' : '筛选期 eGFR';
-      document.getElementById('r-last-egfr').textContent = referenceEgfr.toFixed(1);
+      document.getElementById('r-last-egfr').textContent = referenceEgfr.toFixed(2);
       const sEl = document.getElementById('r-slope');
       sEl.textContent = (Number(slope.toFixed(2))>0?'+':'') + Number(slope.toFixed(2)).toFixed(2);
       sEl.className = 'metric-value ' + (v.color === 'green' ? 'mv-green' : v.color === 'red' ? 'mv-red' : v.color === 'yellow' ? 'mv-yellow' : 'mv-teal');
@@ -1787,8 +1787,8 @@
       const ctx = document.getElementById('egfr-chart').getContext('2d');
       const xMin = Math.min(...xs), xMax = Math.max(...xs);
       const fitData = [
-        { x: labels[0], y: +(slope * xMin + intercept).toFixed(1) },
-        { x: labels[labels.length - 1], y: +(slope * xMax + intercept).toFixed(1) }
+        { x: labels[0], y: slope * xMin + intercept },
+        { x: labels[labels.length - 1], y: slope * xMax + intercept }
       ];
       chartInstance = new Chart(ctx, {
         data: {
@@ -1801,7 +1801,7 @@
             },
             {
               type: 'scatter', label: 'eGFR 实测值',
-              data: ys.map((y, i) => ({ x: labels[i], y: +y.toFixed(1) })),
+              data: ys.map((y, i) => ({ x: labels[i], y })),
               backgroundColor: '#60a5fa', pointRadius: 7, pointHoverRadius: 9,
               pointBorderColor: '#1e40af', pointBorderWidth: 1.5,
               parsing: false, order: 1
@@ -1817,7 +1817,7 @@
               backgroundColor: 'rgba(15,25,40,0.95)',
               titleColor: '#f0f6fd', bodyColor: '#94a3b8',
               borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
-              callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y} mL/min/1.73m²` }
+              callbacks: { label: c => `${c.dataset.label}: ${Number(c.parsed.y).toFixed(2)} mL/min/1.73m²` }
             }
           },
           scales: {
@@ -1862,7 +1862,7 @@
       if (r.singlePoint) {
         const point = r.included[0];
         const excludedNote = r.excluded.length ? `另有${r.excluded.length}个检测点已排除。` : '';
-        return `血肌酐${point.cr} μmol/L（${point.date || '日期未填写，按所填年龄计算'}），计算年龄${point.age.toFixed(2)}岁，${r.sex === 'M' ? '男' : '女'}。采用CKD-EPI 2009公式（非黑人分支）估算，eGFR为${point.egfr.toFixed(1)} mL/min/1.73m²。仅有1个合格取点，未计算年变化率，未评估CKD快速进展。${excludedNote}`;
+        return `血肌酐${point.cr} μmol/L（${point.date || '日期未填写，按所填年龄计算'}），计算年龄${point.age.toFixed(2)}岁，${r.sex === 'M' ? '男' : '女'}。采用CKD-EPI 2009公式（非黑人分支）估算，eGFR为${point.egfr.toFixed(2)} mL/min/1.73m²。仅有1个合格取点，未计算年变化率，未评估CKD快速进展。${excludedNote}`;
       }
       const values = r.included.map(p => `${p.cr}（${p.date}）`).join('；');
       const rate = Number(r.slope.toFixed(2));
