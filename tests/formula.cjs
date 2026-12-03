@@ -29,9 +29,9 @@ function run(rows){
 }
 for(const screening of [true,false]){
   const result=run([row(screening?'screening':'history','2026-08-25',150),row('history','2026-06-25',90),row('history','2026-07-25',110)]);
-  assert.ok(Number.isFinite(result.slope));assert.equal(result.shortSpan,true);
+  assert.equal(result.slope,null);assert.equal(result.r2,null);assert.equal(result.shortSpan,true);
   assert.equal(result.v.rapid,false);assert.equal(result.v.color,'yellow');
-  assert.match(result.v.desc,/结果仅为估算，不可作为证据/);
+  assert.match(result.v.desc,/无法计算/);
 }
 for(const [date,shortSpan] of [['2026-02-24',false],['2026-02-25',true],['2026-02-26',true]]){
   const result=run([row('history','2026-08-25',150),row('history',date,90),row('history','2026-05-01',110)]);

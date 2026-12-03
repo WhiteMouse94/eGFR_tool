@@ -1069,7 +1069,7 @@
 
   <section class="settings-section"><h3>使用说明</h3>
     <details open><summary>计算器用途与使用方式</summary><p>本工具供HRS-7535-307项目研究者、CRA和CRC计算eGFR年变化率，辅助评估CKD快速进展。</p><p><b>日常模式</b>用于日常评估；<b>V1审核模式</b>可查询试验参与者已认定的合格血肌酐值，结合补充的V1结果辅助进行筛选判定。</p></details>
-    <details open><summary>取点规则与结果含义</summary><p>eGFR单点计算仅需年龄、性别和血肌酐，换算单次eGFR，不评估快速进展。日常模式使用多个不同日期的合格肌酐点估算年变化率。</p><p>快速进展核查需至少<b>3个不同日期的合格血肌酐点</b>，最早至最晚检测日期的跨度须<b>超过6个月</b>。未满足条件时，结果仅作趋势估计，无法评估是否存在快速进展。急性肾损伤（AKI）、感染或显著影响肾功能的用药等非稳定状态下的检测值，应核实干扰因素后排除。</p><p>采用<b>CKD-EPI 2009公式</b>换算eGFR，并通过<b>普通最小二乘线性回归（OLS）</b>估算年变化率。<b>正值表示上升，负值表示下降</b>，单位为mL/min/1.73m²/年。在满足取点要求的前提下，<b>年变化率低于−5</b>时支持CKD快速进展。</p><p><b>R²反映数据与拟合直线的一致程度</b>。R²较低提示线性趋势对数据的解释有限，应核查偏离拟合线较远的检测点及可能的干扰因素，但不能仅因偏离拟合线而排除取点。</p><p>取点是否合格、是否存在干扰因素，以及快速进展的最终判定，需由研究者与项目组核实。本工具的计算结果仅供参考。</p></details>
+    <details open><summary>取点规则与结果含义</summary><p>eGFR单点计算仅需年龄、性别和血肌酐，换算单次eGFR，不评估快速进展。日常模式使用多个不同日期的合格肌酐点估算年变化率。</p><p>快速进展核查需至少<b>3个不同日期的合格血肌酐点</b>，最早至最晚检测日期的跨度须<b>超过6个月</b>。未满足条件时，年变化率无法计算，无法评估是否存在快速进展。急性肾损伤（AKI）、感染或显著影响肾功能的用药等非稳定状态下的检测值，应核实干扰因素后排除。</p><p>采用<b>CKD-EPI 2009公式</b>换算eGFR，并通过<b>普通最小二乘线性回归（OLS）</b>估算年变化率。<b>正值表示上升，负值表示下降</b>，单位为mL/min/1.73m²/年。在满足取点要求的前提下，<b>年变化率低于−5</b>时支持CKD快速进展。</p><p><b>R²反映数据与拟合直线的一致程度</b>。R²较低提示线性趋势对数据的解释有限，应核查偏离拟合线较远的检测点及可能的干扰因素，但不能仅因偏离拟合线而排除取点。</p><p>取点是否合格、是否存在干扰因素，以及快速进展的最终判定，需由研究者与项目组核实。本工具的计算结果仅供参考。</p></details>
     <details open><summary>采用的公式与算法</summary><p><b>血肌酐单位：</b>输入使用μmol/L，计算前除以88.4换成mg/dL。</p><p><b>CKD-EPI 2009肌酐公式：</b>采用不加黑人系数的分支。</p><div class="formula-text">eGFR = 141 × min(SCr/κ, 1)<sup>α</sup> × max(SCr/κ, 1)<sup>−1.209</sup> × 0.993<sup>年龄</sup> × 女性系数</div><p>SCr单位为mg/dL。男性κ=0.9、α=−0.411、女性系数=1；女性κ=0.7、α=−0.329、女性系数=1.018。eGFR单位为mL/min/1.73m²。历史年龄依据登记年龄及对应日期推算，生日不明确时属于估计。</p><p><b>普通最小二乘线性回归（OLS）：</b>以合格点检测日期为横轴、换算eGFR为纵轴，时间按365.25天折算一年。</p><div class="formula-text">年变化率 β = Σ[(t − 平均t) × (eGFR − 平均eGFR)] ÷ Σ[(t − 平均t)²]</div><p>R²只反映取点与直线的拟合程度，不是单独的入选门槛。观察跨度、取点合格性及干扰因素仍需核对。</p></details>
   </section></dialog>
 
@@ -1156,7 +1156,7 @@
         <tbody id="scr-tbody"></tbody>
       </table>
       <button class="add-btn" onclick="addRow()">＋ 添加历史记录点</button>
-      <details class="mode-description"><summary id="mode-help-title">日常模式说明</summary><div id="mode-help">日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，结果仅为估算，不可作为证据，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。</div></details>
+      <details class="mode-description"><summary id="mode-help-title">日常模式说明</summary><div id="mode-help">日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。</div></details>
     </div>
 
 <section class="card" id="v1-fields" hidden>
@@ -1236,7 +1236,7 @@
     let chartInstance = null;
     let isLight = true;
     let usageMode='free';
-    const MODE_HELP={"single": "填写年龄、性别和血肌酐即可计算单次 eGFR，采用CKD-EPI 2009公式（非黑人分支）。","free": "日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，结果仅为估算，不可作为证据，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。", "audit": "V1审核模式：查询试验参与者已认定的合格血肌酐值，填入筛选期血肌酐后自动判定。资格认定需要：至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未满足条件，结果仅为趋势估计，无法评估是否存在“快速进展”。若有额外数据可补充，最终判定结果将回传至项目组进行复核。"};
+    const MODE_HELP={"single": "填写年龄、性别和血肌酐即可计算单次 eGFR，采用CKD-EPI 2009公式（非黑人分支）。","free": "日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。", "audit": "V1审核模式：查询试验参与者已认定的合格血肌酐值，填入筛选期血肌酐后自动判定。资格认定需要：至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未满足条件，结果仅为趋势估计，无法评估是否存在“快速进展”。若有额外数据可补充，最终判定结果将回传至项目组进行复核。"};
     let lastReport = null;
 
     /* ── THEME ── */
@@ -1403,7 +1403,12 @@
         document.getElementById('r-last-egfr').textContent=points.length?points[points.length-1].egfr.toFixed(2):'待核实';document.getElementById('r-slope').textContent=slope==null?'待核实':(Number(slope.toFixed(2))>0?'+':'')+Number(slope.toFixed(2)).toFixed(2);document.getElementById('r-r2').textContent=c.state==='ready'?c.r2.toFixed(3):'—';
         document.getElementById('verdict-reasons').textContent=result.conclusion.reasons?.length?'判定详情：'+result.conclusion.reasons.join('；')+'。':'';document.getElementById('verdict-title').textContent=result.conclusion.meetsRequirements?(result.conclusion.annualDecline>5?'符合':'不符合'):'数据不足';document.getElementById('verdict-title').style.color=!result.conclusion.meetsRequirements?'var(--yellow)':result.conclusion.annualDecline>5?'var(--green)':'var(--red)';document.getElementById('verdict-desc').textContent='';button.querySelector('span:first-child').textContent='回传审核中…';document.getElementById('verdict-icon').textContent='';
         const detail=document.getElementById('detail-card');detail.style.whiteSpace='pre-wrap';detail.textContent=result.narrative;
-        if(c.state==='ready'&&points.length){const t0=Date.parse(points[0].date);renderChart(points.map(p=>(Date.parse(p.date)-t0)/YEAR_MS),points.map(p=>p.egfr),points.map(p=>p.date),c.annualSlope,c.intercept);}
+        const dates=points.map(p=>Date.parse(p.date??p.sourceDate)).filter(Number.isFinite).sort((a,b)=>a-b);
+        if(dates.length>1 && dates[0]>=subtractMonths(dates.at(-1),6)){
+          const days=Math.round((dates.at(-1)-dates[0])/86400000);
+          showUnavailableTrend(days);
+          document.getElementById('detail-card').textContent='跨度 '+days+' 天，eGFR年变化率无法计算。';
+        } else if(c.state==='ready'&&points.length){const t0=Date.parse(points[0].date);renderChart(points.map(p=>(Date.parse(p.date)-t0)/YEAR_MS),points.map(p=>p.egfr),points.map(p=>p.date),c.annualSlope,c.intercept);}
         document.getElementById('result-panel').style.display='block';if(submit)row.querySelectorAll('input,button').forEach(e=>e.disabled=true);hideError();
         if(!submit)return;
         let tries=0;const check=async()=>{if(lockedResult?.id!==result.id)return;try{const res=await fetch(calculatorApiPath('/result/'+result.id),{credentials:'same-origin',cache:'no-store'});const receipt=await res.json();if(receipt.delivery==='received'){const resultLink=document.getElementById('review-result-link');resultLink.href=(location.pathname.startsWith('/cra/portal/')?'/cra/portal':'/cra')+'/results#result-'+encodeURIComponent(result.id);resultLink.hidden=false;document.getElementById('v1-delivery').textContent='已回传项目组审核';document.getElementById('verdict-desc').textContent='';button.querySelector('span:first-child').textContent='已计算';document.getElementById('submit-review').textContent='已回传审核';return;}if(String(receipt.delivery).startsWith('rejected:')){document.getElementById('v1-delivery').textContent='回传待核查';document.getElementById('verdict-desc').textContent='本版判定已保存，回传需要核查：'+receipt.delivery.slice(9);button.querySelector('span:first-child').textContent='回传待核查';return;}}catch{}if(++tries>=20){document.getElementById('v1-delivery').textContent='已保存，等待回传项目组审核';document.getElementById('verdict-desc').textContent='本版判定已保存，回传暂未完成，系统将自动重试。';}setTimeout(check,tries<20?3000:15000);};setTimeout(check,1500);
@@ -1580,8 +1585,8 @@
       if (shortSpan) {
         return {
           color: 'yellow', icon: '⚠️', rapid: false,
-          title: '跨度未超过6个月 · 仅为估算，不可作为证据',
-          desc: `全部纳入点仅跨度 ${spanDays} 天。结果仅为估算，不可作为证据。短期波动可能被年化放大；无论数值是否大于5，均不能据此确认“eGFR 快速进展”。请补充跨度严格超过6个月的合格记录后重新核查。`
+          title: '跨度未超过6个月 · 无法计算',
+          desc: `全部纳入点仅跨度 ${spanDays} 天。年变化率无法计算。短期波动可能被年化放大；无论数值是否大于5，均不能据此确认“eGFR 快速进展”。请补充跨度严格超过6个月的合格记录后重新核查。`
         };
       }
       if (referenceEgfr < PROTOCOL.egfrMin || referenceEgfr >= PROTOCOL.egfrMax) {
@@ -1712,14 +1717,14 @@
       const ys = included.map(point => point.egfr);
       const labels = included.map(point => point.date);
       const referenceEgfr = referencePoint.egfr;
-      const { slope, intercept, r2 } = olsRegression(xs, ys);
-      const annualDecline = -slope;
       const twoPoint = included.length === 2;
       const spanDays = Math.round((included[included.length - 1].ts - included[0].ts) / 86400000);
       const firstDate = new Date(included[0].ts);
       const monthEnd = new Date(Date.UTC(firstDate.getUTCFullYear(), firstDate.getUTCMonth()+7, 0)).getUTCDate();
       const sixMonthBoundary = Date.UTC(firstDate.getUTCFullYear(), firstDate.getUTCMonth()+6, Math.min(firstDate.getUTCDate(), monthEnd));
       const shortSpan = included[included.length-1].ts <= sixMonthBoundary;
+      const { slope, intercept, r2 } = shortSpan ? { slope:null, intercept:null, r2:null } : olsRegression(xs, ys);
+      const annualDecline = shortSpan ? null : -slope;
       const v = protocolVerdict(annualDecline, referenceEgfr, r2, twoPoint, { shortSpan, prescreen, spanDays });
 
       usageEvent('calculate');
@@ -1747,10 +1752,27 @@
       document.querySelector('.calc-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function showUnavailableTrend(days) {
+      if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+      for (const id of ['r-slope','r-r2','verdict-title']) document.getElementById(id).textContent = '无法计算';
+      document.getElementById('verdict-card').className = 'metric-card verdict-card vc-yellow';
+      document.getElementById('verdict-icon').textContent = '⚠️';
+      document.getElementById('verdict-reasons').textContent = '';
+      document.getElementById('verdict-desc').textContent = '合格取点跨度须超过6个日历月。';
+      document.getElementById('chart-eq').textContent = '跨度 '+days+' 天，无法计算年变化率。';
+    }
+
     function renderResults({ slope, annualDecline, referenceEgfr, r2, v, xs, ys, labels, intercept, twoPoint, shortSpan, prescreen, spanDays, included, excluded }) {
       document.getElementById('result-panel').classList.remove('single-point');
       document.getElementById('r-reference-label').textContent = prescreen ? '预筛末次 eGFR' : '筛选期 eGFR';
       document.getElementById('r-last-egfr').textContent = referenceEgfr.toFixed(2);
+      if (shortSpan) {
+        showUnavailableTrend(spanDays);
+        document.getElementById('detail-card').textContent = clinicalNarrative(lastReport);
+        document.getElementById('result-panel').style.display = 'block';
+        document.querySelector('.calc-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
       const sEl = document.getElementById('r-slope');
       sEl.textContent = (Number(slope.toFixed(2))>0?'+':'') + Number(slope.toFixed(2)).toFixed(2);
       sEl.className = 'metric-value ' + (v.color === 'green' ? 'mv-green' : v.color === 'red' ? 'mv-red' : v.color === 'yellow' ? 'mv-yellow' : 'mv-teal');
@@ -1771,7 +1793,7 @@
       renderChart(xs, ys, labels, slope, intercept);
       const sStr = (slope >= 0 ? '+' : '') + slope.toFixed(2);
       document.getElementById('chart-eq').textContent =
-        `${shortSpan ? '结果仅为估算，不可作为证据。' : ''}eGFR 年变化率 ${sStr}（R² = ${r2.toFixed(3)}，跨度 ${spanDays} 天）`;
+        `${shortSpan ? '年变化率无法计算。' : ''}eGFR 年变化率 ${sStr}（R² = ${r2.toFixed(3)}，跨度 ${spanDays} 天）`;
 
       const detail = document.getElementById('detail-card');
       detail.style.whiteSpace = 'pre-wrap';
@@ -1865,6 +1887,7 @@
         return `血肌酐${point.cr} μmol/L（${point.date || '日期未填写，按所填年龄计算'}），计算年龄${point.age.toFixed(2)}岁，${r.sex === 'M' ? '男' : '女'}。采用CKD-EPI 2009公式（非黑人分支）估算，eGFR为${point.egfr.toFixed(2)} mL/min/1.73m²。仅有1个合格取点，未计算年变化率，未评估CKD快速进展。${excludedNote}`;
       }
       const values = r.included.map(p => `${p.cr}（${p.date}）`).join('；');
+      if (r.shortSpan) return '纳入血肌酐（μmol/L）：'+values+'。跨度 '+r.spanDays+' 天，eGFR年变化率无法计算，CKD快速进展无法评估。';
       const rate = Number(r.slope.toFixed(2));
       const enough = !r.shortSpan && new Set(r.included.map(p=>p.date)).size >= 3;
       const conclusion = enough ? (r.verdict.rapid ? '符合CKD快速进展。' : '不符合CKD快速进展。') : '当前数据不足，未证实存在CKD快速进展。';
