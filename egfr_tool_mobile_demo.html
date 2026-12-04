@@ -1349,7 +1349,7 @@
         const preserveAge=ageEdited&&(!lockedBaseline||lockedBaseline.screeningId==='CN'+digits);
         const enteredAge=document.getElementById('age').value;
         lockedBaseline=null;lockedResult=null;linkedRequestId=null;document.getElementById('review-result-link').hidden=true;document.querySelectorAll('#v1-fields input,#v1-fields select').forEach(e=>{e.disabled=false;if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?'unknown':'';});document.getElementById('v1-result').textContent='';document.getElementById('v1-drugs').hidden=true;lastReport=null;
-        document.getElementById('result-panel').style.display='none';document.getElementById('age').value=preserveAge?enteredAge:data.age;ageEdited=preserveAge;setSex(data.sex==='女'?'F':'M');
+        document.getElementById('result-panel').style.display='none';document.getElementById('age').value=preserveAge?enteredAge:(data.age??'');ageEdited=preserveAge;setSex(data.sex==='女'?'F':data.sex==='男'?'M':'');
         document.getElementById('scr-tbody').replaceChildren();rowId=0;addRow('screening');
         for(const point of data.rows){
           if(point.creatinine==null)continue;
@@ -1360,7 +1360,7 @@
           row.dataset.locked='true';row.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
         }
         lockedBaseline=data;document.getElementById('age').disabled=false;document.querySelectorAll('.demo-btns button[onclick^="fillDemo"]').forEach(b=>b.disabled=true);document.querySelector('.add-btn').disabled=false;document.querySelector('.add-btn').textContent='＋ 补充历史肌酐点';document.querySelector('.calc-btn').disabled=false;document.querySelector('.calc-btn span:first-child').textContent=usageMode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';
-        status.textContent='（'+data.initials+'）信息自动拉取完成，可补充未自动识别的数据点';status.style.color='var(--teal)';hideError();
+        status.textContent='（'+data.initials+'）已导入历史肌酐。'+(!data.age||!data.sex?'请补齐'+[!data.age?'年龄':'',!data.sex?'性别':''].filter(Boolean).join('和')+'后重算。':'可补充未自动识别的数据点。');status.style.color='var(--teal)';hideError();
       } catch(error) {status.textContent=error.message;status.style.color='var(--red)';if(lockedBaseline)document.querySelector('.calc-btn').disabled=true;}
       finally {button.disabled=false;}
     }
@@ -1385,6 +1385,7 @@
       if(document.getElementById('sid').value.trim()!==lockedBaseline.screeningId.slice(2))return showError('编号已变化，请重新查询');
       const age=Number(document.getElementById('age').value);
       if(!Number.isInteger(age)||age<18||age>120)return showError('请填写有效年龄（18–120岁）');
+      if(!['M','F'].includes(sex))return showError('请先补充性别');
       const row=document.querySelector('#scr-tbody tr[data-type="screening"]');
       const date=parseDateParts(readYear(row.querySelector('.dt-year')),row.querySelector('.dt-month').value,row.querySelector('.dt-day').value),cr=Number(row.querySelector('.scr-inp').value);
       if(!date||!Number.isFinite(cr)||cr<10||cr>2000)return showError('请补充筛选期日期和血肌酐值');
@@ -1399,7 +1400,7 @@
       linkedSubmitting=true;editables.forEach(e=>e.disabled=true);document.getElementById('lookup-btn').disabled=true;document.getElementById('sid').disabled=true;document.getElementById('mode-free').disabled=true;document.getElementById('mode-audit').disabled=true;document.getElementById('mode-single').disabled=true;document.getElementById('reset-top').disabled=true;
       button.disabled=true;button.querySelector('span:first-child').textContent='正在生成判定…';linkedRequestId??=crypto.randomUUID();
       try {
-        const response=await fetch(calculatorApiPath(submit?'/save':'/preview'),{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:linkedRequestId,...(lockedBaseline.manual?{inputMode:'manual',screeningId:lockedBaseline.screeningId,subjectRef:lockedBaseline.subjectRef,age,sex:sex==='F'?'女':'男'}:{subjectRef:lockedBaseline.subjectRef,baselineId:lockedBaseline.baselineId,baselineDigest:lockedBaseline.baselineDigest,...(ageEdited?{ageOverride:{age,referenceDate:date.toISOString().slice(0,10)}}:{})}),date:date.toISOString().slice(0,10),creatinine:cr,history,v1})});
+        const response=await fetch(calculatorApiPath(submit?'/save':'/preview'),{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:linkedRequestId,...(lockedBaseline.manual?{inputMode:'manual',screeningId:lockedBaseline.screeningId,subjectRef:lockedBaseline.subjectRef,age,sex:sex==='F'?'女':'男'}:{subjectRef:lockedBaseline.subjectRef,baselineId:lockedBaseline.baselineId,baselineDigest:lockedBaseline.baselineDigest,...(!lockedBaseline.sex?{sexSupplement:sex==='F'?'女':'男'}:{}),...(ageEdited||!lockedBaseline.age?{ageOverride:{age,referenceDate:date.toISOString().slice(0,10)}}:{})}),date:date.toISOString().slice(0,10),creatinine:cr,history,v1})});
         if(response.redirected||!response.headers.get('content-type')?.includes('application/json'))throw Error('登录已过期，请重新登录');
         const result=await response.json();if(!response.ok)throw Error(result.error||'未确认保存成功，请重试');usageEvent('calculate');if(submit)lockedResult=result;renderV1Decision(result.screening);document.getElementById('v1-delivery').textContent=submit?'正在回传项目组审核…':'尚未回传，可修改后重新计算';const send=document.getElementById('submit-review');send.hidden=true;send.disabled=submit;send.textContent=submit?'回传审核中…':'确认数据无误，锁定数据，回传项目组复核';
         document.getElementById('result-panel').classList.remove('single-point');
@@ -1435,7 +1436,8 @@
 
     /* ── SEX TOGGLE ── */
     function setSex(s) {
-      if (linkedSubmitting || lockedResult || lockedBaseline&&!lockedBaseline.manual) return;
+      if (linkedSubmitting || lockedResult || lockedBaseline&&!lockedBaseline.manual&&lockedBaseline.sex) return;
+      if(sex!==s&&lockedBaseline){linkedRequestId=null;invalidatePreview();}
       sex = s;
       document.getElementById('btn-male').classList.toggle('active', s === 'M');
       document.getElementById('btn-female').classList.toggle('active', s === 'F');
