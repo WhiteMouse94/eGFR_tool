@@ -1128,7 +1128,7 @@
       <div class="form-row">
         <div class="form-group">
           <label>当前/筛选时年龄（岁）</label>
-          <input type="number" id="age" min="18" max="100" />
+          <input type="number" id="age" min="18" max="100" oninput="editAge()" />
         </div>
         <div class="form-group">
           <label>性别</label>
@@ -1231,6 +1231,8 @@
     let pendingScreening='';
     let sex = 'M';
     let lockedBaseline = null;
+    let ageEdited = false;
+    function editAge(){if(lockedResult)return;ageEdited=usageMode==='audit';linkedRequestId=null;invalidatePreview();}
     let lockedResult = null;
     let linkedRequestId = null;
     let chartInstance = null;
@@ -1251,7 +1253,7 @@
       const body=JSON.stringify({id:crypto.randomUUID(),visitor,event,mode:usageMode,page:location.pathname.startsWith('/cra/')?'calculator':'entry'});
       navigator.sendBeacon(portalOrigin()+'/cra/portal/visit',body);}catch{}
     }
-    function setUsageMode(mode,record=true){const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=mode!=='audit'||!localPreview;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';document.getElementById('v1-fields').hidden=mode!=='audit';document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));if(!lockedResult)document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'日常模式':'V1审核模式')+'说明';document.getElementById('mode-help').closest('details').open=false;document.getElementById('screening-lookup-row').hidden=mode!=='audit';document.getElementById('mode-free').setAttribute('aria-pressed',String(mode==='free'));document.getElementById('mode-audit').setAttribute('aria-pressed',String(mode==='audit'));if(record&&changed)usageEvent('mode');}
+    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=mode!=='audit'||!localPreview;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';document.getElementById('v1-fields').hidden=mode!=='audit';document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));if(!lockedResult)document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'日常模式':'V1审核模式')+'说明';document.getElementById('mode-help').closest('details').open=false;document.getElementById('screening-lookup-row').hidden=mode!=='audit';document.getElementById('mode-free').setAttribute('aria-pressed',String(mode==='free'));document.getElementById('mode-audit').setAttribute('aria-pressed',String(mode==='audit'));if(record&&changed)usageEvent('mode');}
     function switchLocalMode(mode){
       if(lockedBaseline||lockedResult){if(!confirm('切换模式将清空当前页面取点；服务器已保存结果仍保留。'))return;resetAll();}
       setUsageMode(mode);lastReport=null;document.getElementById('result-panel').style.display='none';hideError();
@@ -1343,8 +1345,11 @@
         if(data.screeningId!=='CN'+digits)throw Error('返回的筛选号不匹配');
         if(data.manual===true){enableManualEntry(digits,data);return;}
         if(data.locked!==true)throw Error('返回的取点状态无效，请重新查询');
+        if(document.getElementById('sid').value.trim()!==digits)return;
+        const preserveAge=ageEdited&&(!lockedBaseline||lockedBaseline.screeningId==='CN'+digits);
+        const enteredAge=document.getElementById('age').value;
         lockedBaseline=null;lockedResult=null;linkedRequestId=null;document.getElementById('review-result-link').hidden=true;document.querySelectorAll('#v1-fields input,#v1-fields select').forEach(e=>{e.disabled=false;if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?'unknown':'';});document.getElementById('v1-result').textContent='';document.getElementById('v1-drugs').hidden=true;lastReport=null;
-        document.getElementById('result-panel').style.display='none';document.getElementById('age').value=data.age;setSex(data.sex==='女'?'F':'M');
+        document.getElementById('result-panel').style.display='none';document.getElementById('age').value=preserveAge?enteredAge:data.age;ageEdited=preserveAge;setSex(data.sex==='女'?'F':'M');
         document.getElementById('scr-tbody').replaceChildren();rowId=0;addRow('screening');
         for(const point of data.rows){
           if(point.creatinine==null)continue;
@@ -1354,7 +1359,7 @@
           const select=row.querySelector('.quality-select');if(!point.included){const option=new Option(point.ruleExcluded?'直接eGFR·不纳入':point.exclusionReason||'人工排除','locked-excluded');select.add(option);select.value='locked-excluded';}
           row.dataset.locked='true';row.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
         }
-        lockedBaseline=data;document.getElementById('age').disabled=true;document.querySelectorAll('.demo-btns button[onclick^="fillDemo"]').forEach(b=>b.disabled=true);document.querySelector('.add-btn').disabled=false;document.querySelector('.add-btn').textContent='＋ 补充历史肌酐点';document.querySelector('.calc-btn').disabled=false;document.querySelector('.calc-btn span:first-child').textContent=usageMode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';
+        lockedBaseline=data;document.getElementById('age').disabled=false;document.querySelectorAll('.demo-btns button[onclick^="fillDemo"]').forEach(b=>b.disabled=true);document.querySelector('.add-btn').disabled=false;document.querySelector('.add-btn').textContent='＋ 补充历史肌酐点';document.querySelector('.calc-btn').disabled=false;document.querySelector('.calc-btn span:first-child').textContent=usageMode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';
         status.textContent='（'+data.initials+'）信息自动拉取完成，可补充未自动识别的数据点';status.style.color='var(--teal)';hideError();
       } catch(error) {status.textContent=error.message;status.style.color='var(--red)';if(lockedBaseline)document.querySelector('.calc-btn').disabled=true;}
       finally {button.disabled=false;}
@@ -1379,7 +1384,7 @@
       if(lockedResult)return showToast('本版判定已锁定；更正请重新查询并生成新版本');
       if(document.getElementById('sid').value.trim()!==lockedBaseline.screeningId.slice(2))return showError('编号已变化，请重新查询');
       const age=Number(document.getElementById('age').value);
-      if(lockedBaseline.manual&&(!Number.isInteger(age)||age<18||age>120))return showError('请填写有效年龄（18–120岁）');
+      if(!Number.isInteger(age)||age<18||age>120)return showError('请填写有效年龄（18–120岁）');
       const row=document.querySelector('#scr-tbody tr[data-type="screening"]');
       const date=parseDateParts(readYear(row.querySelector('.dt-year')),row.querySelector('.dt-month').value,row.querySelector('.dt-day').value),cr=Number(row.querySelector('.scr-inp').value);
       if(!date||!Number.isFinite(cr)||cr<10||cr>2000)return showError('请补充筛选期日期和血肌酐值');
@@ -1394,7 +1399,7 @@
       linkedSubmitting=true;editables.forEach(e=>e.disabled=true);document.getElementById('lookup-btn').disabled=true;document.getElementById('sid').disabled=true;document.getElementById('mode-free').disabled=true;document.getElementById('mode-audit').disabled=true;document.getElementById('mode-single').disabled=true;document.getElementById('reset-top').disabled=true;
       button.disabled=true;button.querySelector('span:first-child').textContent='正在生成判定…';linkedRequestId??=crypto.randomUUID();
       try {
-        const response=await fetch(calculatorApiPath(submit?'/save':'/preview'),{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:linkedRequestId,...(lockedBaseline.manual?{inputMode:'manual',screeningId:lockedBaseline.screeningId,subjectRef:lockedBaseline.subjectRef,age,sex:sex==='F'?'女':'男'}:{subjectRef:lockedBaseline.subjectRef,baselineId:lockedBaseline.baselineId,baselineDigest:lockedBaseline.baselineDigest}),date:date.toISOString().slice(0,10),creatinine:cr,history,v1})});
+        const response=await fetch(calculatorApiPath(submit?'/save':'/preview'),{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:linkedRequestId,...(lockedBaseline.manual?{inputMode:'manual',screeningId:lockedBaseline.screeningId,subjectRef:lockedBaseline.subjectRef,age,sex:sex==='F'?'女':'男'}:{subjectRef:lockedBaseline.subjectRef,baselineId:lockedBaseline.baselineId,baselineDigest:lockedBaseline.baselineDigest,...(ageEdited?{ageOverride:{age,referenceDate:date.toISOString().slice(0,10)}}:{})}),date:date.toISOString().slice(0,10),creatinine:cr,history,v1})});
         if(response.redirected||!response.headers.get('content-type')?.includes('application/json'))throw Error('登录已过期，请重新登录');
         const result=await response.json();if(!response.ok)throw Error(result.error||'未确认保存成功，请重试');usageEvent('calculate');if(submit)lockedResult=result;renderV1Decision(result.screening);document.getElementById('v1-delivery').textContent=submit?'正在回传项目组审核…':'尚未回传，可修改后重新计算';const send=document.getElementById('submit-review');send.hidden=true;send.disabled=submit;send.textContent=submit?'回传审核中…':'确认数据无误，锁定数据，回传项目组复核';
         document.getElementById('result-panel').classList.remove('single-point');
@@ -1925,7 +1930,7 @@
     function editCurrentData(){
       if(document.getElementById('reset-top').disabled)return;
       if(lockedResult){
-        lockedResult=null;linkedRequestId=null;
+        lockedResult=null;linkedRequestId=null;document.getElementById('age').disabled=false;
         document.querySelectorAll('#v1-fields input,#v1-fields select,#scr-tbody tr[data-type="screening"] input,#scr-tbody tr[data-type="screening"] button,#scr-tbody tr[data-supplemental="true"] input,#scr-tbody tr[data-supplemental="true"] select,#scr-tbody tr[data-supplemental="true"] button,.add-btn').forEach(e=>e.disabled=false);
         document.querySelector('.calc-btn').disabled=false;document.querySelector('.calc-btn span:first-child').textContent=usageMode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';
         document.getElementById('review-result-link').hidden=true;
@@ -1936,6 +1941,7 @@
     }
 
     function resetAll() {
+      ageEdited=false;
       lockedBaseline=null;lockedResult=null;linkedRequestId=null;document.querySelector('.add-btn').textContent='＋ 添加历史记录点';document.getElementById('age').disabled=false;document.getElementById('import-status').textContent='';document.querySelectorAll('.add-btn,.calc-btn,.demo-btns button[onclick^="fillDemo"]').forEach(b=>b.disabled=false);
       document.getElementById('single-age').value='';document.getElementById('single-sex').value='M';document.getElementById('single-cr').value='';
       document.getElementById('sid').value = '';
