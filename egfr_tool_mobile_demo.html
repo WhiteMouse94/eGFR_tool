@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>eGFR 快速进展核查工具 | RENEW-CKD HRS-7535-307</title>
   <meta name="description" content="HRS-7535-307 eGFR与年变化率计算器：单点用CKD-EPI 2009换算eGFR，多点用OLS估算年变化率并辅助核查快速进展。" />
-  <script src="vendor/chart.umd.min.js"></script>
   <style>
     *,
     *::before,
@@ -87,8 +86,6 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
     }
 
     body.light .hdr {
@@ -218,7 +215,6 @@
       border-radius: 16px;
       padding: 18px 16px;
       margin: 12px 16px 0;
-      backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
     }
 
@@ -647,7 +643,6 @@
       border-radius: 14px;
       padding: 12px 8px;
       text-align: center;
-      backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
     }
 
@@ -739,7 +734,6 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      backdrop-filter: blur(12px);
       box-shadow: var(--shadow);
     }
 
@@ -1008,7 +1002,6 @@
 #scr-history>.card-title{flex-wrap:nowrap;white-space:nowrap;margin-bottom:6px}
 .point-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
 #point-tools button{font-size:13px;min-height:36px;padding:6px 9px}
-#point-context{display:block;margin:0 0 6px;font-size:12px;color:var(--text-2);overflow-wrap:anywhere}
 @media(max-width:359px){#point-tools button{font-size:12px;padding-inline:6px}#scr-history>.card-title{font-size:13px;gap:4px}}
 #point-dialog{box-sizing:border-box;position:fixed;margin:auto;border:1px solid var(--border);border-radius:16px;padding:0;width:min(460px,94vw);max-height:88dvh;background:var(--bg-input);color:var(--text-1);font:inherit;overscroll-behavior:contain}
 #point-dialog::backdrop{background:rgba(13,30,46,.5)}
@@ -1044,7 +1037,6 @@
 #point-content .code{padding:14px 8px;background:var(--teal-dim);border-radius:10px;letter-spacing:0;font-size:clamp(14px,4.1vw,19px)}
 .page .top-tools #identity-open{font-size:13px;padding:0 7px;color:var(--teal);font-weight:600}
 .page .top-tools #settings-open{min-width:32px;padding:0 5px}
-#point-context:empty{display:none}
 .page #store-points{border-color:transparent;background:var(--teal);color:var(--bg-input)}
 .page #my-points{background:var(--bg-input);color:var(--text-2)}
 @media(max-width:389px){.page .top-tools #identity-open,.page .top-tools #published-results{font-size:12px;padding-inline:4px}}
@@ -1109,7 +1101,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
  #save-draft{font-size:12px;padding:6px}
 }
 .page .form-group label,.page .scr-table th{font-size:13px}
-.page #import-status{font-weight:500;font-size:12px;letter-spacing:0;color:var(--text-2);margin-left:auto}
+.page #import-status{font-weight:600;font-size:13px;letter-spacing:0;color:var(--text-2);margin-left:auto}
 .mini{font:inherit;font-weight:600;padding:8px;border-radius:8px;color:var(--teal);background:var(--teal-dim);border:1px solid var(--border);white-space:nowrap;cursor:pointer}
 .page #scr-tbody .del-btn:disabled{visibility:hidden}
 .page .date-triple{flex-wrap:nowrap}
@@ -1187,7 +1179,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 .page #scr-tbody .center{align-self:center}
 .page #scr-tbody [data-status]:not([data-status="included"]) .row-note{display:block;font-size:12px;color:var(--yellow)}
 .page #scr-history .add-btn{min-height:46px}
-.page #scr-tbody .next-point-cell{display:none;grid-column:1/-1;align-items:center;justify-content:flex-end;gap:12px;font-size:12px;color:var(--text-3)}
+.page #scr-tbody .next-point-cell{display:none;grid-column:1/-1;align-items:center;justify-content:flex-end}
 .page #scr-tbody tr:is(:has(.scr-inp:focus,.next-point:focus),.hold-next) .next-point-cell{display:flex}
 .page #scr-tbody .next-point-cell .next-point{width:auto!important;min-height:44px;height:44px;padding:0 20px;background:var(--teal-dim);border:1px solid var(--border-focus);color:var(--teal);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:425px){
@@ -1274,7 +1266,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     <!-- Subject Info -->
     <div class="card" id="subject-info">
-      <div class="card-title">参与者信息 <span id="import-status" role="status" style="font-size:12px"></span><button type="button" id="restore-draft" hidden>恢复手动保存</button></div>
+      <div class="card-title">参与者信息 <span id="import-status" role="status"></span><button type="button" id="restore-draft" hidden>恢复手动保存</button></div>
       <div class="form-row" id="screening-lookup-row" hidden>
         <div class="form-group" style="flex:2">
           <label for="sid" id="sid-label">筛选号或姓名缩写（选填）</label>
@@ -1289,7 +1281,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       <div class="form-row">
         <div class="form-group">
           <label for="age">当前年龄</label>
-          <input type="number" id="age" min="18" max="100" oninput="editAge()" />
+          <input type="number" id="age" min="18" max="100" oninput="editAge(event)" />
         </div>
         <div class="form-group">
           <label>性别</label>
@@ -1306,12 +1298,10 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       <div class="card-title">血肌酐历史记录
         <span class="point-tools" id="point-tools"><button id="my-points" type="button" class="mini">我的记录</button><button id="store-points" type="button" class="mini">保存到云端</button></span>
       </div>
-      <small id="point-context"></small>
       <span id="draft-tools" hidden>
         <span id="draft-status" role="status" aria-live="polite"></span>
         <button type="button" id="save-draft" class="mini" hidden>重试</button>
       </span>
-      <p hidden id="point-supplement-hint" style="margin:0 0 12px;color:var(--text-2);font-size:12px;line-height:1.6">预筛导入值可修改或删除，也可补录。修改仅用于本次核查，原记录保留。</p>
       <table class="scr-table">
         <thead>
           <tr>
@@ -1377,7 +1367,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       <!-- Chart -->
       <div class="card chart-card">
         <div class="card-title">合格取点与 eGFR 拟合趋势</div>
-        <div class="chart-wrap"><canvas id="egfr-chart"></canvas></div>
+        <div class="chart-wrap"><span id="chart-progress" style="position:absolute;inset:42% 0 auto;text-align:center;color:var(--text-2);font-size:13px" hidden></span><canvas id="egfr-chart"></canvas></div>
         <div class="chart-eq" id="chart-eq"></div>
       </div>
 
@@ -1413,7 +1403,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     let sex = '';
     let lockedBaseline = null;
     let ageEdited = false;
-    function editAge(){ageEdited=usageMode==='audit';linkedRequestId=null;invalidatePreview();}
+    function editAge(event){ageEdited=usageMode==='audit';linkedRequestId=null;invalidatePreview(event);}
 
     let linkedRequestId = null;
     let chartInstance = null;
@@ -1434,7 +1424,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       const body=JSON.stringify({id:crypto.randomUUID(),visitor,event,mode:usageMode,page:location.pathname.startsWith('/cra/')?'calculator':'entry'});
       navigator.sendBeacon(portalOrigin()+'/cra/portal/visit',body);}catch{}
     }
-    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';resetV1Position();document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('screening-lookup-row').hidden=mode==='single';by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('leave-v1').hidden=mode!=='audit';by('sid-label').textContent=mode==='audit'?'V1 筛选号 · '+(subject?.screeningId||''):'筛选号或姓名缩写（选填）';by('lookup-btn').textContent='查询/导入';if(record&&changed)usageEvent('mode');}
+    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';resetV1Position();document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('screening-lookup-row').hidden=mode==='single';by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('leave-v1').hidden=mode!=='audit';by('sid-label').hidden=mode==='audit';by('sid-label').textContent=mode==='audit'?'筛选号':'筛选号或姓名缩写（选填）';by('lookup-btn').textContent='查询/导入';if(record&&changed)usageEvent('mode');}
 
     function setupControls(){
       let theme='light';try{theme=localStorage.getItem('hrs307-display-mode')||'light';}catch{}setTheme(theme!=='dark');
@@ -1563,7 +1553,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       ${isScr ? '<span class="scr-badge screening">筛选期</span>' : `<button type="button" class="del-btn" onclick="delRow(${id})">删除</button>`}
       <span class="row-note"></span>
     </td>
-    <td class="next-point-cell"><span>空格或回车换行</span><button type="button" class="next-point" onpointerdown="event.preventDefault()" onclick="nextPoint(this.closest('tr').querySelector('.scr-inp'))">下一行 ↓</button></td>`;
+    <td class="next-point-cell"><button type="button" class="next-point" onpointerdown="event.preventDefault()" onclick="nextPoint(this.closest('tr').querySelector('.scr-inp'))">下一行 ↓</button></td>`;
       if (isScr) tbody.insertBefore(tr, tbody.firstChild);
       else tbody.appendChild(tr);
       if(lockedBaseline&&type==='history'){linkedRequestId=null;tr.dataset.supplemental='true';tr.querySelector('.scr-inp').title='补充历史肌酐，提交后同步至项目组';}
@@ -1870,6 +1860,8 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     /* ── RENDER ── */
     function renderSingleResult(report) {
+      chartSequence++;
+      chartSequence++;
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
       const panel = document.getElementById('result-panel');
       panel.classList.add('single-point');
@@ -1941,9 +1933,48 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     }
 
     /* ── CHART ── */
-    function renderChart(xs, ys, labels, slope, intercept) {
+    let chartRequest=null,chartSequence=0;
+    async function loadTrendChart(){
+      const {chartUrl,chartHash}=document.documentElement.dataset;
+      if(chartUrl&&chartHash){
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1600);
+        try{
+          const response=await fetch(chartUrl,{credentials:'omit',cache:'force-cache',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+          if(!response.ok)throw Error();
+          const bytes=await response.arrayBuffer();
+          const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+          if(Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==chartHash)throw Error();
+          const script=document.createElement('script');
+          script.textContent=new TextDecoder().decode(bytes);document.head.append(script);
+          if(window.Chart)return;
+        }catch{
+          // Use the same-origin release if the pinned public library is unavailable.
+        }finally{clearTimeout(timer)}
+      }
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=location.pathname.startsWith('/cra/')?location.pathname.replace(/\/?$/,'/')+'vendor/chart.umd.min.js':'vendor/chart.umd.min.js';
+        script.onload=()=>window.Chart?resolve():reject(Error());
+        script.onerror=reject;document.head.append(script);
+      });
+    }
+    async function renderChart(xs, ys, labels, slope, intercept) {
+      const token=++chartSequence;
+      const canvas=document.getElementById('egfr-chart');
+      const message=document.getElementById('chart-progress');
+      if(!window.Chart){
+        message.hidden=false;message.textContent='图表加载中…';
+        try{await (chartRequest??=loadTrendChart())}
+        catch{
+          chartRequest=null;
+          if(token===chartSequence)message.textContent='图表暂不可用';
+          return;
+        }
+      }
+      if(token!==chartSequence)return;
+      message.hidden=true;
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
-      const ctx = document.getElementById('egfr-chart').getContext('2d');
+      const ctx = canvas.getContext('2d');
       const xMin = Math.min(...xs), xMax = Math.max(...xs);
       const fitData = [
         { x: labels[0], y: slope * xMin + intercept },
@@ -1968,7 +1999,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
           ]
         },
         options: {
-          responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+          responsive: true, maintainAspectRatio: false, animation: false,
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 14 } },
@@ -2129,7 +2160,8 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
   </script>
   <script>
 const by=id=>document.getElementById(id), one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const stamp=s=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
+const timeFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const stamp=s=>timeFormat.format(new Date(s));
 const versionStamp=s=>stamp(s).slice(2).replaceAll('-','/');
 const field=(r,k)=>r.querySelector('.'+k);
 const calcButton=()=>one('.calc-wrap .calc-btn');
@@ -2138,7 +2170,11 @@ let subject=null,activePreview=null,shownSubmission=null,changing=false,serial=0
 let linkedSubmitting=false,unsaved=false,conflict=false,entryScope='',draftBase=null;
 const onPortal=location.pathname.startsWith('/cra/portal/');
 const publicQR=!location.pathname.startsWith('/cra/');
-function info(text){by('import-status').textContent=text}
+function info(text){
+ const identity=subject?.initials||currentGroup?.initials||(!subject&&currentGroup?.label!==currentGroup?.screeningId?currentGroup?.label:'');
+ const value=[identity,text].filter(Boolean).join(' · ');
+ if(by('import-status').textContent!==value)by('import-status').textContent=value;
+}
 function address(){
  const url=new URL(location.href);url.search='';
  if(subject)url.searchParams.set('sid',subject.sid);
@@ -2214,9 +2250,9 @@ function importEdits(verify=false){
  return all('#scr-tbody tr[data-import-index]').map(row=>readImportEdit(row,verify)).filter(Boolean);
 }
 function updateImportNotes(){
- const box=by('import-notes'),hint=by('point-supplement-hint');
- box.replaceChildren();hint.hidden=!subject||!!subject.manual;
- if(hint.hidden)return;
+ const box=by('import-notes');
+ box.replaceChildren();
+ if(!subject||subject.manual)return;
  function line(text,restore){
   const wrap=el('div','','change-line',box);
   el('span',text,'',wrap);
@@ -2280,6 +2316,7 @@ function draftTools(){
  draftStatus('');
 }
 function discardDraft(){
+ cancelPending();
  try{
   localStorage.removeItem(key());
   unsaved=false;conflict=false;return true;
@@ -2291,8 +2328,18 @@ function saveFailed(msg){
  if(first)showToast(msg);
  return false;
 }
-// Each keystroke is committed synchronously. Keep one separate manual checkpoint per V1 case.
+// Coalesce typing. Navigation, version changes and explicit saves still flush synchronously.
+let draftTimer=0,noteFrame=0;
+function scheduleDraft(){
+ clearTimeout(draftTimer);
+ draftTimer=setTimeout(()=>keep(),180);
+}
+function cancelPending(){
+ clearTimeout(draftTimer);draftTimer=0;
+ cancelAnimationFrame(noteFrame);noteFrame=0;
+}
 function keep(manual=false){
+ clearTimeout(draftTimer);draftTimer=0;
  if(publicQR||usageMode==='single')return true;
  if(!manual&&!unsaved)return true;
  if(changing||!entryScope||(usageMode==='audit'&&!subject))return false;
@@ -2313,10 +2360,10 @@ function keep(manual=false){
   return saveFailed('草稿未保存，请勿退出，检查浏览器存储后重试');
  }
  conflict=false;unsaved=false;edited=true;
- draftStatus('本机草稿 '+stamp(record.at).slice(-5));
+ if(!by('draft-tools').hidden)draftStatus('');
  if(subject){
-  try{localStorage.setItem(key('last'),subject.sid)}catch{}
-  updateRestore();
+  try{if(localStorage.getItem(key('last'))!==subject.sid)localStorage.setItem(key('last'),subject.sid)}catch{}
+  updateRestore(record);
  }
  return true;
 }
@@ -2332,22 +2379,27 @@ function flushDraft(){
  showToast('本机草稿尚未保存，请核对后点「重试」');
  return false;
 }
-function invalidatePreview(){
+function invalidatePreview(event){
  if(publicQR){
-  lastReport=null;by('result-panel').style.display='none';hideDecision();return;
+  if(lastReport){chartSequence++;lastReport=null;by('result-panel').style.display='none';hideDecision()}
+  return;
  }
  if(changing||!entryScope||linkedSubmitting||!prepareEdit())return;
+ if(activePreview||shownSubmission||lastReport)chartSequence++;
  edited=true;unsaved=true;linkedRequestId=null;activePreview=null;lastReport=null;
  by('result-panel').style.display='none';by('submit-review').hidden=true;
  if(subject){
   if(!by('v1-next').hidden)resetV1Position();
-  shownSubmission=null;calcButton().parentElement.hidden=false;info('修改未提交');updateImportNotes()
+  shownSubmission=null;calcButton().parentElement.hidden=false;info('未提交');
+  if(!event){cancelAnimationFrame(noteFrame);noteFrame=0;updateImportNotes()}
+  else if(!noteFrame&&(event.target.id==='age'||event.target.closest('[data-import-index]'))){
+   noteFrame=requestAnimationFrame(()=>{noteFrame=0;updateImportNotes()});
+  }
  }
- keep();
+ if(event)scheduleDraft();else keep();
 }
 
-function updateRestore(){
- const stored=subject&&draft();
+function updateRestore(stored=subject&&draft()){
  by('restore-draft').hidden=!stored?.manual||stored.ref!==(subject.subjectRef||null)||JSON.stringify(stored.data)===JSON.stringify(stored.manual.data);
 }
 function prepareEdit(){
@@ -2362,12 +2414,12 @@ function prepareEdit(){
  return true;
 }
 function clearDisplay(){
- feedback();
+ cancelPending();chartSequence++;feedback();
  unsaved=false;conflict=false;shownSubmission=null;activePreview=null;onlySubmitted=false;
  setEntryEnabled(true);
  by('result-panel').style.display='none';by('v1-decision').hidden=true;by('submit-review').hidden=true;
  one('.chart-card').hidden=false;one('.reset-btn').hidden=true;
- by('point-supplement-hint').hidden=true;by('import-notes').replaceChildren();
+ by('import-notes').replaceChildren();
  by('review-sid').value='';hideDecision();resetV1Position();
  by('age').disabled=false;one('.add-btn').disabled=false;
  all('#v1-fields input,#v1-fields select').forEach(el=>el.disabled=false);
@@ -2406,9 +2458,9 @@ function restore(record,saved=null,explicit=false){
   updateImportNotes();
   one('.add-btn').hidden=false;
   calcButton().querySelector('span').textContent=subject?'计算并预览':'计算';
-  edited=!!saved;info(subject?(saved?'草稿未提交':base?'已导入项目组取点':'人工补录'):'');
+  edited=!!saved;info(subject?(saved?'草稿':base?'项目组版':'手工录入'):currentGroup?'我的记录':'');
   if(record&&!saved){
-   info('提交于 '+versionStamp(record.savedAt));
+   info('已提交');
    if(!changed&&record.report?.screening){
     shownSubmission=record;
     displayReport(record.report,record);
@@ -2517,10 +2569,9 @@ async function pickSource(source,ticket){
   if(subject){subject=null;setUsageMode('free')}
   loadDaily(group);
   if(screeningId)setQuery(screeningId.slice(2));
-  const text='已导入 '+group.label+' · 我的记录 · '+sourceDate(source);
   if(source.suggested&&screeningId&&group.points.length){
-   feedback(text,'核对并导入预筛取点',()=>openTarget(group,screeningId.slice(2)));
-  }else feedback(text);
+   feedback('','核对并导入预筛取点',()=>openTarget(group,screeningId.slice(2)));
+  }
  };
  if(source.chosen){
   if((subject?draft('free'):hasTypedPoints()||by('age').value)&&!confirm('打开所选版本将替换当前日常草稿，继续吗？'))return;
@@ -2535,7 +2586,7 @@ async function pickSource(source,ticket){
  open();
 }
 function loadDaily(group){
- setQuery('');
+ setQuery((group.screeningId||group.target?.screeningId||'').slice(2));
  const screening=group.points.find(p=>p.kind==='screening');
  restore(null,{group:pointer(group),data:{age:group.age,sex:group.sex,...screening,history:group.points.filter(p=>p.kind==='history')},at:group.savedAt});
  invalidatePreview();
@@ -2631,8 +2682,8 @@ function offerNew(label,manual=false){
   const saved=await library(typed?'save':'register',{...person,...(typed?collectPoints():{})});
   setQuery('');currentGroup=pointer(saved);
   updatePointTools();invalidatePreview();panel.close();
-  feedback('已新建 '+person.label+(typed?' · 已保存肌酐':' · 待录入肌酐'));
-  info('');by('age').focus();
+  if(person.screeningId)setQuery(person.screeningId.slice(2));
+  info(typed?'已保存':'已新建');by('age').focus();
  },'primary-point');
  if(manual)act('直接进入手工核查',async()=>{panel.close();setQuery(label.slice(2));await lookupScreening()});
  act('取消',()=>panel.close());
@@ -2673,10 +2724,7 @@ async function lookupScreening(explicit=false,selected=null,source=null){
   if(source?.kind==='project')restore(null,null,!!saved);
   else if(saved&&!explicit)resume(saved);else restore(fresh.current,null,explicit);
   if(selected){await showImport(selected);return}
-  const text=fresh.screeningId+(fresh.initials?' · '+fresh.initials:'');
-  const note=text+(source&&!source.missing?' · '+sourceDate(source):'');
-  if(carry)feedback(note+' 当前日常取点仍保存在本机。','核对并导入日常取点',()=>showImport(carry));
-  else feedback(note);
+  if(carry)feedback('','核对并导入日常取点',()=>showImport(carry));
  }catch(e){
   if(ticket===serial){info('查询未完成');showError(e.message);if(panel.open)pointError(e.message)}
  }finally{if(ticket===serial){by('lookup-btn').disabled=false;setEntryEnabled(usageMode!=='audit'||!!subject);updatePointTools()}}
@@ -2733,14 +2781,14 @@ function bottomFields(){
  by('v1-message').textContent='';
  by('v1-missing').hidden=!!activePreview||!lastReport?.prescreen;
 }
-function clearV1Result(){
- if(by('v1-next').hidden)return invalidatePreview();
+function clearV1Result(event){
+ if(by('v1-next').hidden)return invalidatePreview(event);
  hideDecision();linkedRequestId=null;activePreview=null;
  if(publicQR)return;
  if(!prepareEdit())return;
  shownSubmission=null;unsaved=true;edited=true;
- if(subject){info('修改未提交');calcButton().parentElement.hidden=false}
- keep();
+ if(subject){info('未提交');calcButton().parentElement.hidden=false}
+ scheduleDraft();
 }
 function localV1Input(){
  if(!lastReport||lastReport.singlePoint||subject)throw Error('请先计算年变化率');
@@ -2809,7 +2857,7 @@ async function stageDailyV1(data){
   subject={sid,screeningId:data.query,subjectRef:fresh.subjectRef,initials:fresh.initials,manual:true,current:fresh.current};
   setQuery(sid);setUsageMode('audit');
   restore(null,{ref:subject.subjectRef||null,baseline:null,data:transferForm(data),at:new Date().toISOString(),from:fresh.current?.id||null});
-  invalidatePreview();feedback(details+' · 本次录入版');
+  invalidatePreview();info('本次录入');
   start=true;
  }finally{one('.page').inert=false}
  if(start)await runPreview(true);
@@ -2895,7 +2943,7 @@ function postBody(){
   ...(ageEdited||!base.age?{ageOverride:{age:data.age,referenceDate:data.date}}:{})};
 }
 async function runPreview(focusV1=false){
- if(!subject||linkedSubmitting)return;
+ if(!subject||linkedSubmitting||!flushDraft())return;
  try{
   hideError();
   const body=postBody();
@@ -3060,7 +3108,7 @@ let currentGroup=null,bookBusy=false;
 function updatePointTools(){
  const disabled=(!entryScope&&!publicQR)||by('lookup-btn').disabled;
  by('store-points').disabled=by('my-points').disabled=disabled;
- by('point-context').textContent=currentGroup?[...new Set([currentGroup.siteCode,currentGroup.screeningId,currentGroup.initials,currentGroup.patientCode,currentGroup.label].filter(Boolean))].join(' · '):subject?.screeningId||'';
+ if(!subject&&!disabled)info(currentGroup?'我的记录':'');
 }
 function pointError(message){by('point-alert').textContent=message}
 function pointPage(title){
@@ -3448,7 +3496,7 @@ async function showImport(item){
   if(!unsaved&&daily&&item.dailyAt&&daily.at===item.dailyAt){
    try{localStorage.removeItem(key('free'))}catch{}
   }
-  info('已导入 '+selected.length+' 条 · 未提交');
+  feedback();info('未提交');
   by('scr-history').scrollIntoView({block:'start'});
  },'primary-point');
  importButton.disabled=!checks.some(c=>!c.tick.disabled);
