@@ -1063,6 +1063,8 @@
     .page .mobile-toolbar .top-tools{margin-left:auto;gap:4px}
     .page .mobile-toolbar .top-tools button.settings-trigger{min-height:38px;padding:0 6px;font-size:12px}
     @media(max-width:355px){.page .mobile-toolbar .top-tools{margin:6px 0 0;width:100%}.page .mobile-toolbar .top-tools button{flex:1}}
+    .page .hdr .hdr-badge.project-mark{margin:0;max-width:100%;letter-spacing:0;font-size:12px;line-height:1.4;gap:3px;padding:3px 8px;white-space:nowrap}
+    .page .project-mark strong{font-weight:750}
   </style>
 </head>
 
@@ -1093,7 +1095,8 @@
     <!-- Header -->
     <div class="hdr">
       <div class="hdr-top" style="flex-wrap: wrap; gap: 8px;">
-        <div class="mobile-toolbar"><div class="mobile-title"><div class="hdr-badge">RENEW-CKD · 项目专用</div><h1>eGFR <span>年变化率计算器</span></h1></div><div class="top-tools"><button type="button" class="settings-trigger" id="published-results" onclick="openPublishedResults()">结果查询</button><button type="button" id="settings-open" class="settings-trigger" aria-label="设置与说明">⚙ 设置</button></div></div>
+        <div class="hdr-badge project-mark">HRS-7535-307（RENEW-CKD）<strong>项目专用</strong></div>
+        <div class="mobile-toolbar"><div class="mobile-title"><h1>eGFR <span>年变化率计算器</span></h1></div><div class="top-tools"><button type="button" class="settings-trigger" id="published-results" onclick="openPublishedResults()">结果查询</button><button type="button" id="settings-open" class="settings-trigger" aria-label="设置与说明">⚙ 设置</button></div></div>
 
 
         <nav class="usage-modes" style="width:100%" aria-label="使用模式">
