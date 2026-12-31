@@ -1050,6 +1050,9 @@
       .mode-actions{margin-left:auto}
       #single-form[hidden],.single-mode #subject-info,.single-mode #scr-history,.single-mode #clinical-reference,.single-mode .action-row{display:none}
       #single-form select{width:100%;min-height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input);color:var(--text-1);font:inherit;padding:8px 10px}
+    #cloud-tools{display:flex;gap:8px;padding:4px 0 12px;flex-wrap:wrap}
+    #cloud-tools button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--bg-input);color:var(--teal);min-height:40px;padding:8px 12px;border-radius:9px;cursor:pointer}
+    #cloud-tools #store-qr{background:var(--teal-dim)}
   </style>
 </head>
 
@@ -1082,7 +1085,7 @@
 
 
         <nav class="usage-modes" style="width:100%" aria-label="使用模式">
-          <div class="mode-tabs"><button id="mode-free" type="button" aria-pressed="true">日常模式</button><button id="mode-audit" type="button" aria-pressed="false">V1审核模式</button><button id="mode-single" type="button" aria-pressed="false">eGFR单点计算</button></div>
+          <div class="mode-tabs"><button id="mode-free" type="button" aria-pressed="true">年变化率 · V1</button><button id="mode-single" type="button" aria-pressed="false">单点 eGFR</button></div>
           <div class="mode-actions"><button id="daily-example" type="button" onclick="fillDemo(1);calculate()">示例</button><button id="v1-example" type="button" hidden onclick="fillV1Example()">示例</button><button id="reset-top" type="button" onclick="resetAll()">清空重填</button></div>
         </nav>
 
@@ -1111,6 +1114,11 @@
       <div class="form-group"><label for="single-cr">血肌酐（μmol/L）</label><input type="number" id="single-cr" min="10" max="2000" step="any" inputmode="decimal" /></div>
     </section>
 
+    <div id="cloud-tools">
+      <button type="button" id="store-qr">保存肌酐</button>
+      <button type="button" id="mode-audit">关联 V1</button>
+      <button type="button" id="records-qr">我的记录</button>
+    </div>
     <!-- Subject Info -->
     <div class="card" id="subject-info">
       <div class="card-title">受试者信息 <span id="import-status" role="status" style="font-size:12px"></span></div>
@@ -1258,6 +1266,39 @@
       if(lockedBaseline||lockedResult){if(!confirm('切换模式将清空当前页面取点；服务器已保存结果仍保留。'))return;resetAll();}
       setUsageMode(mode);lastReport=null;document.getElementById('result-panel').style.display='none';hideError();
     }
+    function handoffPoints(associate){
+      const single=usageMode==='single',points=[];
+      if(single){
+        const v=document.getElementById('single-cr').value;
+        if(v){
+          const date=prompt('保存至历史记录，请输入检测日期（YYYY-MM-DD）');
+          if(date==null)return;
+          points.push({date:date.trim(),creatinine:Number(v),status:'included',kind:'history'});
+        }
+      }else for(const tr of document.querySelectorAll('#scr-tbody tr')){
+        const raw=tr.querySelector('.scr-inp').value,year=readYear(tr.querySelector('.dt-year')),month=tr.querySelector('.dt-month').value,day=tr.querySelector('.dt-day').value;
+        if(!raw&&!year&&!month&&!day)continue;
+        const date=parseDateParts(year,month,day);
+        if(!date||!raw)return showError('请补齐肌酐和检查日期');
+        points.push({kind:tr.dataset.type,date:date.toISOString().slice(0,10),creatinine:Number(raw),status:tr.querySelector('.quality-select')?.value||'included'});
+      }
+      if(!points.length){
+        if(associate){location.href=portalOrigin()+'/cra/portal/calculator/?mode=daily';return}
+        return showError('请先填写血肌酐');
+      }
+      const age=document.getElementById(single?'single-age':'age').value;
+      if(age&&(+age<18||+age>100))return showError('请核对年龄');
+      if(points.some(p=>!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!Number.isFinite(Date.parse(p.date))||new Date(p.date).toISOString().slice(0,10)!==p.date||Date.parse(p.date)>Date.now()+86400000||p.creatinine<10||p.creatinine>2000))return showError('请核对日期和肌酐值');
+      if(new Set(points.map(p=>p.date)).size!==points.length)return showError('请先核对同日重复记录');
+      const first=points.find(p=>p.kind==='screening');
+      if(first&&points.some(p=>p!==first&&p.date>=first.date))return showError('历史取点须早于筛选日');
+      if(!confirm('将 '+points.length+' 条肌酐、年龄和性别带到项目计算器，登记后确认保存。此操作不会送审。'))return;
+      const form=document.createElement('form'),data=document.createElement('input');
+      form.method='POST';form.action=portalOrigin()+'/cra/portal/points-entry';
+      data.type='hidden';data.name='draft';
+      data.value=JSON.stringify({age:age?Number(age):null,sex:(single?document.getElementById('single-sex').value:sex)==='F'?'女':'男',points});
+      form.append(data);document.body.append(form);form.submit();
+    }
     function chooseAudit(){
       setUsageMode('audit');if(location.pathname.startsWith('/cra/portal/'))return;
       if(location.pathname.startsWith('/cra/calculator'))return;
@@ -1273,7 +1314,9 @@
       document.getElementById('v1-fields').addEventListener('input',()=>{if(!lockedResult)linkedRequestId=null;});
       const invalidateLinked=()=>{if(lockedBaseline&&!lockedResult)linkedRequestId=null;};document.getElementById('scr-tbody').addEventListener('input',invalidateLinked);document.getElementById('scr-tbody').addEventListener('change',invalidateLinked);
 
-      document.getElementById('mode-free').onclick=()=>switchLocalMode('free');document.getElementById('mode-single').onclick=()=>switchLocalMode('single');document.getElementById('mode-audit').onclick=chooseAudit;
+      document.getElementById('mode-free').onclick=()=>switchLocalMode('free');document.getElementById('mode-single').onclick=()=>switchLocalMode('single');document.getElementById('mode-audit').onclick=()=>handoffPoints(true);
+      document.getElementById('store-qr').onclick=()=>handoffPoints(false);
+      document.getElementById('records-qr').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?records=1'};
       document.getElementById('single-form').addEventListener('input',()=>{lastReport=null;document.getElementById('result-panel').style.display='none';hideError();});
       setUsageMode(location.pathname.startsWith('/cra/')?'audit':'free',false);usageEvent('visit');
     }
