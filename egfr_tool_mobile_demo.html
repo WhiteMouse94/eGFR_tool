@@ -1050,9 +1050,19 @@
       .mode-actions{margin-left:auto}
       #single-form[hidden],.single-mode #subject-info,.single-mode #scr-history,.single-mode #clinical-reference,.single-mode .action-row{display:none}
       #single-form select{width:100%;min-height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input);color:var(--text-1);font:inherit;padding:8px 10px}
-    #cloud-tools{display:flex;gap:8px;padding:4px 0 12px;flex-wrap:wrap}
+    #cloud-tools{display:flex;gap:8px;padding:4px 14px 12px;flex-wrap:wrap}
     #cloud-tools button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--bg-input);color:var(--teal);min-height:40px;padding:8px 12px;border-radius:9px;cursor:pointer}
-    #cloud-tools #store-qr{background:var(--teal-dim)}
+    #cloud-tools #store-qr{background:var(--teal);color:var(--bg-input);border-color:transparent}
+    .page #identity-open{color:var(--teal)}
+    .page .mobile-toolbar .top-tools{gap:4px}
+    .page .top-tools .settings-trigger{padding:6px;font-size:13px}
+    @media(max-width:390px){.page .mobile-toolbar{flex-wrap:wrap}.page .mobile-title{min-width:140px}.page .top-tools .settings-trigger{padding:5px;font-size:12px}}
+    .page .mobile-toolbar{flex-wrap:wrap}
+    .page .mobile-toolbar .mobile-title{min-width:164px}
+    .page .mobile-toolbar .mobile-title h1{white-space:nowrap;font-size:17px}
+    .page .mobile-toolbar .top-tools{margin-left:auto;gap:4px}
+    .page .mobile-toolbar .top-tools button.settings-trigger{min-height:38px;padding:0 6px;font-size:12px}
+    @media(max-width:355px){.page .mobile-toolbar .top-tools{margin:6px 0 0;width:100%}.page .mobile-toolbar .top-tools button{flex:1}}
   </style>
 </head>
 
@@ -1068,8 +1078,10 @@
     <p id="registration-error" role="alert"></p></form>
   </dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="settings-heading"><h2 id="settings-title">设置与说明</h2><button type="button" id="settings-close" aria-label="关闭设置与说明">×</button></div>
-  <section class="settings-section identity-section"><div id="registered-bar" hidden><div class="identity-line"><h3>我的身份：</h3><span id="registered-label"></span></div><div class="identity-actions"><button type="button" id="registration-edit">管理身份</button><button type="button" id="registration-exit">退出登记</button></div></div><button type="button" id="settings-register">登记身份</button></section>
+  <section class="settings-section"><button type="button" class="settings-trigger" id="identity-open">身份管理</button><p>查看个人接续码、换设备或修改登记。</p></section>
+  <section class="settings-section identity-section" hidden><div id="registered-bar" hidden><div class="identity-line"><h3>我的身份：</h3><span id="registered-label"></span></div><div class="identity-actions"><button type="button" id="registration-edit">管理身份</button><button type="button" id="registration-exit">退出登记</button></div></div><button type="button" id="settings-register">登记身份</button></section>
 
+  <section class="settings-section"><button type="button" onclick="toggleTheme()"><span id="theme-quick">☾</span> 切换日间／夜间</button></section>
   <section class="settings-section"><h3>使用说明</h3>
     <details open><summary>计算器用途与使用方式</summary><p>本工具供HRS-7535-307项目研究者、CRA和CRC计算eGFR年变化率，辅助评估CKD快速进展。</p><p><b>日常模式</b>用于日常评估；<b>V1审核模式</b>可查询试验参与者已认定的合格血肌酐值，结合补充的V1结果辅助进行筛选判定。</p></details>
     <details open><summary>取点规则与结果含义</summary><p>eGFR单点计算仅需年龄、性别和血肌酐，换算单次eGFR，不评估快速进展。日常模式使用多个不同日期的合格肌酐点估算年变化率。</p><p>快速进展核查需至少<b>3个不同日期的合格血肌酐点</b>，最早至最晚检测日期的跨度须<b>超过6个月</b>。未满足条件时，年变化率无法计算，无法评估是否存在快速进展。急性肾损伤（AKI）、感染或显著影响肾功能的用药等非稳定状态下的检测值，应核实干扰因素后排除。</p><p>采用<b>CKD-EPI 2009公式</b>换算eGFR，并通过<b>普通最小二乘线性回归（OLS）</b>估算年变化率。<b>正值表示上升，负值表示下降</b>，单位为mL/min/1.73m²/年。在满足取点要求的前提下，<b>年变化率低于−5</b>时支持CKD快速进展。</p><p><b>R²反映数据与拟合直线的一致程度</b>。R²较低提示线性趋势对数据的解释有限，应核查偏离拟合线较远的检测点及可能的干扰因素，但不能仅因偏离拟合线而排除取点。</p><p>取点是否合格、是否存在干扰因素，以及快速进展的最终判定，需由研究者与项目组核实。本工具的计算结果仅供参考。</p></details>
@@ -1081,7 +1093,7 @@
     <!-- Header -->
     <div class="hdr">
       <div class="hdr-top" style="flex-wrap: wrap; gap: 8px;">
-        <div class="mobile-toolbar"><div class="mobile-title"><div class="hdr-badge">HRS-7535-307 · RENEW-CKD · 项目专用</div><h1>eGFR <span>年变化率计算器</span></h1></div><div class="top-tools"><button type="button" class="settings-trigger" id="published-results" onclick="openPublishedResults()">结果查询</button><button type="button" id="theme-quick" class="theme-btn" onclick="toggleTheme()" aria-label="切换白天／夜间模式" title="切换至夜间">☾</button><button type="button" id="settings-open" class="settings-trigger" aria-label="设置与说明">⚙ 设置与说明</button></div></div>
+        <div class="mobile-toolbar"><div class="mobile-title"><div class="hdr-badge">RENEW-CKD · 项目专用</div><h1>eGFR <span>年变化率计算器</span></h1></div><div class="top-tools"><button type="button" class="settings-trigger" id="published-results" onclick="openPublishedResults()">结果查询</button><button type="button" id="settings-open" class="settings-trigger" aria-label="设置与说明">⚙ 设置</button></div></div>
 
 
         <nav class="usage-modes" style="width:100%" aria-label="使用模式">
@@ -1115,8 +1127,8 @@
     </section>
 
     <div id="cloud-tools">
-      <button type="button" id="store-qr">保存肌酐</button>
-      <button type="button" id="mode-audit">关联 V1</button>
+      <button type="button" id="store-qr">保存到云端</button>
+      <button type="button" id="mode-audit">查询 / 登记</button>
       <button type="button" id="records-qr">我的记录</button>
     </div>
     <!-- Subject Info -->
@@ -1316,6 +1328,7 @@
 
       document.getElementById('mode-free').onclick=()=>switchLocalMode('free');document.getElementById('mode-single').onclick=()=>switchLocalMode('single');document.getElementById('mode-audit').onclick=()=>handoffPoints(true);
       document.getElementById('store-qr').onclick=()=>handoffPoints(false);
+      document.getElementById('identity-open').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?identity=1'};
       document.getElementById('records-qr').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?records=1'};
       document.getElementById('single-form').addEventListener('input',()=>{lastReport=null;document.getElementById('result-panel').style.display='none';hideError();});
       setUsageMode(location.pathname.startsWith('/cra/')?'audit':'free',false);usageEvent('visit');
