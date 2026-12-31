@@ -17,7 +17,7 @@ function row(type,date,cr,status='included'){
   return {dataset:{type,status},querySelector(s){return {value:({'.dt-year':y.slice(-2),'.dt-month':m,'.dt-day':d,'.scr-inp':String(cr||'')})[s]}}};
 }
 function run(rows){
-  vm.runInContext("usageMode='free'",ctx);
+  vm.runInContext("usageMode='free';sex='M'",ctx);
   let result;
   ctx.document.getElementById=id=>id==='age'?{value:'58'}:{style:{}};
   ctx.document.querySelectorAll=()=>rows;
