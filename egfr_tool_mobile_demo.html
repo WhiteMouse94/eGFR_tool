@@ -1034,7 +1034,16 @@
 #point-content .identity-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #point-content .identity-buttons button{min-height:44px}
 #point-content .code{padding:14px 8px;background:var(--teal-dim);border-radius:10px;letter-spacing:0;font-size:clamp(14px,4.1vw,19px)}
-.page .top-tools #identity-open{font-size:13px;padding:0 7px;color:var(--teal);font-weight:600}
+.page .account-row{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:-6px 0 -3px}
+.page #identity-open{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:5px;min-height:40px;min-width:64px;padding:0 9px;color:var(--teal);font:inherit;font-size:13px;font-weight:650;border:1px solid var(--border-focus);border-radius:10px;background:var(--bg-input);cursor:pointer;touch-action:manipulation}
+.page #identity-open:active{background:var(--teal-dim)}
+.page #identity-open:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.page #identity-open svg{flex:none}
+@media(max-width:374px){
+ .page .hdr .account-row .hdr-badge.project-mark{font-size:clamp(10px,3.05vw,11px);padding-inline:5px;gap:2px}
+ .page #identity-open{min-width:58px;padding-inline:5px;gap:3px}
+}
+@media(max-width:319px){.page .account-row{flex-wrap:wrap}.page #identity-open{margin-left:auto}}
 .page .top-tools #settings-open{min-width:32px;padding:0 5px}
 .page #store-points{border-color:transparent;background:var(--teal);color:var(--bg-input)}
 #patient-bar{align-items:center;flex-wrap:nowrap;gap:7px}
@@ -1056,7 +1065,7 @@
 #point-tools #import-status:empty{display:none}
 #point-content .summary-box{padding:10px;border-radius:8px;background:var(--teal-dim);display:grid;gap:3px}
 @media(max-width:359px){#point-tools #import-status{font-size:11px}#patient-bar #lookup-btn{padding-inline:8px}}
-@media(max-width:389px){.page .top-tools #identity-open,.page .top-tools #published-results{font-size:12px;padding-inline:4px}}
+@media(max-width:389px){.page .top-tools #published-results{font-size:12px;padding-inline:4px}}
 @media(max-width:355px){.page .mobile-toolbar{flex-wrap:wrap}.page .mobile-title{min-width:140px}.page .top-tools{flex-wrap:wrap}}
     .page .mobile-toolbar{flex-wrap:wrap}
     .page .mobile-toolbar .mobile-title{min-width:164px}
@@ -1064,8 +1073,6 @@
     .page .mobile-toolbar .top-tools{margin-left:auto;gap:4px}
     .page .mobile-toolbar .top-tools button.settings-trigger{min-height:38px;padding:0 6px;font-size:12px}
     @media(max-width:355px){.page .mobile-toolbar .top-tools{margin:6px 0 0;width:100%}.page .mobile-toolbar .top-tools button{flex:1}}
-    #settings-dialog #identity-open{width:100%;background:var(--teal-dim);color:var(--teal);font-weight:700}
-    #settings-profile{font-size:13px;margin:8px 0 0;color:var(--text-2);text-align:center;overflow-wrap:anywhere}
     #point-content .join-list{background:var(--teal-dim);padding:12px;border-radius:10px}
     #point-content .join-list .point-line{flex-wrap:wrap;justify-content:space-between;padding-top:8px}
     #point-content .code{word-break:break-all;line-height:1.7;font-size:16px}
@@ -1208,8 +1215,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     <p id="registration-error" role="alert"></p></form>
   </dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="settings-heading"><h2 id="settings-title">设置与说明</h2><button type="button" id="settings-close" aria-label="关闭设置与说明">×</button></div>
-  <section class="settings-section"><button type="button" class="settings-trigger" id="identity-open" disabled>身份管理</button><p id="settings-profile"></p></section>
-  <section class="settings-section"><h3>保存与提交</h3><p>临时计算不建档。点「保存」可新建档案或关联已有患者。点「导入/匹配患者」可搜索或打开我的记录。档案中的修改保存为个人草稿，确认提交才会送审。</p><p>换设备请在身份管理查看四位接续码，原设备无法使用时请用备用恢复码。</p></section>
+  <section class="settings-section"><h3>保存与提交</h3><p>临时计算不建档。点「保存」可新建档案或关联已有患者。点「导入/匹配患者」可搜索或打开我的记录。档案中的修改保存为个人草稿，确认提交才会送审。</p><p>换设备时，在右上角「账号」查看接续码。</p></section>
   <section class="settings-section identity-section" hidden><div id="registered-bar" hidden><div class="identity-line"><h3>我的身份：</h3><span id="registered-label"></span></div><div class="identity-actions"><button type="button" id="registration-edit">管理身份</button><button type="button" id="registration-exit">退出登记</button></div></div><button type="button" id="settings-register">登记身份</button></section>
 
   <section class="settings-section"><button type="button" onclick="toggleTheme()"><span id="theme-quick">☾</span> 切换日间／夜间</button></section>
@@ -1228,7 +1234,13 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     <!-- Header -->
     <div class="hdr">
       <div class="hdr-top" style="flex-wrap: wrap; gap: 8px;">
-        <div class="hdr-badge project-mark">HRS-7535-307（RENEW-CKD）<strong>项目专用</strong></div>
+        <div class="account-row">
+          <div class="hdr-badge project-mark">HRS-7535-307（RENEW-CKD）<strong>项目专用</strong></div>
+          <button type="button" id="identity-open" title="登录或管理账号" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 20v-1.1c0-3.1 3.3-5.1 7.5-5.1s7.5 2 7.5 5.1V20"/></svg>
+            账号
+          </button>
+        </div>
         <div class="mobile-toolbar"><div class="mobile-title"><h1>eGFR <span>年变化率计算器</span></h1></div><div class="top-tools"><button type="button" class="settings-trigger" id="published-results" onclick="openPublishedResults()">结果查询</button><button type="button" id="settings-open" class="settings-trigger" aria-label="设置与说明">⚙ 设置</button></div></div>
 
 
@@ -3058,7 +3070,13 @@ function handoff(action,query='',v1){
 function startPublic(query){
  by('store-points').onclick=()=>bookRun(saveMenu);
  by('identity-open').disabled=false;
- by('identity-open').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?identity=1'};
+ by('identity-open').onclick=()=>{
+  const url=portalOrigin()+'/cra/portal/calculator/?identity=1';
+  // Keep unsaved entries in this tab, without transferring them to the account portal.
+  if(hasTypedPoints()||by('age').value||sex||by('single-age').value||by('single-cr').value){
+   window.open(url,'_blank','noopener,noreferrer');
+  }else location.assign(url);
+ };
  by('daily-example').onclick=()=>{if(!hasTypedPoints()||confirm('载入示例会替换当前输入，继续吗？')){fillDemo(1);calculate()}};
  document.addEventListener('click',e=>{if(e.target.closest('.sex-btn')&&usageMode!=='single')invalidatePreview()});
  if(query.get('mode')==='single')setUsageMode('single',false);
@@ -3098,7 +3116,7 @@ async function startEntry(){
    if(session.ok)entryScope=(await session.json()).draftScope;
   }
   if(!entryScope)throw Error('请刷新并核对登录身份');
-  setEntryEnabled(true);updatePointTools();by('identity-open').disabled=false;by('settings-profile').textContent=registeredProfile?[registeredProfile.name,registeredProfile.role].join(' · '):'项目账号';
+  setEntryEnabled(true);updatePointTools();by('identity-open').disabled=false;by('identity-open').title='账号管理';
   if(!query.has('sid')&&query.get('mode')==='single'){switchLocalMode('single');return}
   const incoming=takeIncoming();
   const sid=query.get('sid')||'';
@@ -3363,7 +3381,7 @@ async function identityApi(action,code){
  return value;
 }
 function identityPage(){
- pointPage('身份管理');
+ pointPage('账号管理');
  const profile=registeredProfile;
  if(!onPortal||!profile){
   el('p','当前使用项目账号。个人接续码请在登记入口查看。');
@@ -3378,13 +3396,13 @@ function identityPage(){
  el('small','联系邮箱　'+(contactEmail||'未填写'),'',box);
  watchJoins();
  el('strong','个人接续码');
- el('p','每个身份一个 HR 四位码。换设备时请保留此页，核对后允许接续。仅云端记录和本人提交可接续。');
+ el('p','换设备时，在这里核对并允许接续。');
  const actions=el('div','','identity-buttons');
  act('查看我的接续码',()=>viewCode('show'),'primary-point',actions);
  act('输入接续码',claimPage,'',actions);
  const settings=el('div','','identity-buttons');
- act('修改登记',()=>{if(flushDraft()){panel.close();showRegistration()}},'',settings);
- act('退出登记',()=>by('registration-exit').click(),'remove',settings);
+ act('修改登记',async()=>{await finishWork();panel.close();showRegistration()},'',settings);
+ act('退出登录',async()=>{await finishWork();by('registration-exit').click()},'remove',settings);
  el('small','退出或换身份前，请在「查看我的接续码」中另存备用恢复码。');
 }
 function watchJoins(){
@@ -3437,7 +3455,7 @@ async function viewCode(action){
  act('重置接续码',async()=>{
   if(confirm('原接续码和备用恢复码将失效，其他设备将退出该身份。确认重置？'))await viewCode('rotate');
  },'remove');
- act('返回身份管理',identityPage);
+ act('返回账号管理',identityPage);
 }
 function copyButton(code,label){
  const copy=act(label,async()=>{
@@ -3456,7 +3474,7 @@ function claimPage(){
    const {ticket,challenge}=result;
    pointPage('等待原设备确认');
    const marker=el('div','核对号 '+challenge,'code');
-   el('p','请在 3 分钟内到原设备的「设置 → 身份管理」核对数字并允许接续。');
+   el('p','请在 3 分钟内到原设备的右上角「账号」核对数字并允许接续。');
    const wait=async()=>{
     if(!marker.isConnected||!panel.open)return;
     try{
@@ -3470,11 +3488,9 @@ function claimPage(){
   if(result.resumed)location.replace('/cra/portal/calculator/?identity=1');
  },'primary-point');
  code.onkeydown=e=>{if(e.key==='Enter')button.click()};
- act('返回身份管理',identityPage);
+ act('返回账号管理',identityPage);
 }
-by('identity-open').onclick=()=>{
- by('settings-dialog').close();bookRun(identityPage);
-};
+by('identity-open').onclick=()=>bookRun(identityPage);
 panel.addEventListener('close',()=>{if(!panel.open)content.replaceChildren()});
 
 by('point-close').onclick=()=>panel.close();
