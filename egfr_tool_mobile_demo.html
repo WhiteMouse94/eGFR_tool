@@ -1166,16 +1166,29 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 .page #scr-tbody .date-triple::after{content:'';width:1px;height:19px;background:var(--text-3);opacity:.5;justify-self:end}
 .page #scr-tbody .del-btn{color:var(--red);background:var(--bg-input)}
 .page #scr-tbody .del-btn:active{background:var(--red-dim)}
-.page #scr-tbody button[hidden],.page #scr-tbody [data-locked] button{display:none}
+.page #scr-tbody button[hidden]{display:none}
+.page #scr-tbody tr[data-import-index] .scr-inp{border-left:3px solid var(--teal)}
+.page #scr-tbody tr.revised .scr-inp{border-left-color:var(--yellow)}
+#v1-next{margin-top:12px}
+#v1-review,#review-link{width:100%;min-height:46px;font-size:15px;background:var(--teal);color:var(--bg-card);border:0;border-radius:10px;font-weight:650;cursor:pointer}
+#v1-message:not(:empty),#daily-alert:not(:empty){color:var(--red);font-size:14px;padding:8px 0}
+#v1-missing{margin-bottom:8px;line-height:1.6;font-size:13px}
+.page .v1-tip{font-size:13px;color:var(--text-2);line-height:1.6;margin:6px 0 10px}
+#daily-submit .cn-field{margin-bottom:10px}
+#review-sid{min-width:0;flex:1;padding:10px;font:inherit;font-size:16px;background:var(--bg-input);border:none;color:var(--text-1)}
+#v1-fields,#v1-decision{scroll-margin-top:140px}
+#detail-card{white-space:pre-line;overflow-wrap:anywhere}
+#import-notes:empty,.page #verdict-desc:empty,.page #verdict-reasons:empty{display:none}
+#import-notes{display:grid;gap:6px;margin-bottom:10px;font-size:13px}
+#import-notes .change-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:var(--teal-dim);color:var(--text-1);font-variant-numeric:tabular-nums;border-radius:8px}
+#import-notes button{background:var(--bg-card);font-size:13px;min-height:36px}
 .page #scr-tbody .scr-badge{display:block;text-align:center;padding:6px 1px;font-size:13px}
 .page #scr-tbody .row-note{display:none}
-.page #scr-tbody [data-locked] .row-note{display:block;font-size:12px;color:var(--text-3)}
-.page #scr-tbody tr[data-locked] .row-note{line-height:1.2}
 .page #scr-tbody .center{align-self:center}
 .page #scr-tbody [data-status]:not([data-status="included"]) .row-note{display:block;font-size:12px;color:var(--yellow)}
 .page #scr-history .add-btn{min-height:46px}
 .page #scr-tbody .next-point-cell{display:none;grid-column:1/-1;align-items:center;justify-content:flex-end;gap:12px;font-size:12px;color:var(--text-3)}
-.page #scr-tbody tr:not([data-locked]):is(:has(.scr-inp:focus,.next-point:focus),.hold-next) .next-point-cell{display:flex}
+.page #scr-tbody tr:is(:has(.scr-inp:focus,.next-point:focus),.hold-next) .next-point-cell{display:flex}
 .page #scr-tbody .next-point-cell .next-point{width:auto!important;min-height:44px;height:44px;padding:0 20px;background:var(--teal-dim);border:1px solid var(--border-focus);color:var(--teal);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:425px){
  .page .scr-table{--action-width:48px;--date-gap:5px;--col-gap:8px;--cr-width:26%}
@@ -1298,7 +1311,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
         <span id="draft-status" role="status" aria-live="polite"></span>
         <button type="button" id="save-draft" class="mini" hidden>重试</button>
       </span>
-      <p hidden id="point-supplement-hint" style="margin:0 0 12px;color:var(--text-2);font-size:12px;line-height:1.6">可补充未自动识别的数据点。</p>
+      <p hidden id="point-supplement-hint" style="margin:0 0 12px;color:var(--text-2);font-size:12px;line-height:1.6">预筛导入值可修改或删除，也可补录。修改仅用于本次核查，原记录保留。</p>
       <table class="scr-table">
         <thead>
           <tr>
@@ -1309,17 +1322,23 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
         </thead>
         <tbody id="scr-tbody"></tbody>
       </table>
+      <div id="import-notes" aria-live="polite"></div>
       <button class="add-btn" onclick="addRow()">＋ 添加历史记录点</button>
       <details class="mode-description"><summary id="mode-help-title">填写说明</summary><div id="mode-help">录入至少 <b>3 个不同日期</b>的有代表性的血肌酐点（不建议超过8个），最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请勿录入计算。</div></details>
     </div>
 
 <section class="card" id="v1-fields" hidden>
-<div class="card-title">V1 筛选检查与病史</div>
+<div class="card-title" id="v1-form-title">V1 筛选检查与病史</div>
 <div class="v1-grid">
 <div class="form-group"><label for="v1-uacr">UACR（mg/g）</label><input id="v1-uacr" type="number" min="0" step="any" placeholder="数值"></div>
 <div class="form-group"><label for="v1-cvd">CVD病史</label><select id="v1-cvd"><option value="unknown" disabled selected hidden>请选择</option><option value="yes">有</option><option value="no">无</option></select></div>
 <div class="form-group v1-wide"><label for="v1-planned">随机日计划启用 RASi、SGLT2i 或 ns-MRA</label><select id="v1-planned"><option value="unknown" disabled selected hidden>请选择</option><option value="yes">有计划</option><option value="no">无计划</option></select></div>
 </div><div id="v1-drugs" hidden><label><input type="checkbox" value="RASi"> RASi</label> <label><input type="checkbox" value="SGLT2i"> SGLT2i</label> <label><input type="checkbox" value="ns-MRA"> ns-MRA</label></div>
+<div id="v1-next" hidden>
+ <div id="v1-missing" hidden>当前只有预筛记录。请补充筛选期检测后重新计算。 <button class="mini" type="button" id="add-screen">填写筛选期取点</button></div>
+ <div id="v1-message" role="alert"></div>
+ <button type="button" id="v1-review" onclick="previewDailyV1()">查看 V1 筛选参考</button>
+</div>
 </section>
     <!-- Error -->
     <div class="error-banner" id="error-banner"></div>
@@ -1370,13 +1389,21 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
         <button class="action-btn copy-btn" onclick="copyReport()">📋 复制病历正文</button>
         <button class="action-btn reset-btn" hidden onclick="withdrawSubmission()">数据有误，撤回提交</button>
       </div>
+      <section class="card" id="v1-decision" hidden><h2 class="card-title">V1 入选标准 4 · 筛选参考</h2><div class="v1-status-line"><div id="v1-outcome" role="status"></div><p id="v1-delivery"></p></div><p class="v1-tip">仅核对入选标准 4，最终筛选结论由研究者和项目组复核。</p><div id="v1-facts"  class="v1-fact-grid"></div><div id="v1-matrix"></div><p id="v1-result" hidden></p></section>
+      <section class="card" id="daily-submit" hidden>
+        <h2 class="card-title">提交项目组复核</h2>
+        <p class="v1-tip">核对筛选号后预览，确认提交才会送审。</p>
+        <label class="cn-field"><input id="review-sid" aria-label="送审筛选号" inputmode="numeric" maxlength="9" placeholder="筛选号后 6 位" autocomplete="off"></label>
+        <div id="daily-alert" role="alert"></div>
+        <button id="review-link" type="button" onclick="continueV1()">核对参与者并预览</button>
+      </section>
       <button id="submit-review" class="calc-btn" type="button" onclick="submitCurrent()" hidden>确认提交</button>
-      <section class="card" id="v1-decision" hidden><h2 class="card-title">V1筛选判定参考</h2><div class="v1-status-line"><div id="v1-outcome" role="status"></div><p id="v1-delivery"></p></div><div id="v1-facts" class="v1-fact-grid"></div><div id="v1-matrix"></div><p id="v1-result" hidden></p></section>
     </div>
 
   </div>
   <div class="toast" id="toast"></div>
 
+  <script id="v1-reference">(()=>{function P(e){if(!e||typeof e!="string")return null;let r=new Date(`${e}T00:00:00Z`);return Number.isNaN(r.getTime())?null:r}function R(e){return typeof e=="number"&&Number.isFinite(e)}function F({creatinine:e,unit:r="μmol/L",sex:t,age:n}){if(!R(e)||e<=0||!R(n)||n<18)return null;let i=t==="女"||t==="female";if(!i&&t!=="男"&&t!=="male")return null;let o=["μmol/L","µmol/L","umol/L"].includes(r)?e/88.4:r==="mg/dL"?e:null;if(o===null)return null;let u=o/(i?.7:.9);return 141*Math.min(u,1)**(i?-.329:-.411)*Math.max(u,1)**-1.209*.993**n*(i?1.018:1)}function G(e){let r=e[0].date.getTime(),t=e.map(d=>({x:(d.date.getTime()-r)/(365.25*24*60*60*1e3),y:d.egfr})),n=t.reduce((d,c)=>d+c.x,0)/t.length,i=t.reduce((d,c)=>d+c.y,0)/t.length,o=t.reduce((d,c)=>d+(c.x-n)**2,0);if(o===0)return null;let u=t.reduce((d,c)=>d+(c.x-n)*(c.y-i),0)/o,s=i-u*n,l=t.reduce((d,c)=>d+(c.y-i)**2,0),p=t.reduce((d,c)=>{let D=s+u*c.x;return d+(c.y-D)**2},0),$=l===0?1:1-p/l;return{slope:u,intercept:s,r2:$}}function A({measurements:e=[]}={}){if(!Array.isArray(e))return{state:"pending",reason:"eGFR时间点必须是数组"};let r=e.flatMap(u=>{let s=P(u?.date),l=Number(u?.egfr);return!s||!Number.isFinite(l)||l<=0||u.included===!1?[]:[{date:s,sourceDate:u.date,egfr:l,source:u.source??"结构化eGFR证据"}]}).sort((u,s)=>u.date.getTime()-s.date.getTime()),t=[...new Map(r.map(u=>[u.sourceDate,u])).values()],n=t.map(u=>({sourceDate:u.sourceDate,egfr:u.egfr,source:u.source}));if(t.length<2)return{state:"pending",reason:"至少需要2个不同日期的可靠eGFR值",points:n};let i=G(t);if(!i)return{state:"pending",reason:"eGFR日期跨度不足以拟合年变化率"};let o=Math.round((t.at(-1).date.getTime()-t[0].date.getTime())/(1440*60*1e3));return{state:"ready",annualSlope:i.slope,annualDecline:-i.slope,intercept:i.intercept,r2:i.r2,spanDays:o,rapidProgression:-i.slope>5,points:n,reason:`使用${t.length}个不同日期的可靠eGFR值完成普通最小二乘拟合`}}function v(e,{plannedStartTherapy:r,cvdHistory:t,rapidProgression:n}){return R(e)?e<20||e>=90?{outside:!0}:typeof t=="boolean"&&typeof n=="boolean"?t||n?e<45?{threshold:0,path:"CVD或eGFR快速进展"}:e<60?{threshold:100,path:"CVD或eGFR快速进展"}:{threshold:300,path:"CVD或eGFR快速进展"}:typeof r!="boolean"?{error:"缺少随机日治疗启用计划"}:r?e<45?{threshold:150,path:"随机日计划启用治疗"}:e<60?{threshold:450,path:"随机日计划启用治疗"}:{threshold:750,path:"随机日计划启用治疗"}:e<45?{threshold:100,path:"随机日无启用计划"}:e<60?{threshold:300,path:"随机日无启用计划"}:{threshold:500,path:"随机日无启用计划"}:{error:"缺少 CVD 病史或 eGFR 快速进展判断"}:{error:"缺少 eGFR"}}function M(e,r,t){if(!r||!R(r.egfr)||!R(r.uacr))return{state:"pending",text:`${e}缺少 eGFR 或 UACR`};let n=v(r.egfr,t);if(n.error)return{state:"pending",text:n.error};if(n.outside)return{state:"fail",text:`${e} eGFR ${r.egfr} 不在20至<90范围内`};let i=r.uacr>=n.threshold,o=n.threshold===0?"UACR不设下限":`UACR需≥${n.threshold} mg/g`;return{state:i?"pass":"fail",text:`${e} eGFR ${r.egfr}、UACR ${r.uacr}；${n.path}，${o}`}}var O=/^(\d{4})-(\d{2})-(\d{2})$/;function T(e){if(typeof e!="string")return!1;let r=O.exec(e.trim());if(!r)return!1;let[,t,n,i]=r,o=Number(t),u=Number(n),s=Number(i);if(u<1||u>12||s<1)return!1;let p=[31,o%4===0&&(o%100!==0||o%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];return s<=p[u-1]}function U(e,r){if(e==null)return null;let t=f=>{throw Object.assign(new Error(f),{status:400})};(typeof e!="object"||Array.isArray(e))&&t("V1检查录入无效");let n=f=>(["yes","no","unknown"].includes(f)||t("请选择有、无或待确认"),f),i=n(e.cvd),o=n(e.planned),u=Array.isArray(e.drugs)?[...new Set(e.drugs)].sort():[];u.some(f=>!["RASi","SGLT2i","ns-MRA"].includes(f))&&t("随机日启药类型无效"),o==="yes"&&!u.length&&t("请选择随机日计划启用的药物类别");let s=(f,m,y,a=!1)=>{if(f==null||String(f).trim()==="")return m&&t(y+"已填日期，请补结果"),null;let S=Number(f);return(!Number.isFinite(S)||(a?S<0:S<=0)||!a&&!T(m)||a&&m&&!T(m))&&t(y+"结果或检查日期无效"),{value:S,date:m||""}},l=s(e.egfr,e.egfrDate,"V1 eGFR"),p=s(e.uacr,e.uacrDate,"V1 UACR",!0),$={egfr:l?.value??null,egfrDate:l?.date??"",uacr:p?.value??null,uacrDate:p?.date??"",cvd:i,planned:o,drugs:o==="yes"?u:[]},d=r?.meetsRequirements===!0&&r.annualDecline>5,c={cvdHistory:i==="unknown"?void 0:i==="yes",plannedStartTherapy:o==="unknown"?void 0:o==="yes",rapidProgression:d};c.cvdHistory===!0&&(c.rapidProgression=!0),d===!0&&(c.cvdHistory=!0);let D=M("V1",l&&p?{egfr:l.value,uacr:p.value}:null,c);l&&(D.text=D.text.replace("eGFR "+l.value,"eGFR "+l.value.toFixed(2)));let h=[{key:"special",label:"若存在CVD病史，或既往资料证实存在eGFR快速进展",context:{cvdHistory:!0,rapidProgression:!1}},{key:"planned",label:"若随机日计划启用RASi、SGLT2i或ns-MRA",context:{cvdHistory:!1,rapidProgression:!1,plannedStartTherapy:!0}},{key:"unplanned",label:"若随机日无计划启用RASi、SGLT2i或ns-MRA",context:{cvdHistory:!1,rapidProgression:!1,plannedStartTherapy:!1}}];h.sort((f,m)=>["planned","unplanned","special"].indexOf(f.key)-["planned","unplanned","special"].indexOf(m.key));let g=[{key:"low",label:"≥20且＜45",probe:30},{key:"mid",label:"≥45且＜60",probe:50},{key:"high",label:"≥60且＜90",probe:75}],x=i==="yes"||d===!0?"special":i==="no"&&d===!1?o==="yes"?"planned":o==="no"?"unplanned":null:null,b=l&&l.value>=20&&l.value<90?l.value<45?"low":l.value<60?"mid":"high":null,I={columns:h.map(({key:f,label:m})=>({key:f,label:m})),rows:g.map(f=>({...f,cells:h.map(m=>({key:f.key+"-"+m.key,threshold:v(f.probe,m.context).threshold}))})),selectedKey:b&&x?b+"-"+x:null,rapid:d?"yes":"no",rapidEvidence:r?.meetsRequirements===!0?"sufficient":"insufficient"};return{inputs:$,...D,matrix:I,title:{pass:"V1入选标准4辅助判定：符合",fail:"V1入选标准4辅助判定：不符合",pending:"V1入选标准4辅助判定：待补充"}[D.state],clinicalApproval:null}}var E=e=>e!=null&&String(e).trim()!=="";function C(e){if(!/^\d{4}-\d{2}-\d{2}$/u.test(e??""))return null;let r=new Date(`${e}T00:00:00Z`);return Number.isFinite(r.getTime())&&r.toISOString().slice(0,10)===e?r:null}function k(e,r){let t=C(e),n=C(r);if(!t||!n||n<t)return null;let i=n.getUTCMonth()>t.getUTCMonth()||n.getUTCMonth()===t.getUTCMonth()&&n.getUTCDate()>=t.getUTCDate();return n.getUTCFullYear()-t.getUTCFullYear()-(i?0:1)}function q(e,{birthDate:r="",age:t=null,ageReferenceDate:n=""}={},i=null){let o=k(r,e);if(o!==null)return{age:o,ageSource:"birth_date"};let u=C(e),s=C(n);return u&&s&&E(t)&&Number.isInteger(Number(t))?{age:Number(t)+u.getUTCFullYear()-s.getUTCFullYear(),ageSource:"estimated"}:E(i)&&Number.isInteger(Number(i))?{age:Number(i),ageSource:"recorded"}:{age:null,ageSource:"missing"}}function _(e=[]){let r=s=>s!=null&&String(s).trim()!==""&&Number.isFinite(Number(s))&&Number(s)>0,t=e.filter(s=>T(s.date)&&(r(s.creatinine)||r(s.egfr))),n=[...new Set(t.map(s=>s.date))].sort(),i=new Set(t.filter(s=>r(s.creatinine)).map(s=>s.date)).size,o=n.length?Math.round((Date.parse(n.at(-1))-Date.parse(n[0]))/864e5):null,u=o===null?"资料日期待补":`资料观察跨度${o}天${n.length>1?`（${n[0]}至${n.at(-1)}）`:"（仅1个日期）"}`;return{dates:n,creatinineDateCount:i,spanDays:o,spanText:u}}function N(e,r){let t=new Date(`${e}T00:00:00Z`),n=new Date(`${r}T00:00:00Z`);if(!Number.isFinite(t.getTime())||!Number.isFinite(n.getTime()))return!1;let i=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+7,0)).getUTCDate(),o=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+6,Math.min(t.getUTCDate(),i));return n.getTime()>o}function L(e,{recordedPoints:r=[]}={}){let t="资料未证实CKD快速进展",n=_(r.length?r:e?.points??[]);if(r.length&&(!e||e.state==="pending"||!Number.isFinite(e.annualSlope))){let a=[e?.reason||"eGFR换算或斜率尚未完成，请核对人口学资料、单位和纳入取点"];n.creatinineDateCount<3&&a.push("血肌酐记录不足3个不同日期"),n.dates.length>=2&&!N(n.dates[0],n.dates.at(-1))&&a.push("资料观察跨度未超过6个月");let S=n.creatinineDateCount?`已记录血肌酐${n.creatinineDateCount}个不同日期`:`已记录肾功能${n.dates.length}个不同日期`;return{shortConclusion:t,resultText:`${S}，${n.spanText}；eGFR年下降率暂无法计算（${a.join("；")}）`,interpretation:t,meetsRequirements:!1,annualDecline:null,reasons:a,observedSpanDays:n.spanDays,observedDateCount:n.dates.length}}let i=a=>/^\d{4}-\d{2}-\d{2}$/.test(a??"")&&Number.isFinite(Date.parse(a))&&new Date(a).toISOString().slice(0,10)===a,o=(e?.points??[]).filter(a=>a.included!==!1),u=o.filter(a=>Number.isFinite(a.creatinine)&&a.creatinine>0&&i(a.date)),s=[...new Set(u.map(a=>a.date))].sort(),l=[...new Set(o.filter(a=>a.method==="direct"&&Number.isFinite(a.egfr)&&a.egfr>0&&i(a.date)).map(a=>a.date))].sort(),p=s.length>=2&&N(s[0],s.at(-1)),$=s.length>=3?"合格血肌酐值点数≥3":`合格血肌酐值点数${s.length}（不足3）`,d=p?"时间跨度>6个月":s.length>=2?"时间跨度未超过6个月":l.length>=2?`直接eGFR观察跨度${N(l[0],l.at(-1))?">6个月":"未超过6个月"}（血肌酐跨度无法确定）`:"时间跨度无法确定",c=[...new Set(o.filter(a=>i(a.date)).map(a=>a.date))].sort(),D=c.length>=2&&N(c[0],c.at(-1)),h=e&&e.state!=="pending"&&Number.isFinite(e.annualSlope)&&D,g=[];s.length<3&&g.push("合格血肌酐值不足3个不同日期"),p||g.push(s.length>=2?"时间跨度未超过6个月":"缺少足够有效日期，无法确定时间跨度"),o.some(a=>a.method==="direct"||a.creatinine==null)&&g.push("含直接eGFR点，不能计为合格血肌酐点"),o.some(a=>!i(a.date)||a.creatinine!=null&&(!Number.isFinite(a.creatinine)||a.creatinine<=0))&&g.push("部分取点日期或血肌酐值无效"),s.length!==u.length&&g.push("同日重复取点，需选择一个纳入点"),!h&&e?.state==="pending"&&e.reason&&g.push(e.reason);let x=h&&g.length===0,b=h?-e.annualSlope:null,I=h?`eGFR年下降率推算为 ${(Object.is(b,-0)?0:b).toFixed(2)} mL/min/1.73 m²/年${b<0?"（负值表示eGFR上升）":b===0?"（未见年化下降）":""}`:"eGFR年下降率：证据不足无法计算",f=x?b>5?"符合CKD快速进展":"未符合CKD快速进展":t,m=`${$}，${d}，${x?"符合推算要求":`未满足推算要求${g.length?`（${g.join("；")}）`:""}`}，${I}${h&&!x?"（仅供参考）":""}`,y=x?`试验参与者当前${f}`:t;return{shortConclusion:f,resultText:m,interpretation:y,meetsRequirements:x,annualDecline:b,reasons:g,observedSpanDays:n.spanDays,observedDateCount:n.dates.length}}window.localV1Reference=({points:e,age:r,sex:t,v1:n})=>{let i=e.find(l=>l.kind==="screening");if(!i)throw Error("请先补充筛选期日期和血肌酐");if(!Number.isInteger(r)||!t)throw Error("请核对当前年龄（整岁）和性别");let o=e.filter(l=>l.status==="included").map(l=>{let p=q(l.date,{age:r,ageReferenceDate:i.date}).age;if(!Number.isInteger(p)||p<18||p>110)throw Error("请核对取点日期及年龄");return{...l,egfr:F({age:p,sex:t,creatinine:l.creatinine})}}).sort((l,p)=>l.date.localeCompare(p.date)),u=A({measurements:o}),s=L({...u,points:o},{recordedPoints:o});return U({...n,egfr:o.find(l=>l.kind==="screening").egfr,egfrDate:i.date},s)};})();</script>
   <script>
     /* ── STATE ── */
     let registeredProfile = null,entryCenters=[],contactEmail='';
@@ -1407,7 +1434,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       const body=JSON.stringify({id:crypto.randomUUID(),visitor,event,mode:usageMode,page:location.pathname.startsWith('/cra/')?'calculator':'entry'});
       navigator.sendBeacon(portalOrigin()+'/cra/portal/visit',body);}catch{}
     }
-    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';document.getElementById('v1-fields').hidden=mode!=='audit';document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('screening-lookup-row').hidden=mode==='single';by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('leave-v1').hidden=mode!=='audit';by('sid-label').textContent=mode==='audit'?'V1 筛选号 · '+(subject?.screeningId||''):'筛选号或姓名缩写（选填）';by('lookup-btn').textContent='查询/导入';if(record&&changed)usageEvent('mode');}
+    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';resetV1Position();document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('screening-lookup-row').hidden=mode==='single';by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('leave-v1').hidden=mode!=='audit';by('sid-label').textContent=mode==='audit'?'V1 筛选号 · '+(subject?.screeningId||''):'筛选号或姓名缩写（选填）';by('lookup-btn').textContent='查询/导入';if(record&&changed)usageEvent('mode');}
 
     function setupControls(){
       let theme='light';try{theme=localStorage.getItem('hrs307-display-mode')||'light';}catch{}setTheme(theme!=='dark');
@@ -1489,7 +1516,10 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     /* ── INIT ── */
     window.addEventListener('DOMContentLoaded', () => {
       setupControls();
-      for(const id of ['scr-tbody','v1-fields']){
+      for(const event of ['input','change'])by('v1-fields').addEventListener(event,clearV1Result);
+      by('review-sid').oninput=e=>{e.target.value=e.target.value.trim().replace(/^CN[ -]?/i,'');by('daily-alert').textContent=''};
+      by('add-screen').onclick=()=>{const row=one('tr[data-type=screening]');row.scrollIntoView({block:'center'});field(row,'dt-year').focus()};
+      for(const id of ['scr-tbody']){
         document.getElementById(id).addEventListener('input',invalidatePreview);
         document.getElementById(id).addEventListener('change',invalidatePreview);
       }
@@ -1503,7 +1533,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     /* ── SEX TOGGLE ── */
     function setSex(s) {
-      if (linkedSubmitting || lockedBaseline&&!lockedBaseline.manual&&lockedBaseline.sex) return;
+      if (linkedSubmitting) return;
 
       sex = s;
       document.getElementById('btn-male').classList.toggle('active', s === 'M');
@@ -1531,7 +1561,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     <td><input type="number" inputmode="decimal" enterkeyhint="next" class="scr-inp nav-inp" data-id="${id}" aria-label="血肌酐（μmol/L）" placeholder="数值" min="10" max="2000" step="any" /></td>
     <td class="center">
       ${isScr ? '<span class="scr-badge screening">筛选期</span>' : `<button type="button" class="del-btn" onclick="delRow(${id})">删除</button>`}
-      <span class="row-note">锁定</span>
+      <span class="row-note"></span>
     </td>
     <td class="next-point-cell"><span>空格或回车换行</span><button type="button" class="next-point" onpointerdown="event.preventDefault()" onclick="nextPoint(this.closest('tr').querySelector('.scr-inp'))">下一行 ↓</button></td>`;
       if (isScr) tbody.insertBefore(tr, tbody.firstChild);
@@ -1541,12 +1571,17 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     function delRow(id) {
       const tr=document.querySelector('#scr-tbody tr[data-id="'+id+'"]');
-      if(!tr||tr.dataset.type!=='history'||tr.dataset.locked||tr.querySelector('.del-btn').disabled)return;
+      if(!tr||tr.dataset.type!=='history'||tr.hidden||tr.querySelector('.del-btn').disabled)return;
       const values=[readYear(tr.querySelector('.dt-year')),tr.querySelector('.dt-month').value,tr.querySelector('.dt-day').value];
       const cr=tr.querySelector('.scr-inp').value;
       const description=[values.filter(Boolean).join('-'),cr&&'血肌酐 '+cr+' μmol/L'].filter(Boolean).join(' · ');
-      if(description&&!confirm('确认删除这条历史记录？\n'+description))return;
-      tr.remove();
+      if(tr.hasAttribute('data-import-index')){
+        if(!confirm('仅从本次核查移除这条导入记录？原记录会保留。\n'+description))return;
+        tr.hidden=true;
+      }else{
+        if(description&&!confirm('确认删除这条历史记录？\n'+description))return;
+        tr.remove();
+      }
       invalidatePreview();
     }
 
@@ -1568,9 +1603,9 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     function nextPoint(input) {
       if (!input || input.disabled || input.closest('[inert]')) return;
       const current = input.closest('tr');
-      if (!current || current.dataset.locked) return;
+      if (!current || current.hidden) return;
       let next = current.nextElementSibling;
-      while (next && (next.dataset.locked || next.querySelector('.dt-year').disabled)) next = next.nextElementSibling;
+      while (next && (next.hidden || next.querySelector('.dt-year').disabled)) next = next.nextElementSibling;
       if (!next) {
         if (document.querySelector('.add-btn').disabled) return;
         addRow('history');
@@ -1724,7 +1759,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       return needsReview ? {
         color: 'yellow', icon: '⚠️', rapid: false,
         title: `${prescreen ? '预筛' : ''}暂未支持快速进展 · 需复核`,
-        desc: `eGFR年变化率 ${(-annualDecline).toFixed(2)} 未严格低于 −5，且${twoPoint ? '当前仅有2个纳入点' : `拟合波动较大（R²=${r2.toFixed(3)}）`}。补充或核实合格历史记录后再确认路径。`
+        desc: ''
       } : {
         color: 'teal', icon: '→', rapid: false,
         title: `${prescreen ? '预筛趋势' : ''}未支持“eGFR 快速进展”路径`,
@@ -1756,10 +1791,8 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     function calculate() {
       if (usageMode === 'single') return calculateSingle();
-      if(usageMode==='audit')return runPreview();
+      if(usageMode==='audit'&&all('tr[data-type=screening] input').some(input=>input.value))return runPreview();
       if(!sex)return showError('请选择性别');
-      document.querySelectorAll('#v1-fields input,#v1-fields select').forEach(e=>{e.disabled=false;if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?'unknown':'';});
-      document.getElementById('v1-drugs').hidden=true;
       setUsageMode(usageMode,false);
       document.getElementById('v1-decision').hidden=true;
 
@@ -1774,6 +1807,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       const points = [];
 
       for (const row of rows) {
+        if(row.hidden)continue;
         const y2 = readYear(row.querySelector('.dt-year'));
         const mRaw = row.querySelector('.dt-month').value.trim();
         const dRaw = row.querySelector('.dt-day').value.trim();
@@ -1865,6 +1899,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     }
 
     function renderResults({ slope, annualDecline, referenceEgfr, r2, v, xs, ys, labels, intercept, twoPoint, shortSpan, prescreen, spanDays, included, excluded }) {
+      bottomFields();
       document.getElementById('result-panel').classList.remove('single-point');
       document.getElementById('r-reference-label').textContent = prescreen ? '预筛末次 eGFR' : '筛选期 eGFR';
       document.getElementById('r-last-egfr').textContent = referenceEgfr.toFixed(2);
@@ -1965,8 +2000,8 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       if(!screening)return;
       const {inputs,matrix,state}=screening;
       const tri=v=>v==='yes'?'有':v==='no'?'无':'未确定';
-      const rapid=matrix?.rapid==='yes'?'有':'无';
-      const outcome=document.getElementById('v1-outcome');outcome.textContent=({pass:'筛选成功',fail:'筛选失败',pending:'待补充，暂无法判定'})[state];outcome.dataset.state=state;
+      const rapid=matrix?.rapidEvidence==='insufficient'?'资料不足':matrix?.rapid==='yes'?'有':'无';
+      const outcome=document.getElementById('v1-outcome');outcome.textContent=({pass:'符合',fail:'不符合',pending:'待补充，暂无法判定'})[state];outcome.dataset.state=state;
       document.getElementById('v1-delivery').textContent='';
       const facts=document.getElementById('v1-facts');facts.replaceChildren();
       const entries=[['V1 eGFR',inputs.egfr==null?'未填写':Number(inputs.egfr).toFixed(2),'mL/min/1.73m²'],['UACR',inputs.uacr??'未填写','mg/g'],['CVD病史',tri(inputs.cvd),''],['CKD快速进展',rapid,''],['随机日启药计划',tri(inputs.planned),inputs.drugs?.join('、')||'']];
@@ -2027,6 +2062,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       addRow('screening');
       addRow('history'); addRow('history'); addRow('history');
       document.getElementById('result-panel').style.display = 'none';
+      by('review-sid').value='';
       document.querySelectorAll('#v1-fields input,#v1-fields select').forEach(e=>{e.disabled=false;if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?'unknown':'';});
       document.getElementById('v1-drugs').hidden=true;
       setUsageMode(usageMode,false);
@@ -2125,32 +2161,85 @@ function setPointStatus(row,status,reason=''){
  // Legacy exclusions and reviewed points remain read-only decisions.
  row.dataset.status=status;
  const note=row.querySelector('.row-note');
- note.textContent=status==='included'?'锁定':'已排除';
+ note.textContent=status==='included'?'':'已排除';
  note.title=reason||qualityText[status]||'';
 }
 function rowData(r){
  return {parts:['dt-year','dt-month','dt-day'].map(k=>field(r,k).value),century:field(r,'dt-year').dataset.century||'20',
   creatinine:field(r,'scr-inp').value,status:r.dataset.status||'included'};
 }
-function fillRow(row,x,locked=false){
+function fillRow(row,x){
  const [y,m,d]=x.parts||String(x.date||'').split('-');
  setYear(field(row,'dt-year'),x.parts&&y?.length===2?(x.century||'20')+y:y||'');
  field(row,'dt-month').value=m||'';field(row,'dt-day').value=d||'';
  field(row,'scr-inp').value=x.creatinine??'';
  if(row.dataset.type==='history'){
-  const status=locked?(x.included?'included':'excluded'):x.status||'included';
+  const status=x.status||'included';
   setPointStatus(row,status,x.exclusionReason);
  }
- if(locked){
-  row.dataset.locked='true';delete row.dataset.supplemental;
-  row.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
-  field(row,'del-btn').hidden=true;
+}
+function fillImported(row,index,edit){
+ const source=subject.rows[index];
+ const value=source.unit==='mg/dL'?Number((Number(source.creatinine)*88.4).toFixed(8)):source.creatinine;
+ row.dataset.importIndex=index;delete row.dataset.supplemental;
+ row.hidden=!!edit?.remove;
+ fillRow(row,{date:source.date,creatinine:value,status:source.included===false?'excluded':'included',exclusionReason:source.exclusionReason});
+ row.imported=rowData(row);
+ if(edit&&!edit.remove){
+  fillRow(row,{...row.imported,parts:edit.parts||edit.date?.split('-')||row.imported.parts,
+    century:edit.century||edit.date?.slice(0,2)||row.imported.century,
+    creatinine:edit.creatinine??value,exclusionReason:source.exclusionReason});
+ }
+ for(const input of row.querySelectorAll('input'))input.title='预筛导入，可在本次核查中修订';
+}
+function readImportEdit(row,verify=false){
+ const index=Number(row.dataset.importIndex);
+ if(row.hidden)return {index,remove:true};
+ const initial=row.imported,value=rowData(row),change={index};
+ const [y,m,d]=value.parts;
+ if(value.century!==initial.century||value.parts.some((v,i)=>v!==initial.parts[i])){
+  if(verify){
+   const date=y.length===2&&m&&d&&parseDateParts(value.century+y,m,d);
+   if(!date)throw Error('请补齐导入记录的检测日期');
+   change.date=date.toISOString().slice(0,10);
+  }else{change.parts=value.parts;change.century=value.century}
+ }
+ if(!value.creatinine||Number(value.creatinine)!==Number(initial.creatinine)){
+  if(verify&&(!value.creatinine||Number(value.creatinine)<10||Number(value.creatinine)>2000))throw Error('请核对导入的血肌酐。要移除整条记录，请点删除。');
+  change.creatinine=verify?Number(value.creatinine):value.creatinine;
+ }
+ return Object.keys(change).length>1?change:null;
+}
+function importEdits(verify=false){
+ return all('#scr-tbody tr[data-import-index]').map(row=>readImportEdit(row,verify)).filter(Boolean);
+}
+function updateImportNotes(){
+ const box=by('import-notes'),hint=by('point-supplement-hint');
+ box.replaceChildren();hint.hidden=!subject||!!subject.manual;
+ if(hint.hidden)return;
+ function line(text,restore){
+  const wrap=el('div','','change-line',box);
+  el('span',text,'',wrap);
+  const btn=el('button','恢复','mini',wrap);btn.type='button';
+  btn.onclick=()=>{
+   if(linkedSubmitting||!prepareEdit())return;
+   restore();invalidatePreview();
+  };
+ }
+ if(subject.age&&ageEdited)line('年龄 '+subject.age+' → '+(by('age').value||'待填写')+' 岁',()=>{by('age').value=subject.age;ageEdited=false});
+ const newSex=sex==='F'?'女':sex==='M'?'男':'';
+ if(subject.sex&&newSex!==subject.sex)line('性别 '+subject.sex+' → '+newSex,()=>setSex(subject.sex==='女'?'F':'M'));
+ const desc=p=>p.parts.map((v,i)=>v?(i?v:p.century+v):'—').join('-')+'　'+(p.creatinine||'待填写');
+ for(const row of all('#scr-tbody tr[data-import-index]')){
+  const change=readImportEdit(row);
+  row.classList.toggle('revised',!!change);
+  if(change)line(desc(row.imported)+(change.remove?' → 已移除':' → '+desc(rowData(row))),()=>fillImported(row,change.index));
  }
 }
 function readForm(){
  const screening=one('tr[data-type=screening]');
  return {ageEdited,age:by('age').value,sex:sex==='F'?'女':sex==='M'?'男':'',...rowData(screening),
-  history:all('#scr-tbody tr[data-type=history]:not([data-locked])').map(rowData),
+  rowEdits:importEdits(),history:all('#scr-tbody tr[data-type=history]:not([data-import-index])').map(rowData),
   v1:{uacr:by('v1-uacr').value,cvd:by('v1-cvd').value,planned:by('v1-planned').value,drugs:all('#v1-drugs input:checked').map(x=>x.value)}};
 }
 function verifiedInput(){
@@ -2244,10 +2333,16 @@ function flushDraft(){
  return false;
 }
 function invalidatePreview(){
+ if(publicQR){
+  lastReport=null;by('result-panel').style.display='none';hideDecision();return;
+ }
  if(changing||!entryScope||linkedSubmitting||!prepareEdit())return;
  edited=true;unsaved=true;linkedRequestId=null;activePreview=null;lastReport=null;
  by('result-panel').style.display='none';by('submit-review').hidden=true;
- if(subject){shownSubmission=null;calcButton().parentElement.hidden=false;info('修改未提交')}
+ if(subject){
+  if(!by('v1-next').hidden)resetV1Position();
+  shownSubmission=null;calcButton().parentElement.hidden=false;info('修改未提交');updateImportNotes()
+ }
  keep();
 }
 
@@ -2272,7 +2367,8 @@ function clearDisplay(){
  setEntryEnabled(true);
  by('result-panel').style.display='none';by('v1-decision').hidden=true;by('submit-review').hidden=true;
  one('.chart-card').hidden=false;one('.reset-btn').hidden=true;
- by('btn-female').inert=by('btn-male').inert=false;
+ by('point-supplement-hint').hidden=true;by('import-notes').replaceChildren();
+ by('review-sid').value='';hideDecision();resetV1Position();
  by('age').disabled=false;one('.add-btn').disabled=false;
  all('#v1-fields input,#v1-fields select').forEach(el=>el.disabled=false);
  calcButton().disabled=false;calcButton().parentElement.hidden=false;
@@ -2291,21 +2387,23 @@ function restore(record,saved=null,explicit=false){
   const changed=!!subject&&!!(saved||record)&&(saved?saved.baseline:record.baselineDigest||null)!==(base?.baselineDigest||null);
   ageEdited=!!form.ageEdited;
   by('age').value=(base&&!ageEdited?base.age:null)??form.age??subject?.age??'';
-  const gender=base?.sex||form.sex||subject?.sex;
+  const gender=(!changed&&(saved?form.sex:form.sexOverride))||base?.sex||form.sex||subject?.sex;
   setSex(gender==='女'?'F':gender==='男'?'M':'');
   lockedBaseline=subject;
-  const points=(base?.rows||[]).filter(x=>x.creatinine!=null);
+  const points=base?.rows||[];
+  const edits=new Map((!changed&&form.rowEdits||[]).map(edit=>[edit.index,edit]));
   by('scr-tbody').replaceChildren();rowId=0;
   addRow('screening');fillRow(by('scr-tbody').firstElementChild,form);
-  for(const x of points){
-   addRow('history');fillRow(by('scr-tbody').lastElementChild,{...x,creatinine:x.unit==='mg/dL'?Number(x.creatinine)*88.4:x.creatinine},true);
+  for(const [index,x] of points.entries()){
+   if(x.creatinine==null||String(x.creatinine).trim()==='')continue;
+   addRow('history');fillImported(by('scr-tbody').lastElementChild,index,edits.get(index));
   }
   for(const x of form.history||[]){addRow('history');fillRow(by('scr-tbody').lastElementChild,x)}
   if(!points.length&&!form.history?.length)for(let n=0;n<3;n++)addRow('history');
   const extra=form.v1||{};
   by('v1-uacr').value=extra.uacr??'';by('v1-cvd').value=extra.cvd||'unknown';by('v1-planned').value=extra.planned||'unknown';
   by('v1-drugs').hidden=extra.planned!=='yes';all('#v1-drugs input').forEach(el=>el.checked=!!extra.drugs?.includes(el.value));
-  by('btn-male').inert=by('btn-female').inert=!!base?.sex;
+  updateImportNotes();
   one('.add-btn').hidden=false;
   calcButton().querySelector('span').textContent=subject?'计算并预览':'计算';
   edited=!!saved;info(subject?(saved?'草稿未提交':base?'已导入项目组取点':'人工补录'):'');
@@ -2317,7 +2415,7 @@ function restore(record,saved=null,explicit=false){
     calcButton().parentElement.hidden=!record.delivery.startsWith('rejected:');
    }
   }
-  if(changed)info('项目组取点有更新，请核对后重算');
+  if(changed)info('预筛版本已更新，旧版取点修订未套用，请核对后重算');
   if(saved&&subject&&draftBase!==(subject.current?.id||null))info('提交记录已更新，请核对草稿');
   address();
  }finally{changing=false}
@@ -2342,7 +2440,13 @@ function feedback(message='',label='',fn=null){
 }
 function sourceDate(source,separator=' · '){
  const it=source.item;
- if(!it)return '项目名单';
+ if(!it){
+  const time=value=>Number.isFinite(Date.parse(value))?stamp(value):'';
+  if(source.kind==='submitted')return '本人送审 '+time(source.savedAt);
+  if(source.kind==='draft')return '本机保存 '+time(source.savedAt);
+  if(source.kind==='project')return [source.reviewedAt&&'项目组复核 '+time(source.reviewedAt),source.count+' 条'+(source.first?' · 检测 '+source.first+(source.first===source.last?'':' 至 '+source.last):'')].filter(Boolean).join(separator);
+  return '项目名单';
+ }
  const at=value=>stamp(value)+':'+new Date(value).toISOString().slice(17,19);
  const first=it.firstSavedAt||it.savedAt;
  const count=it.count??it.points?.length,from=it.first??it.points?.at(-1)?.date,to=it.last??it.points?.[0]?.date;
@@ -2372,13 +2476,22 @@ async function findParticipant(){
    offerNew(raw.toUpperCase());
    return;
   }
+  const seen=new Set();
+  for(const src of [...sources]){
+   if(!src.screeningId||seen.has(src.screeningId))continue;
+   seen.add(src.screeningId);
+   const saved=draft(src.screeningId.slice(2));
+   if(saved&&saved.ref===(src.subjectRef||null))sources.push({kind:'draft',screeningId:src.screeningId,
+    initials:src.initials,subjectRef:src.subjectRef,siteCode:src.siteCode,savedAt:saved.at});
+  }
   if(sources.length===1)return await pickSource(sources[0],ticket);
-  pointPage('选择要导入的记录');
-  el('p','找到 '+sources.length+' 个来源，请核对本人保存时间（北京时间）和检测日期。');
+  pointPage('选择导入版本');
+  el('p','找到 '+sources.length+' 个来源，请核对中心和时间（北京时间）。仅导入选中的一版。');
   const list=el('div','','point-list');
   for(const source of sources){
    const title=[...new Set([source.initials,source.screeningId,source.item?.screeningId,source.item?.patientCode,source.item?.label].filter(Boolean))].join(' · ');
-   const btn=act(title+(source.suggested?' · 预筛待关联':''),async()=>{panel.close();await pickSource(source,ticket)},'',list);
+   const name=source.item?'我的记录':({project:'项目组预筛',submitted:'我的最近送审',draft:'本机草稿',roster:'项目名单'})[source.kind]||'项目名单';
+   const btn=act(name+' · '+title+(source.suggested?' · 预筛待关联':''),async()=>{panel.close();await pickSource({...source,chosen:true},ticket)},'',list);
    el('small',[(source.siteCode||source.screeningId?.slice(0,5))&&'中心 '+(source.siteCode||source.screeningId.slice(0,5)),sourceDate(source,'\n')].filter(Boolean).join('\n'),'record-time',btn);
   }
  }catch(e){if(ticket===serial)feedback(e.message)}
@@ -2394,18 +2507,27 @@ async function pickSource(source,ticket){
   if(ticket!==serial||by('sid').value.trim()!==raw)return;
   if(group.revision!==item.revision)throw Error('记录已更新，请重新查询');
  }
- if(screeningId){
+ if(screeningId&&!group){
   setQuery(screeningId.slice(2));
-  return lookupScreening(false,null,{...source,group});
+  return lookupScreening(source.kind==='submitted',null,source);
  }
  if(!group)return;
  const open=()=>{
   if(ticket!==serial||!flushDraft())return;
+  if(subject){subject=null;setUsageMode('free')}
   loadDaily(group);
-  feedback('已导入 '+group.label+' · '+sourceDate(source));
+  if(screeningId)setQuery(screeningId.slice(2));
+  const text='已导入 '+group.label+' · 我的记录 · '+sourceDate(source);
+  if(source.suggested&&screeningId&&group.points.length){
+   feedback(text,'核对并导入预筛取点',()=>openTarget(group,screeningId.slice(2)));
+  }else feedback(text);
  };
+ if(source.chosen){
+  if((subject?draft('free'):hasTypedPoints()||by('age').value)&&!confirm('打开所选版本将替换当前日常草稿，继续吗？'))return;
+  return open();
+ }
  if(hasTypedPoints()||by('age').value){
-  if(currentGroup?.id===group.id&&currentGroup.revision===group.revision){
+  if(!subject&&currentGroup?.id===group.id&&currentGroup.revision===group.revision){
    setQuery('');feedback('已打开此记录，保留当前输入。');return;
   }
   return feedback('已找到 '+group.label+'。打开会替换当前日常草稿。','替换并导入',open);
@@ -2417,37 +2539,6 @@ function loadDaily(group){
  const screening=group.points.find(p=>p.kind==='screening');
  restore(null,{group:pointer(group),data:{age:group.age,sex:group.sex,...screening,history:group.points.filter(p=>p.kind==='history')},at:group.savedAt});
  invalidatePreview();
-}
-function mergeSavedPoints(group){
- const existing=new Map();
- for(const row of all('#scr-tbody tr')){
-  let point;
-  try{point=asPoint(row)}catch{if(row.dataset.locked)continue;return '当前有未填写完整的记录，请先核对。'}
-  if(point)existing.set(point.date,point.creatinine);
- }
- const screen=one('tr[data-type=screening]');
- const screenDate=asPoint(screen)?.date;
- const blanks=all('tr[data-type=history]:not([data-locked])').filter(r=>!field(r,'scr-inp').value);
- const issues=[];let count=0;
- for(const point of group.points){
-  if(existing.has(point.date)){
-   if(Math.abs(existing.get(point.date)-point.creatinine)>1e-8)issues.push(point.date+' 同日数值不同');
-   continue;
-  }
-  if(point.kind==='screening'&&(screenDate||[...existing.keys()].some(d=>d>=point.date))||
-     screenDate&&point.date>=screenDate){
-   issues.push(point.date+' 筛选日期冲突');continue;
-  }
-  let row=point.kind==='screening'?screen:blanks.shift();
-  if(!row){addRow('history');row=by('scr-tbody').lastElementChild}
-  fillRow(row,point);count++;
- }
- if(count){
-  if(!by('age').value&&group.age){by('age').value=group.age;ageEdited=true}
-  if(!readForm().sex&&group.sex)setSex(group.sex==='女'?'F':'M');
-  currentGroup=pointer(group);updatePointTools();invalidatePreview();
- }
- return [count?'已补充 '+count+' 条肌酐':'已保留现有取点',...issues].join(' · ');
 }
 function screeningField(title){
  const field=input(title,'6 位数字');
@@ -2552,7 +2643,7 @@ async function lookupScreening(explicit=false,selected=null,source=null){
  if(!/^\d{6}$/.test(sid))return showToast('请输入CN后面的6位数字');
  if(!flushDraft())return;
  let carry=selected;
- if(!carry&&usageMode==='free'&&hasTypedPoints()){
+ if(!carry&&usageMode==='free'&&hasTypedPoints()&&!source?.chosen&&source?.kind!=='draft'&&!explicit){
   try{carry={...collectPoints(),label:currentGroup?.label||'当前日常记录',source:currentGroup,dailyAt:draft('free')?.at}}
   catch(e){return showError(e.message)}
  }
@@ -2569,33 +2660,23 @@ async function lookupScreening(explicit=false,selected=null,source=null){
   if(fresh.screeningId!=='CN'+sid||(!fresh.manual&&!fresh.locked))throw Error('筛选号或取点不匹配');
   if(source&&Object.hasOwn(source,'subjectRef')&&(source.subjectRef||null)!==(fresh.subjectRef||null))throw Error('参与者关联已变化，请重新查询');
   const saved=draft(sid);
+  if(source?.kind==='project'&&fresh.baselineDigest!==source.baselineDigest)throw Error('项目组取点已更新，请重新查询');
+  if(source?.kind==='submitted'&&fresh.current?.id!==source.submissionId)throw Error('送审版本已更新，请重新查询');
+  if(source?.kind==='draft'&&saved?.at!==source.savedAt)throw Error('本机草稿已变化，请重新查询');
+  if(!selected&&source?.kind!=='project'&&(saved&&!explicit?saved.baseline===null:fresh.current?.inputMode==='manual'))fresh={...fresh,manual:true};
   if(source?.missing&&!saved&&!fresh.current){
    info('');setEntryEnabled(true);offerNew('CN'+sid,true);return;
   }
   if(saved&&saved.ref!==(fresh.subjectRef||null))throw Error('参与者关联已变化，草稿已保留，请联系项目组核对');
   subject={...fresh,sid};setUsageMode('audit');
   if(explicit&&!fresh.current){restore(null,saved||null);showError('原提交记录不可用，请核对筛选号');return}
-  if(saved&&!explicit)resume(saved);else restore(fresh.current,null,explicit);
+  if(source?.kind==='project')restore(null,null,!!saved);
+  else if(saved&&!explicit)resume(saved);else restore(fresh.current,null,explicit);
   if(selected){await showImport(selected);return}
   const text=fresh.screeningId+(fresh.initials?' · '+fresh.initials:'');
-  let note=source?.missing&&!fresh.current&&!saved?'未找到匹配记录，可手工补录。':text+(source&&!source.missing?' · '+sourceDate(source):'');
-  const group=source?.group;
-  if(group&&source.suggested&&!group.points.length){
-   feedback(note+' · 已登记，暂无肌酐取点。');return;
-  }
-  if(group&&source.suggested){
-   feedback(note+' · 预筛待关联，请核对是否为同一人。','核对并导入预筛取点',()=>showImport(group));
-   return;
-  }
-  if(group){
-   if(saved||fresh.current)note+=' · 已恢复'+(saved?'本机草稿':'本人提交');
-   else note+=' · '+mergeSavedPoints(group);
-  }
-  if(carry){
-   feedback(note+' 当前日常取点仍保存在本机。','核对并导入日常取点',()=>showImport(carry));
-  }else if(group&&(saved||fresh.current)){
-   feedback(note,'核对云端取点',()=>showImport(group));
-  }else feedback(note);
+  const note=text+(source&&!source.missing?' · '+sourceDate(source):'');
+  if(carry)feedback(note+' 当前日常取点仍保存在本机。','核对并导入日常取点',()=>showImport(carry));
+  else feedback(note);
  }catch(e){
   if(ticket===serial){info('查询未完成');showError(e.message);if(panel.open)pointError(e.message)}
  }finally{if(ticket===serial){by('lookup-btn').disabled=false;setEntryEnabled(usageMode!=='audit'||!!subject);updatePointTools()}}
@@ -2634,7 +2715,108 @@ function resetInputs(){
   clearDisplay();resetAll();setEntryEnabled(usageMode!=='audit');draftTools();address();
  }finally{changing=false}
 }
+function resetV1Position(){
+ by('scr-history').after(by('v1-fields'));
+ by('v1-next').hidden=true;by('v1-form-title').textContent='V1 筛选检查与病史';
+ by('daily-submit').hidden=true;by('v1-fields').hidden=usageMode!=='audit';
+}
+function hideDecision(){
+ for(const id of ['v1-decision','submit-review','daily-submit'])by(id).hidden=true;
+ by('v1-message').textContent='';
+}
+function bottomFields(){
+ by('v1-decision').before(by('v1-fields'));
+ by('v1-fields').hidden=false;
+ by('v1-next').hidden=false;
+ by('v1-form-title').textContent='继续 V1 核查';
+ by('v1-review').textContent=subject?'重新核查 V1':'查看 V1 筛选参考';
+ by('v1-message').textContent='';
+ by('v1-missing').hidden=!!activePreview||!lastReport?.prescreen;
+}
+function clearV1Result(){
+ if(by('v1-next').hidden)return invalidatePreview();
+ hideDecision();linkedRequestId=null;activePreview=null;
+ if(publicQR)return;
+ if(!prepareEdit())return;
+ shownSubmission=null;unsaved=true;edited=true;
+ if(subject){info('修改未提交');calcButton().parentElement.hidden=false}
+ keep();
+}
+function localV1Input(){
+ if(!lastReport||lastReport.singlePoint||subject)throw Error('请先计算年变化率');
+ const data=collectPoints(),v1=readForm().v1;
+ if(!data.points.some(p=>p.kind==='screening'))throw Error('请先填写筛选期检测日期和血肌酐，再重新计算。');
+ if(v1.uacr===''||!Number.isFinite(Number(v1.uacr))||Number(v1.uacr)<0)throw Error('请填写有效的 UACR');
+ if(v1.cvd==='unknown')throw Error('请选择是否有 CVD 病史');
+ if(v1.planned==='unknown')throw Error('请选择随机日是否计划启用药物');
+ if(v1.planned!=='yes')v1.drugs=[];
+ if(v1.planned==='yes'&&!v1.drugs.length)throw Error('请选择计划启用的药物类别');
+ return {...data,v1};
+}
+function previewDailyV1(){
+ if(lastReport?.prescreen){by('add-screen').click();return}
+ if(subject)return runPreview(true);
+ hideDecision();
+ try{
+  const data=localV1Input();
+  const screening=window.localV1Reference(data);
+  renderV1Decision(screening);
+  by('v1-delivery').textContent='本机预览 · 未提交';
+  const id=currentGroup?.screeningId||by('sid').value.trim();
+  if(/^(CN)?\d{6}$/i.test(id))by('review-sid').value=id.slice(-6);
+  by('daily-submit').hidden=false;by('daily-alert').textContent='';
+  by('v1-decision').scrollIntoView({block:'start'});
+ }catch(e){by('v1-message').textContent=e.message}
+}
+async function continueV1(){
+ const button=by('review-link');
+ if(button.disabled||subject||by('daily-submit').hidden)return;
+ try{
+  const data=localV1Input(),digits=by('review-sid').value.trim();
+  if(!/^\d{6}$/.test(digits))throw Error('请填写 CN 后的 6 位筛选号');
+  const sid='CN'+digits;
+  if(currentGroup?.screeningId&&currentGroup.screeningId!==sid||currentGroup?.siteCode&&currentGroup.siteCode!==sid.slice(0,5))throw Error('筛选号与已打开的记录不符，请核对');
+  if(publicQR)return handoff('v1',sid,data.v1);
+  button.disabled=true;await stageDailyV1({...data,query:sid});
+ }catch(e){by('daily-alert').textContent=e.message}
+ finally{button.disabled=false}
+}
+function transferForm(data){
+ return {age:data.age,sex:data.sex,...data.points.find(p=>p.kind==='screening'),
+  history:data.points.filter(p=>p.kind==='history'),v1:data.v1};
+}
+// Continue with just the chosen observations. Lookup verifies identity and
+// the previous submission, without silently adding a different set of points.
+async function stageDailyV1(data){
+ const sid=data.query.slice(2);
+ if(!/^CN\d{6}$/.test(data.query)||!entryScope||!flushDraft())return;
+ const ticket=++serial;
+ one('.page').inert=true;
+ let start=false;
+ try{
+  let fresh;
+  try{fresh=await calcRequest('/lookup?screening='+sid)}
+  catch(e){
+   if(e.status!==404||e.message!=='未查找到相关数据')throw e;
+   fresh={screeningId:data.query};
+  }
+  if(ticket!==serial||fresh.screeningId!==data.query)throw Error('筛选号有变化，请重新核对');
+  const previous=draft(sid);
+  if(previous&&previous.ref!==(fresh.subjectRef||null))throw Error('参与者关联已变化，请先核对本机草稿');
+  const details=[data.query,fresh.initials,fresh.subjectRef?'项目名单已匹配':'未匹配项目名单，请核对编号'].filter(Boolean).join(' · ');
+  if(!confirm(details+'\n仅用本次填写的 '+data.points.length+' 条取点预览，不合并其他版本。'+
+    (previous?'继续将替换此编号的本机 V1 草稿。':'')+(fresh.current?'已有送审记录，确认提交后会生成新版。':'')+'\n核对为同一人后继续。'))return;
+  subject={sid,screeningId:data.query,subjectRef:fresh.subjectRef,initials:fresh.initials,manual:true,current:fresh.current};
+  setQuery(sid);setUsageMode('audit');
+  restore(null,{ref:subject.subjectRef||null,baseline:null,data:transferForm(data),at:new Date().toISOString(),from:fresh.current?.id||null});
+  invalidatePreview();feedback(details+' · 本次录入版');
+  start=true;
+ }finally{one('.page').inert=false}
+ if(start)await runPreview(true);
+}
+
 function displayReport(r,v){
+ if(!v)bottomFields();
  const c=r.calculation,pts=c.points||[],ok=c.state==='ready',s=r.conclusion;
  const el=by('result-panel');el.classList.remove('single-point');el.style.display='block';
  by('r-reference-label').textContent='筛选期 eGFR';
@@ -2665,8 +2847,11 @@ function displayReport(r,v){
  const sent=v&&v.delivery;
  by('v1-delivery').textContent=v?deliveryText(sent)+' · '+versionStamp(v.savedAt):'未提交';
  one('.reset-btn').hidden=!v||!['pending','received'].includes(sent);
- by('submit-review').textContent=subject.current?'确认更新提交':'确认提交';
- by('submit-review').hidden=!!v;
+ by('submit-review').textContent=subject.current?'确认更新并提交项目组复核':'确认提交项目组复核';
+ const inputs=r.screening?.inputs;
+ const incomplete=inputs?.uacr==null||inputs.cvd==='unknown'||inputs.planned==='unknown'||(inputs.planned==='yes'&&!inputs.drugs?.length);
+ by('submit-review').hidden=!!v||incomplete;
+ if(!v&&incomplete)by('v1-message').textContent='请补齐 UACR、CVD 病史和随机日用药计划后核查。';
  if(v&&['pending','withdraw_pending'].includes(sent))pollReceipt(v);
 }
 function deliveryText(state){
@@ -2705,10 +2890,11 @@ function postBody(){
   entryScope,subjectRef:base.subjectRef,basedOn:draftBase};
  if(base.manual)return {...common,inputMode:'manual',screeningId:base.screeningId,age:data.age,sex:data.sex};
  return {...common,baselineId:base.baselineId,baselineDigest:base.baselineDigest,
-  ...(!base.sex?{sexSupplement:data.sex}:{}),
+  ...(!base.sex?{sexSupplement:data.sex}:data.sex!==base.sex?{sexOverride:data.sex}:{}),
+  ...(importEdits().length?{rowEdits:importEdits(true)}:{}),
   ...(ageEdited||!base.age?{ageOverride:{age:data.age,referenceDate:data.date}}:{})};
 }
-async function runPreview(){
+async function runPreview(focusV1=false){
  if(!subject||linkedSubmitting)return;
  try{
   hideError();
@@ -2718,8 +2904,11 @@ async function runPreview(){
   const result=await calcRequest('/preview',{...body,id});
   activePreview={body,id};shownSubmission=null;
   displayReport(result,null);usageEvent('calculate');
-  by('result-panel').scrollIntoView({block:'start'});
- }catch(e){showError(e.message)}
+  by(focusV1?'v1-decision':'result-panel').scrollIntoView({block:'start'});
+ }catch(e){
+  if(focusV1&&!by('v1-next').hidden)by('v1-message').textContent=e.message;
+  else showError(e.message)
+ }
  finally{linkedSubmitting=false;one('.page').inert=false}
 }
 async function submitCurrent(){
@@ -2759,7 +2948,7 @@ async function withdrawSubmission(){
  finally{linkedSubmitting=false;one('.page').inert=false}
 }
 // A public tab holds only the current form. No registration or clinical reads on load.
-function handoff(action,query=''){
+function handoff(action,query='',v1){
  if(usageMode==='single')return;
  const data=hasTypedPoints()?collectPoints():{points:[]};
  if(action==='save'&&!data.points.length)throw Error('请先填写血肌酐和检测日期');
@@ -2769,14 +2958,15 @@ function handoff(action,query=''){
   if(new Set(data.points.map(p=>p.date)).size!==data.points.length)throw Error('请先核对同日重复记录');
   const screen=data.points.find(p=>p.kind==='screening');
   if(screen&&data.points.some(p=>p!==screen&&p.date>=screen.date))throw Error('历史取点须早于筛选日');
-  if(!confirm('带入 '+data.points.length+' 条肌酐、年龄和性别，核对身份后继续。不会自动保存或送审。'))return;
+  if(!confirm('带入 '+data.points.length+' 条肌酐、年龄和性别'+(v1?'及 V1 检查信息':'')+'，核对身份后继续。不会自动保存或送审。'))return;
  }
  const form=document.createElement('form'),field=document.createElement('input');
  form.method='POST';form.action=portalOrigin()+'/cra/portal/points-entry';
- field.type='hidden';field.name='draft';field.value=JSON.stringify({...data,action,query});
+ field.type='hidden';field.name='draft';field.value=JSON.stringify({...data,action,query,v1});
  form.append(field);document.body.append(form);form.submit();form.remove();
 }
 function startPublic(query){
+ document.addEventListener('click',e=>{if(e.target.closest('.sex-btn'))invalidatePreview()});
  by('identity-open').disabled=false;
  by('identity-open').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?identity=1'};
  by('my-points').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?records=1'};
@@ -2838,6 +3028,20 @@ async function startEntry(){
   const sid=query.get('sid')||(!incoming&&!query.has('identity')&&!query.has('records')&&!query.has('mode')&&!draft('free')?lastDraftSid():'');
   if(/^\d{6}$/.test(sid)){setQuery(sid);await lookupScreening(query.get('submitted')==='1');return}
   resume(draft('free'));draftTools();
+  if(incoming?.action==='v1'){
+   try{await stageDailyV1(incoming)}
+   finally{
+    if(!subject){
+     const recover=()=>{
+      restore(null,{data:transferForm(incoming),at:new Date().toISOString()});
+      setQuery(incoming.query.slice(2));invalidatePreview();calculate();previewDailyV1();
+     };
+     if(!draft('free'))recover();
+     else feedback('已保留本机草稿，扫码页的取点和 V1 信息未提交。','载入扫码页输入',recover);
+    }
+   }
+   return;
+  }
   if(incoming?.action==='lookup'){
    if(incoming.points.length){
     if(hasTypedPoints()||by('age').value){
@@ -2890,7 +3094,7 @@ const library=(action,params={})=>calcRequest('/library',{action,entryScope,...p
 const pointer=({id,revision,label,siteCode,screeningId,initials,patientCode})=>({id,revision,label,siteCode,screeningId,initials,patientCode});
 const targetOf=s=>s?{screeningId:s.screeningId,subjectRef:s.subjectRef||null}:null;
 function hasTypedPoints(){
- return all('#scr-tbody tr:not([data-locked]) input').some(i=>i.value.trim());
+ return all('#scr-tbody tr:not([data-import-index]) input').some(i=>i.value.trim());
 }
 function asPoint(row){
  const {parts:[y,m,d],century,creatinine,status}=rowData(row);
@@ -2899,9 +3103,10 @@ function asPoint(row){
  if(!date||!creatinine)throw Error('请补齐每条肌酐的检测日期和数值');
  return {date:date.toISOString().slice(0,10),creatinine:Number(creatinine),status,kind:row.dataset.type};
 }
-function collectPoints(){
- const points=all('#scr-tbody tr:not([data-locked])').map(asPoint).filter(Boolean);
- if(!points.length)throw Error('请先填写至少一条肌酐和日期，项目组锁定点无需另存');
+function collectPoints(includeImports=false){
+ if(includeImports)importEdits(true);
+ const points=all(includeImports?'#scr-tbody tr:not([hidden])':'#scr-tbody tr:not([data-import-index])').map(asPoint).filter(Boolean);
+ if(!points.length)throw Error('请先填写检测日期和血肌酐');
  return {points,age:Number(by('age').value)||null,sex:sex==='F'?'女':sex==='M'?'男':''};
 }
 function takeIncoming(){
@@ -2921,13 +3126,14 @@ function showRows(data){
 }
 function saveDialog(incoming=null){
  if(usageMode==='single')return;
- const target=targetOf(subject),source=incoming?null:currentGroup;
- const data=incoming||collectPoints();
- pointPage('保存到云端');
+ const copy=!!subject&&!subject.manual&&!incoming;
+ const target=targetOf(subject),source=incoming||copy?null:currentGroup;
+ const data=incoming||collectPoints(copy);
+ pointPage(copy?'另存为个人版本':'保存到云端');
  const initial=source?.label||target?.screeningId||(incoming?incoming.query||'':by('sid').value.trim());
  const values=target?()=>({label:target.screeningId}):participantFields({...source,label:initial},!!source);
  showRows(data);
- el('p',(target?'关联 '+target.screeningId+'，仅保存手动录入的取点。':'暂不关联，可稍后选择参与者。')+'保存到云端，不会送审。');
+ el('p',(target?'关联 '+target.screeningId+'。':'暂不关联，可稍后选择参与者。')+(copy?'将上方取点另存到「我的记录」，保留项目组原版和已有的个人版。':'')+'仅保存肌酐记录，不会送审。');
  async function save(update){
   const person=values();
   if(update&&!confirm('用当前取点替换「'+source.label+'」的云端记录？'))return;
@@ -2944,7 +3150,7 @@ function saveDialog(incoming=null){
  }
  if(source)act('更新这组记录',()=>save(true),'primary-point');
  act(source?'另存为新记录':'确认保存',()=>save(false),source?'':'primary-point');
- if(!source)act('追加到已有记录',async()=>{
+ if(!source&&!copy)act('追加到已有记录',async()=>{
   const {items}=await library('list');
   const choices=items.filter(it=>!target?!it.target:it.target?.screeningId===target.screeningId);
   if(!choices.length)throw Error('暂无可追加的同组记录，请先填写代号保存');
@@ -3186,12 +3392,10 @@ async function showImport(item){
  if(item.target&&item.target.screeningId!==target.screeningId)throw Error('筛选号不一致，请重新打开记录');
  if(item.sex&&readForm().sex&&item.sex!==readForm().sex)el('p','性别不一致，请核对是否为同一参与者。','alert');
  const existing=new Map(),screen=one('#scr-tbody tr[data-type=screening]');
- const rows=all('#scr-tbody tr');
+ const rows=all('#scr-tbody tr:not([hidden])');
  let screenDate='',latest='';
  for(const row of rows){
-  const locked=row.dataset.locked;
-  let p;
-  try{p=asPoint(row)}catch(e){if(locked)continue;throw e}
+  const p=asPoint(row);
   if(!p)continue;
   if(row===screen)screenDate=p.date;
   if(p.date>latest)latest=p.date;
@@ -3230,7 +3434,7 @@ async function showImport(item){
    points:item.points,age:item.age,sex:item.sex,target});
   if(conflict)throw Error('记录已关联，但本机草稿有变化，请重新打开后导入');
   if(onlySubmitted){onlySubmitted=false;address()}
-  const blank=rows.filter(r=>r!==screen&&!r.dataset.locked&&!field(r,'scr-inp').value);
+  const blank=rows.filter(r=>r!==screen&&!r.hasAttribute('data-import-index')&&!field(r,'scr-inp').value);
   for(const c of selected){
    let row=c===incomingScreen?screen:blank.shift();
    if(!row){addRow('history');row=by('scr-tbody').lastElementChild}
