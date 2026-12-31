@@ -531,29 +531,6 @@
       color: var(--text-3);
     }
 
-    .quality-select {
-      width: 100%;
-      min-width: 76px;
-      padding: 6px 4px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      outline: none;
-      background: var(--bg-input);
-      color: var(--text-2);
-      font-family: inherit;
-      font-size: 11px;
-      box-shadow: var(--shadow);
-    }
-
-    .quality-select:focus {
-      border-color: var(--border-focus);
-    }
-
-    .quality-select option {
-      background: var(--bg-select);
-      color: var(--text-1);
-    }
-
     .scr-badge {
       font-size: 11px;
       font-weight: 700;
@@ -1065,7 +1042,45 @@
     @media(max-width:355px){.page .mobile-toolbar .top-tools{margin:6px 0 0;width:100%}.page .mobile-toolbar .top-tools button{flex:1}}
     .page .hdr .hdr-badge.project-mark{margin:0;max-width:100%;letter-spacing:0;font-size:12px;line-height:1.4;gap:3px;padding:3px 8px;white-space:nowrap}
     .page .project-mark strong{font-weight:750}
-  </style>
+  .page .scr-table{--row-height:48px;--date-gap:6px;--col-gap:10px;--action-width:54px;--cr-width:23%;display:block;width:100%;margin:0 0 8px}
+.page .scr-table :is(thead,tbody){display:block;width:100%}
+.page .scr-table tr{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) var(--cr-width) var(--action-width);gap:var(--col-gap)}
+.page .scr-table th,.page .scr-table td{min-width:0;padding:0;border:none;text-align:center}
+.page .scr-table thead{padding:0 0 8px;border-bottom:1px solid var(--border)}
+.page .scr-table th{font-size:13px;font-weight:600;letter-spacing:0;color:var(--text-2)}
+.page .scr-table th:first-child{text-align:left}
+.page #scr-tbody tr{padding-top:10px}
+.page #scr-tbody .date-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.12fr);gap:var(--date-gap);align-items:center}
+.page #scr-tbody .year-wrap{display:block;min-width:0;position:relative}
+.page #scr-tbody .year-prefix{display:none}
+.page #scr-tbody .year-wrap:has(.dt-year[data-century="19"])::before{content:'19';position:absolute;inset:1px auto auto 4px;color:var(--text-3);font:10px system-ui}
+.page #scr-tbody :is(input,button){display:block;box-sizing:border-box;min-width:0;width:100%!important;height:var(--row-height);min-height:var(--row-height);margin:0;padding:0 2px;border-radius:9px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.page #scr-tbody input::placeholder{font-size:14px}
+.page #scr-tbody input:focus{border-color:var(--teal);outline:2px solid var(--teal-dim)}
+.page #scr-tbody :is(.today-btn,.del-btn){font-size:14px;font-weight:600;font-family:inherit;border:1px solid var(--border);line-height:1;cursor:pointer}
+.page #scr-tbody .today-btn{color:var(--teal);background:var(--teal-dim);border-color:var(--border-focus)}
+.page #scr-tbody .del-btn{color:var(--red);background:var(--bg-input)}
+.page #scr-tbody .del-btn:active{background:var(--red-dim)}
+.page #scr-tbody button[hidden],.page #scr-tbody [data-locked] button{display:none}
+.page #scr-tbody .scr-badge{display:block;text-align:center;padding:6px 1px;font-size:13px}
+.page #scr-tbody .row-note{display:none}
+.page #scr-tbody [data-locked] .row-note{display:block;font-size:12px;color:var(--text-3)}
+.page #scr-tbody [data-status]:not([data-status="included"]) .today-btn{display:none}
+.page #scr-tbody [data-status]:not([data-status="included"]) .row-note{display:block;font-size:12px;color:var(--yellow)}
+.page #scr-history .add-btn{min-height:46px}
+@media(max-width:425px){
+ .page .scr-table{--action-width:48px;--date-gap:5px;--col-gap:8px;--cr-width:22%}
+}
+@media(max-width:380px){
+ .page .scr-table{--action-width:46px;--date-gap:4px;--col-gap:6px;--cr-width:22%}
+ .page #scr-history.card{padding-inline:10px;margin-inline:8px}
+}
+@media(max-width:354px){
+ .page .scr-table{--action-width:44px;--date-gap:3px;--col-gap:5px;--cr-width:22%}
+ .page #scr-history.card{padding-inline:7px;margin-inline:5px}
+ .page #scr-tbody :is(.del-btn,.today-btn,.scr-badge){font-size:12px}
+}
+</style>
 </head>
 
 <body class="light">
@@ -1170,16 +1185,15 @@
       <table class="scr-table">
         <thead>
           <tr>
-            <th style="width:48%">日期</th>
-            <th style="width:20%">血肌酐</th>
-            <th style="width:24%">取点状态</th>
-            <th style="width:8%"></th>
+            <th scope="col">检测日期（年 / 月 / 日）</th>
+            <th scope="col">血肌酐</th>
+            <th scope="col" aria-label="操作"></th>
           </tr>
         </thead>
         <tbody id="scr-tbody"></tbody>
       </table>
       <button class="add-btn" onclick="addRow()">＋ 添加历史记录点</button>
-      <details class="mode-description"><summary id="mode-help-title">日常模式说明</summary><div id="mode-help">日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。</div></details>
+      <details class="mode-description"><summary id="mode-help-title">日常模式说明</summary><div id="mode-help">日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请勿录入计算。</div></details>
     </div>
 
 <section class="card" id="v1-fields" hidden>
@@ -1261,7 +1275,7 @@
     let chartInstance = null;
     let isLight = true;
     let usageMode='free';
-    const MODE_HELP={"single": "填写年龄、性别和血肌酐即可计算单次 eGFR，采用CKD-EPI 2009公式（非黑人分支）。","free": "日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请选择排除。", "audit": "V1审核模式：查询试验参与者已认定的合格血肌酐值，填入筛选期血肌酐后自动判定。资格认定需要：至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未满足条件，结果仅为趋势估计，无法评估是否存在“快速进展”。若有额外数据可补充，最终判定结果将回传至项目组进行复核。"};
+    const MODE_HELP={"single": "填写年龄、性别和血肌酐即可计算单次 eGFR，采用CKD-EPI 2009公式（非黑人分支）。","free": "日常模式：筛选期肌酐可留空。至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未超过6个月，年变化率无法计算，不能据此确认“快速进展”。AKI、感染或显著影响 eGFR 的用药期间检测值请勿录入计算。", "audit": "V1审核模式：查询试验参与者已认定的合格血肌酐值，填入筛选期血肌酐后自动判定。资格认定需要：至少 <b>3 个不同日期</b>的合格点，最大时间跨度需超过6个月，若未满足条件，结果仅为趋势估计，无法评估是否存在“快速进展”。若有额外数据可补充，最终判定结果将回传至项目组进行复核。"};
     let lastReport = null;
 
     /* ── THEME ── */
@@ -1295,7 +1309,7 @@
         if(!raw&&!year&&!month&&!day)continue;
         const date=parseDateParts(year,month,day);
         if(!date||!raw)return showError('请补齐肌酐和检查日期');
-        points.push({kind:tr.dataset.type,date:date.toISOString().slice(0,10),creatinine:Number(raw),status:tr.querySelector('.quality-select')?.value||'included'});
+        points.push({kind:tr.dataset.type,date:date.toISOString().slice(0,10),creatinine:Number(raw),status:tr.dataset.status||'included'});
       }
       if(!points.length){
         if(associate){location.href=portalOrigin()+'/cra/portal/calculator/?mode=daily';return}
@@ -1415,7 +1429,7 @@
           addRow('history');const row=document.getElementById('scr-tbody').lastElementChild;
           const [year,month,day]=(point.date||'').split('-');setYear(row.querySelector('.dt-year'),year||'');row.querySelector('.dt-month').value=month||'';row.querySelector('.dt-day').value=day||'';
           const valueInput=row.querySelector('.scr-inp');if(point.creatinine!=null){valueInput.value=point.unit==='mg/dL'?Number(point.creatinine)*88.4:point.creatinine;}else{valueInput.type='text';valueInput.value='eGFR '+point.egfr;valueInput.title='原已审直接eGFR点，按原取点保留；不是血肌酐值';}
-          const select=row.querySelector('.quality-select');if(!point.included){const option=new Option(point.ruleExcluded?'直接eGFR·不纳入':point.exclusionReason||'人工排除','locked-excluded');select.add(option);select.value='locked-excluded';}
+          if(!point.included){row.dataset.status='excluded';row.querySelector('.row-note').textContent='已排除'}
           row.dataset.locked='true';row.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
         }
         lockedBaseline=data;document.getElementById('age').disabled=false;document.querySelectorAll('.demo-btns button[onclick^="fillDemo"]').forEach(b=>b.disabled=true);document.querySelector('.add-btn').disabled=false;document.querySelector('.add-btn').textContent='＋ 补充历史肌酐点';document.querySelector('.calc-btn').disabled=false;document.querySelector('.calc-btn span:first-child').textContent=usageMode==='audit'?'确认数据无误，锁定数据，回传项目组复核':'计算';
@@ -1452,7 +1466,7 @@
       for(const item of document.querySelectorAll('#scr-tbody tr[data-supplemental="true"]')){
         const parts=['.dt-year','.dt-month','.dt-day'].map(s=>s==='.dt-year'?readYear(item.querySelector(s)):item.querySelector(s).value.trim()),value=item.querySelector('.scr-inp').value.trim();if(!value&&parts.every(v=>!v))continue;
         const date=parseDateParts(...parts);if(!date||!value||!Number.isFinite(Number(value))||Number(value)<10||Number(value)>2000)return showError('请补齐补充历史记录的日期和血肌酐值');
-        history.push({date:date.toISOString().slice(0,10),creatinine:Number(value),status:item.querySelector('.quality-select').value});
+        history.push({date:date.toISOString().slice(0,10),creatinine:Number(value),status:item.dataset.status||'included'});
       }
       const v1={uacr:document.getElementById('v1-uacr').value,cvd:document.getElementById('v1-cvd').value,planned:document.getElementById('v1-planned').value,drugs:[...document.querySelectorAll('#v1-drugs input:checked')].map(e=>e.value)};
       const button=document.querySelector('.calc-btn'),editables=[...document.querySelectorAll('#v1-fields input:not(:disabled),#v1-fields select:not(:disabled),#scr-tbody input:not(:disabled),#scr-tbody select:not(:disabled),#scr-tbody button:not(:disabled),.add-btn:not(:disabled),#age:not(:disabled)')];
@@ -1515,43 +1529,41 @@
       tr.innerHTML = `
     <td>
       <div class="date-triple">
-        <span class="year-wrap"><span class="year-prefix">20</span><input type="text" inputmode="numeric" class="dt-year nav-inp" maxlength="2" data-id="${id}" placeholder="YY" /></span>
-        <input type="text" inputmode="numeric" class="dt-mday dt-month nav-inp dt-pad" data-id="${id}" data-min="1" data-max="12" placeholder="MM" maxlength="2" />
-        <input type="text" inputmode="numeric" class="dt-mday dt-day nav-inp dt-pad"   data-id="${id}" data-min="1" data-max="31" placeholder="DD" maxlength="2" />
-        <button class="today-btn" onclick="setToday(${id})">今天</button>
+        <span class="year-wrap"><span class="year-prefix" hidden>20</span><input type="text" inputmode="numeric" class="dt-year nav-inp" maxlength="2" data-id="${id}" aria-label="年份后两位" placeholder="年" /></span>
+        <input type="text" inputmode="numeric" class="dt-mday dt-month nav-inp dt-pad" data-id="${id}" data-min="1" data-max="12" aria-label="月份" placeholder="月" maxlength="2" />
+        <input type="text" inputmode="numeric" class="dt-mday dt-day nav-inp dt-pad" data-id="${id}" data-min="1" data-max="31" aria-label="日" placeholder="日" maxlength="2" />
+        <button type="button" class="today-btn" onclick="setToday(${id})">今天</button>
+        <span class="row-note">锁定</span>
       </div>
     </td>
-    <td><input type="number" class="scr-inp nav-inp" data-id="${id}" placeholder="数值" min="10" max="2000" step="0.1" /></td>
+    <td><input type="number" inputmode="decimal" class="scr-inp nav-inp" data-id="${id}" aria-label="血肌酐（μmol/L）" placeholder="数值" min="10" max="2000" step="any" /></td>
     <td class="center">
-      ${isScr
-          ? '<span class="scr-badge screening">筛选期</span>'
-          : `<select class="quality-select" aria-label="历史肌酐取点状态">
-              <option value="included">合格·纳入</option>
-              <option value="aki">AKI·排除</option>
-              <option value="infection">感染·排除</option>
-              <option value="medicine">药物影响·排除</option>
-              <option value="other">其他异常·排除</option>
-            </select>`}
-    </td>
-    <td class="center">
-      ${isScr ? '' : `<button class="del-btn" onclick="delRow(${id})">✕</button>`}
+      ${isScr ? '<span class="scr-badge screening">筛选期</span>' : `<button type="button" class="del-btn" onclick="delRow(${id})">删除</button>`}
     </td>`;
       if (isScr) tbody.insertBefore(tr, tbody.firstChild);
       else tbody.appendChild(tr);
-      if(lockedBaseline&&type==='history'){if(!lockedResult)linkedRequestId=null;tr.dataset.supplemental='true';tr.querySelector('.quality-select option[value="included"]').textContent='补充待审';tr.querySelector('.scr-inp').title='补充历史肌酐，待项目组核实';}
+      if(lockedBaseline&&type==='history'){if(!lockedResult)linkedRequestId=null;tr.dataset.supplemental='true';tr.querySelector('.scr-inp').title='补充历史肌酐，待项目组核实';}
     }
 
     function delRow(id) {
-      if(lockedBaseline&&!lockedResult)linkedRequestId=null;
-      const tr = document.querySelector(`#scr-tbody tr[data-id="${id}"]`);
-      if (tr) tr.remove();
+      const tr=document.querySelector('#scr-tbody tr[data-id="'+id+'"]');
+      if(!tr||tr.dataset.type!=='history'||tr.dataset.locked||tr.querySelector('.del-btn').disabled)return;
+      const values=[readYear(tr.querySelector('.dt-year')),tr.querySelector('.dt-month').value,tr.querySelector('.dt-day').value];
+      const cr=tr.querySelector('.scr-inp').value;
+      const description=[values.filter(Boolean).join('-'),cr&&'血肌酐 '+cr+' μmol/L'].filter(Boolean).join(' · ');
+      if(description&&!confirm('确认删除这条历史记录？\n'+description))return;
+      tr.remove();
+      invalidatePreview();lastReport=null;document.getElementById('result-panel').style.display='none';
     }
 
     function setToday(id) {
+      const tr=document.querySelector('#scr-tbody tr[data-id="'+id+'"]');
+      if(!tr||tr.dataset.locked||tr.querySelector('.today-btn').disabled)return;
       const t = new Date();
       setYear(document.querySelector(`.dt-year[data-id="${id}"]`),String(t.getFullYear()));
       document.querySelector(`.dt-month[data-id="${id}"]`).value = String(t.getMonth() + 1).padStart(2, '0');
       document.querySelector(`.dt-day[data-id="${id}"]`).value = String(t.getDate()).padStart(2, '0');
+      invalidatePreview();lastReport=null;document.getElementById('result-panel').style.display='none';
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1744,7 +1756,7 @@
         const crRaw = row.querySelector('.scr-inp').value.trim();
         const cr = Number(crRaw);
         const isScr = row.dataset.type === 'screening';
-        const status = isScr ? 'included' : row.querySelector('.quality-select').value;
+        const status = isScr ? 'included' : row.dataset.status||'included';
 
         if (!y2 && !mRaw && !dRaw && !crRaw) continue;
         if (!y2 || !mRaw || !dRaw) return showError('请检查所有已填写记录的日期（年、月、日均需填写）。');
@@ -2061,7 +2073,7 @@
         tr.querySelector('.dt-month').value = String(d.getMonth() + 1).padStart(2, '0');
         tr.querySelector('.dt-day').value = String(d.getDate()).padStart(2, '0');
         tr.querySelector('.scr-inp').value = crVal;
-        if (tr.querySelector('.quality-select')) tr.querySelector('.quality-select').value = quality;
+        if(tr.dataset.type==='history'){tr.dataset.status=quality;tr.querySelector('.row-note').textContent=quality==='included'?'':'已排除'}
       };
       const rows = document.querySelectorAll('#scr-tbody tr');
       if (type === 1) {

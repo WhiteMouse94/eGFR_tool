@@ -14,7 +14,7 @@ for(const sex of ['M','F']) for(const scr of [0.4,0.7,0.9,1.5,3]) for(const age 
 }
 function row(type,date,cr,status='included'){
   const [y='',m='',d='']=(date||'').split('-');
-  return {dataset:{type},querySelector(s){return {value:({'.dt-year':y.slice(-2),'.dt-month':m,'.dt-day':d,'.scr-inp':String(cr||''),'.quality-select':status})[s]}}};
+  return {dataset:{type,status},querySelector(s){return {value:({'.dt-year':y.slice(-2),'.dt-month':m,'.dt-day':d,'.scr-inp':String(cr||'')})[s]}}};
 }
 function run(rows){
   vm.runInContext("usageMode='free'",ctx);
