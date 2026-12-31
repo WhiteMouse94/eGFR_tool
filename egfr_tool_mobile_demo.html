@@ -998,10 +998,9 @@
       #single-form[hidden],.single-mode #subject-info,.single-mode #scr-history,.single-mode #clinical-reference,.single-mode .action-row,.page.single-mode #published-results{display:none}
       #single-form select{width:100%;min-height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input);color:var(--text-1);font:inherit;padding:8px 10px}
 .page .usage-modes,.page .card-title{flex-wrap:wrap}
-.page #screening-lookup-row{margin-bottom:12px}
 #scr-history>.card-title{flex-wrap:nowrap;white-space:nowrap;margin-bottom:6px}
 .point-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
-#point-tools button{font-size:13px;min-height:36px;padding:6px 9px}
+#point-tools button{font-size:13px;min-height:38px;min-width:58px;padding:6px 10px}
 @media(max-width:359px){#point-tools button{font-size:12px;padding-inline:6px}#scr-history>.card-title{font-size:13px;gap:4px}}
 #point-dialog{box-sizing:border-box;position:fixed;margin:auto;border:1px solid var(--border);border-radius:16px;padding:0;width:min(460px,94vw);max-height:88dvh;background:var(--bg-input);color:var(--text-1);font:inherit;overscroll-behavior:contain}
 #point-dialog::backdrop{background:rgba(13,30,46,.5)}
@@ -1038,7 +1037,25 @@
 .page .top-tools #identity-open{font-size:13px;padding:0 7px;color:var(--teal);font-weight:600}
 .page .top-tools #settings-open{min-width:32px;padding:0 5px}
 .page #store-points{border-color:transparent;background:var(--teal);color:var(--bg-input)}
-.page #my-points{background:var(--bg-input);color:var(--text-2)}
+#patient-bar{align-items:center;flex-wrap:nowrap;gap:7px}
+#patient-title{min-width:0;overflow-wrap:anywhere}
+#patient-bar #lookup-btn{margin-left:auto;min-height:40px;flex:none;padding:8px 12px;font-size:14px}
+#participant-feedback:not(:empty){margin:0 0 10px}
+#point-content .search-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#point-content .match-subhead{display:flex;align-items:center;justify-content:space-between;margin:2px 0 0;font-size:14px}
+#point-content .match-list{max-height:51dvh}
+#point-content .match-list button{background:var(--bg-card);padding:12px;border-radius:11px;font-weight:650}
+#point-content .match-list small{color:var(--text-2);font-size:12px}
+#point-content .match-list button:active{background:var(--teal-dim)}
+#point-content .choose-value{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#point-content .choose-value button[aria-pressed=true]{background:var(--teal);color:var(--bg-input)}
+#point-content .save-choice{display:grid;gap:4px;min-height:70px;text-align:left}
+#point-content .save-choice small{font-size:13px;color:inherit;font-weight:400}
+#point-tools #store-points.profile{background:var(--bg-input);color:var(--teal);border:1px solid var(--border)}
+#point-tools #import-status{white-space:normal}
+#point-tools #import-status:empty{display:none}
+#point-content .summary-box{padding:10px;border-radius:8px;background:var(--teal-dim);display:grid;gap:3px}
+@media(max-width:359px){#point-tools #import-status{font-size:11px}#patient-bar #lookup-btn{padding-inline:8px}}
 @media(max-width:389px){.page .top-tools #identity-open,.page .top-tools #published-results{font-size:12px;padding-inline:4px}}
 @media(max-width:355px){.page .mobile-toolbar{flex-wrap:wrap}.page .mobile-title{min-width:140px}.page .top-tools{flex-wrap:wrap}}
     .page .mobile-toolbar{flex-wrap:wrap}
@@ -1052,22 +1069,6 @@
     #point-content .join-list{background:var(--teal-dim);padding:12px;border-radius:10px}
     #point-content .join-list .point-line{flex-wrap:wrap;justify-content:space-between;padding-top:8px}
     #point-content .code{word-break:break-all;line-height:1.7;font-size:16px}
-    #screening-lookup-row .form-group{min-width:0}
-    #screening-lookup-row .id-input-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
-    #screening-lookup-row .id-input-wrap button{margin:0!important;min-height:44px;font-size:14px}
-    #screening-lookup-row #lookup-btn{padding-inline:12px!important}
-    .cn-field{display:flex;align-items:stretch;min-width:0;width:100%;border-radius:9px;background:var(--bg-input);border:1px solid var(--border);overflow:hidden}
-    .cn-field:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-dim)}
-    .cn-field::before{content:'CN';display:flex;flex:none;white-space:nowrap;align-items:center;padding:0 9px;background:var(--teal-dim);color:var(--teal);font-size:14px;font-weight:650}
-    .cn-field.initials::before{display:none}
-    #point-content .cn-field input{flex:1 1 0;width:0;min-height:44px}
-    #point-content .pt-field{white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:9px;padding:0 10px;background:var(--bg-input);font-size:16px;color:var(--teal);font-weight:600}
-    #point-content .pt-field input[type=text]{text-align:center;letter-spacing:2px;padding:10px 2px;border:0;border-radius:0;border-bottom:2px solid var(--border-focus);font-variant-numeric:tabular-nums}
-    #point-content .pt-field input:first-of-type{max-width:4em}
-    #point-content .pt-field input:last-child{max-width:6em}
-    #point-content .pt-field:focus-within{border-color:var(--teal)}
-    #point-content .pt-title{margin-bottom:4px}
-    .cn-field #sid,#point-content .cn-field input{width:100%;min-width:0;border:none!important;border-radius:0!important;outline:0;box-shadow:none!important}
     #participant-feedback{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px;color:var(--text-2);font-size:13px;line-height:1.5}
     #participant-feedback:empty{display:none}
     #participant-feedback span{flex:1;min-width:120px;overflow-wrap:anywhere}
@@ -1126,8 +1127,8 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
  .page .mobile-title h1{font-size:16px}
  .page .top-tools button.settings-trigger,.page .top-tools button.theme-btn{min-width:32px;padding-inline:4px}
  .page .usage-modes button{padding-inline:4px;font-size:11px}
- .page #reset-top{font-size:0}
- .page #reset-top::before{content:'重填';font-size:12px}
+ .page #daily-example:not([hidden])~#reset-top{font-size:0}
+ .page #daily-example:not([hidden])~#reset-top::before{content:'重填';font-size:12px}
  .page .card{padding-inline:9px;margin-inline:6px}
  .page .dt-year,.page .dt-mday{width:25px!important}
  .page .scr-table input.scr-inp{min-width:0}
@@ -1211,7 +1212,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
   </dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="settings-heading"><h2 id="settings-title">设置与说明</h2><button type="button" id="settings-close" aria-label="关闭设置与说明">×</button></div>
   <section class="settings-section"><button type="button" class="settings-trigger" id="identity-open" disabled>身份管理</button><p id="settings-profile"></p></section>
-  <section class="settings-section"><h3>保存与提交</h3><p>单点计算仅在本页显示结果。「保存到云端」可按代号保存和追加肌酐，在「我的记录」按筛选号关联导入。保存不送审，预览后点「确认提交」才会送审。</p><p>换设备请在身份管理查看四位接续码，原设备无法使用时请用备用恢复码。</p></section>
+  <section class="settings-section"><h3>保存与提交</h3><p>临时计算不建档。点「保存」可新建档案或关联已有患者。点「导入/匹配患者」可搜索或打开我的记录。档案中的修改保存为个人草稿，确认提交才会送审。</p><p>换设备请在身份管理查看四位接续码，原设备无法使用时请用备用恢复码。</p></section>
   <section class="settings-section identity-section" hidden><div id="registered-bar" hidden><div class="identity-line"><h3>我的身份：</h3><span id="registered-label"></span></div><div class="identity-actions"><button type="button" id="registration-edit">管理身份</button><button type="button" id="registration-exit">退出登记</button></div></div><button type="button" id="settings-register">登记身份</button></section>
 
   <section class="settings-section"><button type="button" onclick="toggleTheme()"><span id="theme-quick">☾</span> 切换日间／夜间</button></section>
@@ -1266,18 +1267,13 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 
     <!-- Subject Info -->
     <div class="card" id="subject-info">
-      <div class="card-title">参与者信息 <span id="import-status" role="status"></span><button type="button" id="restore-draft" hidden>恢复手动保存</button></div>
-      <div class="form-row" id="screening-lookup-row" hidden>
-        <div class="form-group" style="flex:2">
-          <label for="sid" id="sid-label">筛选号或姓名缩写（选填）</label>
-          <div class="id-input-wrap">
-            <span class="cn-field" id="query-field"><input type="search" class="sid-inp" id="sid" maxlength="32" autocomplete="off" placeholder="6 位数字或 4 位缩写" style="background:var(--bg-input);color:var(--text-1);font:inherit;font-size:16px;padding:10px;"/></span>
-            <button type="button" id="lookup-btn" onclick="findParticipant()" style="margin-left:8px;padding:8px 14px;border:0;border-radius:8px;background:var(--teal);color:#fff;font:inherit;white-space:nowrap">查询/导入</button>
-            <button type="button" class="mini" id="leave-v1" hidden>返回日常</button>
-          </div>
-          <div id="participant-feedback" role="status"></div>
-        </div>
+      <div class="card-title" id="patient-bar">
+        <span id="patient-title">临时计算</span>
+        <button type="button" class="mini" id="lookup-btn">导入/匹配患者</button>
       </div>
+      <input type="hidden" id="sid" />
+      <div id="participant-feedback" role="status"></div>
+      <button type="button" id="restore-draft" hidden>恢复手动保存</button>
       <div class="form-row">
         <div class="form-group">
           <label for="age">当前年龄</label>
@@ -1296,7 +1292,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     <!-- SCr History -->
     <div class="card" id="scr-history">
       <div class="card-title">血肌酐历史记录
-        <span class="point-tools" id="point-tools"><button id="my-points" type="button" class="mini">我的记录</button><button id="store-points" type="button" class="mini">保存到云端</button></span>
+        <span class="point-tools" id="point-tools"><span id="import-status" role="status"></span><button id="store-points" type="button" class="mini">保存</button></span>
       </div>
       <span id="draft-tools" hidden>
         <span id="draft-status" role="status" aria-live="polite"></span>
@@ -1424,7 +1420,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       const body=JSON.stringify({id:crypto.randomUUID(),visitor,event,mode:usageMode,page:location.pathname.startsWith('/cra/')?'calculator':'entry'});
       navigator.sendBeacon(portalOrigin()+'/cra/portal/visit',body);}catch{}
     }
-    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';resetV1Position();document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('screening-lookup-row').hidden=mode==='single';by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('leave-v1').hidden=mode!=='audit';by('sid-label').hidden=mode==='audit';by('sid-label').textContent=mode==='audit'?'筛选号':'筛选号或姓名缩写（选填）';by('lookup-btn').textContent='查询/导入';if(record&&changed)usageEvent('mode');}
+    function setUsageMode(mode,record=true){document.getElementById('age').max=mode==='audit'?'120':'100';const changed=usageMode!==mode;usageMode=mode;if(changed){lastReport=null;document.getElementById('result-panel').style.display='none';hideError();}document.getElementById('daily-example').hidden=mode!=='free';const localPreview=['127.0.0.1','localhost'].includes(location.hostname);document.getElementById('v1-example').hidden=true;document.getElementById('reset-top').style.marginLeft=mode==='audit'&&!localPreview?'auto':'0';resetV1Position();document.getElementById('single-form').hidden=mode!=='single';document.querySelector('.page').classList.toggle('single-mode',mode==='single');document.getElementById('mode-single').setAttribute('aria-pressed',String(mode==='single'));document.querySelector('.calc-btn span:first-child').textContent=mode==='audit'?'计算并预览':'计算';document.getElementById('mode-help').innerHTML=MODE_HELP[mode];document.getElementById('mode-help-title').textContent=(mode==='single'?'eGFR单点计算':mode==='free'?'填写':'V1核查')+'说明';document.getElementById('mode-help').closest('details').open=false;by('mode-free').setAttribute('aria-pressed',String(mode!=='single'));by('reset-top').textContent=mode!=='single'&&(subject||currentGroup)?'退出患者':'清空重填';if(record&&changed)usageEvent('mode');}
 
     function setupControls(){
       let theme='light';try{theme=localStorage.getItem('hrs307-display-mode')||'light';}catch{}setTheme(theme!=='dark');
@@ -1435,7 +1431,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       document.getElementById('v1-fields').addEventListener('input',()=>{linkedRequestId=null;});
       const invalidateLinked=()=>{if(lockedBaseline)linkedRequestId=null;};document.getElementById('scr-tbody').addEventListener('input',invalidateLinked);document.getElementById('scr-tbody').addEventListener('change',invalidateLinked);
 
-      by('mode-free').onclick=()=>{if(usageMode==='single')switchLocalMode('free')};by('mode-single').onclick=()=>switchLocalMode('single');by('leave-v1').onclick=()=>switchLocalMode('free');
+      by('mode-free').onclick=()=>{if(usageMode==='single')switchLocalMode('free')};by('mode-single').onclick=()=>switchLocalMode('single');
       document.getElementById('single-form').addEventListener('input',()=>{lastReport=null;document.getElementById('result-panel').style.display='none';hideError();});
       setUsageMode('free',false);usageEvent('visit');
     }
@@ -2170,10 +2166,11 @@ let subject=null,activePreview=null,shownSubmission=null,changing=false,serial=0
 let linkedSubmitting=false,unsaved=false,conflict=false,entryScope='',draftBase=null;
 const onPortal=location.pathname.startsWith('/cra/portal/');
 const publicQR=!location.pathname.startsWith('/cra/');
-function info(text){
- const identity=subject?.initials||currentGroup?.initials||(!subject&&currentGroup?.label!==currentGroup?.screeningId?currentGroup?.label:'');
- const value=[identity,text].filter(Boolean).join(' · ');
- if(by('import-status').textContent!==value)by('import-status').textContent=value;
+function info(text=''){
+ const patient=subject||currentGroup;
+ const name=patient?[patient.screeningId,patient.initials||(!patient.screeningId&&patient.label)].filter(Boolean).join(' · '):'';
+ by('patient-title').textContent=name||'临时计算';
+ by('import-status').textContent=text;
 }
 function address(){
  const url=new URL(location.href);url.search='';
@@ -2183,8 +2180,8 @@ function address(){
  history.replaceState(null,'',url);
 }
 let onlySubmitted=false;
-async function calcRequest(path,body){
- const response=await fetch(calculatorApiPath(path),{credentials:'same-origin',cache:'no-store',
+async function calcRequest(path,body,keepalive=false){
+ const response=await fetch(calculatorApiPath(path),{credentials:'same-origin',cache:'no-store',keepalive,
   ...(body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{headers:{'x-v1-entry':entryScope}})});
  if(response.redirected||!response.headers.get('content-type')?.includes('application/json'))throw Error('登录已过期，请重新登录');
  const value=await response.json();
@@ -2292,17 +2289,60 @@ function verifiedInput(){
  history:values.history.filter(r=>r.creatinine||r.parts.some(Boolean)).map(point)};
 }
 
-function key(id=subject?.sid||usageMode){return 'renew307.draft.'+entryScope+'.'+id}
+let work=null;
+function beginWork(identity,version=null){
+ work=identity?{identity,version,dirty:null,timer:0,pending:null,error:''}:null;
+}
+function queueWork(record){
+ if(!work)return;
+ const task=work;
+ task.dirty=record;
+ clearTimeout(task.timer);
+ if(task.error)return;
+ info('保存中…');
+ task.timer=setTimeout(()=>syncWork(task),550);
+}
+async function syncWork(task=work){
+ if(!task)return true;
+ clearTimeout(task.timer);
+ if(task.pending)return task.pending;
+ if(task.error)return false;
+ const run=async()=>{
+  while(task.dirty){
+   const record=task.dirty;task.dirty=null;
+   try{
+    const saved=await calcRequest('/library',{action:'working',entryScope,...task.identity,version:task.version,
+     from:record.from,baseline:record.baseline,data:record.data},true);
+    task.version=saved.version;
+    if(work===task){
+     if(currentGroup)currentGroup.workingVersion=saved.version;
+     if(!task.dirty&&!unsaved){
+      info('已自动保存');
+      try{const cached=draft();if(cached?.at===record.at&&!cached.manual)localStorage.removeItem(key())}catch{}
+     }
+    }
+   }catch(e){
+    task.dirty??=record;task.error=e.message;
+    if(work===task){
+     if(e.status===409)conflict=true;
+     saveFailed(e.message);info('未同步');
+    }
+    return false;
+   }
+  }
+  return true;
+ };
+ task.pending=run().finally(()=>{task.pending=null});
+ return task.pending;
+}
+async function finishWork(){
+ if(!flushDraft()||!await syncWork())throw Error('个人草稿尚未同步，请核对后重试');
+}
+function canPersist(){return !publicQR&&usageMode!=='single'&&!!work}
+function key(id=subject?.sid||(currentGroup?'g:'+currentGroup.id:usageMode)){return 'renew307.draft.'+entryScope+'.'+id}
 function draft(id){
  if(!entryScope)return null;
  try{return JSON.parse(localStorage.getItem(key(id)))}catch{return null}
-}
-function lastDraftSid(){
- try{
-  const sid=localStorage.getItem(key('last'));
-  if(/^\d{6}$/.test(sid)&&draft(sid))return sid;
- }catch{}
- return '';
 }
 function draftStatus(text,failed=false){
  by('draft-tools').hidden=!failed;
@@ -2317,6 +2357,7 @@ function draftTools(){
 }
 function discardDraft(){
  cancelPending();
+ if(!canPersist())return true;
  try{
   localStorage.removeItem(key());
   unsaved=false;conflict=false;return true;
@@ -2340,13 +2381,13 @@ function cancelPending(){
 }
 function keep(manual=false){
  clearTimeout(draftTimer);draftTimer=0;
- if(publicQR||usageMode==='single')return true;
+ if(!canPersist()){unsaved=false;return true}
  if(!manual&&!unsaved)return true;
  if(changing||!entryScope||(usageMode==='audit'&&!subject))return false;
  if(conflict&&!manual)return saveFailed('另一页改过草稿，请核对后重试');
  if(conflict&&!confirm('另一页改过草稿，确认用当前页面的内容替换？'))return false;
  const old=draft();
- const record={group:currentGroup,from:draftBase,ref:subject?.subjectRef||null,baseline:subject?.baselineDigest||null,data:readForm(),at:new Date().toISOString()};
+ const record={version:work.version,group:currentGroup,from:draftBase,ref:subject?.subjectRef||null,baseline:subject?.baselineDigest||null,data:readForm(),at:new Date().toISOString()};
  if(subject){
   if(manual)record.manual={...record};
   else if(old?.manual)record.manual=old.manual;
@@ -2362,16 +2403,18 @@ function keep(manual=false){
  conflict=false;unsaved=false;edited=true;
  if(!by('draft-tools').hidden)draftStatus('');
  if(subject){
-  try{if(localStorage.getItem(key('last'))!==subject.sid)localStorage.setItem(key('last'),subject.sid)}catch{}
   updateRestore(record);
  }
+ queueWork(record);
  return true;
 }
-function saveCurrentDraft(){
- if(linkedSubmitting||changing)return;
+async function saveCurrentDraft(){
+ if(linkedSubmitting||changing||!work)return;
+ if(conflict){showToast('另一个窗口或设备已更新。请退出患者并重新打开核对。');return}
+ work.error='';
  if(!prepareEdit())return;
  if(!keep(true)){showToast('草稿未保存，请勿退出');return}
- showToast('草稿已保存在本机，未提交');
+ if(await syncWork())showToast('个人草稿已保存');
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 }
 function flushDraft(){
@@ -2380,7 +2423,7 @@ function flushDraft(){
  return false;
 }
 function invalidatePreview(event){
- if(publicQR){
+ if(publicQR||(!subject&&!currentGroup)){
   if(lastReport){chartSequence++;lastReport=null;by('result-panel').style.display='none';hideDecision()}
   return;
  }
@@ -2396,6 +2439,7 @@ function invalidatePreview(event){
    noteFrame=requestAnimationFrame(()=>{noteFrame=0;updateImportNotes()});
   }
  }
+ if(!canPersist()){unsaved=false;return}
  if(event)scheduleDraft();else keep();
 }
 
@@ -2405,7 +2449,7 @@ function updateRestore(stored=subject&&draft()){
 function prepareEdit(){
  if(!subject)return usageMode!=='audit';
  if(onlySubmitted){
-  if(draft()&&!confirm('当前设备有未提交的草稿。要以这份提交记录重新编辑吗？')){
+  if((draft()||work?.version)&&!confirm('已有个人草稿。用当前版本的修改替换个人草稿？')){
    restore(subject.current,null,true);
    return false;
   }
@@ -2426,7 +2470,7 @@ function clearDisplay(){
  calcButton().disabled=false;calcButton().parentElement.hidden=false;
 }
 function setEntryEnabled(enabled){
- for(const el of all('#subject-info .form-row:not(#screening-lookup-row),#scr-tbody,.add-btn,#v1-fields,.calc-wrap'))el.inert=!enabled;
+ for(const el of all('#subject-info .form-row,#scr-tbody,.add-btn,#v1-fields,.calc-wrap'))el.inert=!enabled;
 }
 function restore(record,saved=null,explicit=false){
  changing=true;
@@ -2478,13 +2522,7 @@ function resume(saved=draft()){
  if(!saved||usageMode==='single')return;
  restore(null,saved);
 }
-function setQuery(value){
- const field=by('sid');
- const text=value.replace(/^CN[ -]?(?=\d)/i,'');
- if(field.value!==text)field.value=text;
- by('query-field').classList.toggle('initials',/^[a-z]/i.test(text));
-}
-by('sid').addEventListener('input',event=>setQuery(event.target.value));
+function setQuery(value){by('sid').value=String(value||'').replace(/^CN[ -]?(?=\d)/i,'')}
 function feedback(message='',label='',fn=null){
  const area=by('participant-feedback');area.replaceChildren();
  if(message)el('span',message,'',area);
@@ -2501,95 +2539,130 @@ function sourceDate(source,separator=' · '){
  }
  const at=value=>stamp(value)+':'+new Date(value).toISOString().slice(17,19);
  const first=it.firstSavedAt||it.savedAt;
- const count=it.count??it.points?.length,from=it.first??it.points?.at(-1)?.date,to=it.last??it.points?.[0]?.date;
- return [(count?'本人保存 ':'登记 ')+at(first),it.savedAt!==first&&'更新 '+at(it.savedAt),
+ const latest=it.working||it;
+ const count=latest.count??it.points?.length,from=latest.first??it.points?.at(-1)?.date,to=latest.last??it.points?.[0]?.date;
+ return [(count?'本人保存 ':'登记 ')+at(first),(it.working?.at||it.savedAt)!==first&&'更新 '+at(it.working?.at||it.savedAt),
    count?count+' 条 · 检测 '+from+(from===to?'':' 至 '+to):'待录入'].filter(Boolean).join(separator);
 }
-async function findParticipant(){
- if(linkedSubmitting||(!publicQR&&!entryScope)||by('lookup-btn').disabled)return;
- const raw=by('sid').value.trim(),pt=/^PT_CN\d{3}_\d{4}$/i.test(raw),match=raw.match(/^(?:CN[ -]?)?(\d{6})$/i);
- feedback();hideError();
- if(!raw)return feedback('请输入筛选号或姓名缩写。');
- if(!match&&/^CN[ -]?\d+$/i.test(raw))return feedback('请填写完整筛选号，CN 后为六位数字。');
- if(publicQR){
-  if(!match&&!pt&&!/^[a-z]{4}$/i.test(raw))return feedback('请填写筛选号、4 位姓名缩写或完整艾迪研编号。');
-  try{return handoff('lookup',match?'CN'+match[1]:raw.toUpperCase())}catch(e){return feedback(e.message)}
+function sourceName(src){
+ return src.item?'我的记录':({project:'项目组预筛',submitted:'我的最近送审',draft:'本机草稿',cloud:'我的 V1 草稿',roster:'项目名单'})[src.kind]||'项目名单';
+}
+function sourceTitle(src){
+ return [...new Set([src.screeningId,src.item?.screeningId,src.initials,src.item?.initials,src.item?.patientCode,src.item?.label].filter(Boolean))].join(' · ');
+}
+function sameRecord(item){return item&&currentGroup?.id===item.id&&usageMode==='free'}
+function renderSource(list,src,handler,versions=true){
+ const title=sourceTitle(src);
+ const button=act((versions?sourceName(src)+' · ':'')+title,handler,'',list);
+ const site=src.siteCode||src.item?.siteCode;
+ const detail=src.kind==='cloud'?'草稿更新 '+stamp(src.savedAt):sourceDate(src,'\n');
+ el('small',[(site&&!title.includes(site))?'中心 '+site:'',detail].filter(Boolean).join('\n'),'record-time',button);
+ return button;
+}
+async function openPicker(pending=null,query=''){
+ if(linkedSubmitting)return;
+ await finishWork();
+ pointPage(pending?'关联已有患者':'导入/匹配患者');
+ const form=el('div','','search-line');
+ const search=el('input','','',form);
+ search.type='search';search.maxLength=32;search.placeholder='筛选号、姓名缩写或艾迪研编号';search.autocomplete='off';
+ search.setAttribute('aria-label','搜索患者');search.enterKeyHint='search';search.value=query;
+ const submit=act('搜索',()=>find(search.value),'primary-point',form);
+ const title=el('div','我的记录','match-subhead');
+ const list=el('div','','point-list match-list');
+ const {items,draftSources=[]}=await library('list');
+ const recent=[...items.map(item=>({item,kind:'personal',screeningId:item.screeningId,siteCode:item.siteCode,initials:item.initials})),...(!pending?draftSources:[])];
+ const ordered=s=>s.item?.working?.at||s.item?.savedAt||s.savedAt;
+ recent.sort((a,b)=>ordered(b).localeCompare(ordered(a)));
+ function present(sources,versions){
+  list.replaceChildren();
+  title.textContent=versions?'选择版本':'我的记录';
+  if(versions)act('我的记录',()=>{search.value='';present(recent,false)},'',title);
+  for(const src of sources)renderSource(list,src,()=>select(src),versions||!src.item);
+  if(!sources.length)el('p',versions?'没有匹配的患者':'暂无个人记录','',list);
+  if(!versions&&!pending){
+   const legacy=draft('free');
+   if(legacy?.data&&!legacy.group)act('打开旧版本机草稿',()=>{
+    if(!canReplace())return;
+    panel.close();beginWork(null);subject=null;setUsageMode('free');restore(null,legacy);info('');
+   },'',list);
+  }
  }
- if(match&&onPortal&&!entryCenters.includes('*')&&!entryCenters.includes('CN'+match[1].slice(0,3)))return feedback('该筛选号不在当前登记的中心范围内。');
- const ticket=++serial;
- by('lookup-btn').disabled=true;updatePointTools();
- try{
-  const {sources}=await library('find',{query:match?match[1]:raw});
-  if(ticket!==serial||by('sid').value.trim()!==raw)return;
-  by('lookup-btn').disabled=false;updatePointTools();
-  if(!sources.length){
-   if(match){setQuery(match[1]);return await lookupScreening(false,null,{missing:true})}
-   if(!pt&&!/^[a-z]{4}$/i.test(raw))return feedback('请核对筛选号、4 位姓名缩写或艾迪研编号。');
-   offerNew(raw.toUpperCase());
+ async function select(src){
+  if(pending)return matchForSave(pending,src);
+  if(src.item){
+   const group=await readGroup(src.item);
+   if(!canReplace())return;
+   panel.close();loadDaily(group);
+   if(src.screeningId&&!group.screeningId){
+    setQuery(src.screeningId.slice(2));
+    feedback('','关联 '+src.screeningId,()=>linkNumber(group,src.screeningId));
+   }
    return;
   }
+  if(!canReplace())return;
+  panel.close();
+  const previous=by('sid').value;
+  setQuery(src.screeningId.slice(2));
+  if(!await lookupScreening(src.kind==='submitted',src))setQuery(previous);
+ }
+ async function find(text){
+  pointError('');
+  const raw=text.trim().toUpperCase().replace(/^CN[ -]/,'CN');
+  if(!raw)return present(recent,false);
+  if(!/^(?:[A-Z]{2,8}|(?:CN)?\d{6}|PT_CN\d{3}_\d{4})$/.test(raw))throw Error('请核对筛选号、姓名缩写或艾迪研编号');
+  const {sources}=await library('find',{query:raw});
+  if(search.value.trim().toUpperCase().replace(/^CN[ -]/,'CN')!==raw)return;
   const seen=new Set();
   for(const src of [...sources]){
    if(!src.screeningId||seen.has(src.screeningId))continue;
    seen.add(src.screeningId);
    const saved=draft(src.screeningId.slice(2));
-   if(saved&&saved.ref===(src.subjectRef||null))sources.push({kind:'draft',screeningId:src.screeningId,
-    initials:src.initials,subjectRef:src.subjectRef,siteCode:src.siteCode,savedAt:saved.at});
+   if(!pending&&saved&&saved.ref===(src.subjectRef||null)&&!sources.some(s=>s.kind==='cloud'&&s.screeningId===src.screeningId))
+    sources.push({kind:'draft',screeningId:src.screeningId,initials:src.initials,subjectRef:src.subjectRef,siteCode:src.siteCode,savedAt:saved.at});
   }
-  if(sources.length===1)return await pickSource(sources[0],ticket);
-  pointPage('选择导入版本');
-  el('p','找到 '+sources.length+' 个来源，请核对中心和时间（北京时间）。仅导入选中的一版。');
-  const list=el('div','','point-list');
-  for(const source of sources){
-   const title=[...new Set([source.initials,source.screeningId,source.item?.screeningId,source.item?.patientCode,source.item?.label].filter(Boolean))].join(' · ');
-   const name=source.item?'我的记录':({project:'项目组预筛',submitted:'我的最近送审',draft:'本机草稿',roster:'项目名单'})[source.kind]||'项目名单';
-   const btn=act(name+' · '+title+(source.suggested?' · 预筛待关联':''),async()=>{panel.close();await pickSource({...source,chosen:true},ticket)},'',list);
-   el('small',[(source.siteCode||source.screeningId?.slice(0,5))&&'中心 '+(source.siteCode||source.screeningId.slice(0,5)),sourceDate(source,'\n')].filter(Boolean).join('\n'),'record-time',btn);
-  }
- }catch(e){if(ticket===serial)feedback(e.message)}
- finally{if(ticket===serial){by('lookup-btn').disabled=false;updatePointTools()}}
+  if(pending){
+   const ids=new Set(sources.filter(s=>s.item).map(s=>s.screeningId).filter(Boolean));
+   const choices=sources.filter(s=>{
+    if(s.item)return true;
+    if(ids.has(s.screeningId))return false;
+    ids.add(s.screeningId);return true;
+   });
+   if(choices.length===1)return select(choices[0]);
+   if(choices.length)return present(choices,true);
+  }else if(sources.length===1)return select(sources[0]);
+  else if(sources.length)return present(sources,true);
+  present([],true);
+  if(pending||hasTypedPoints()&&!subject&&!currentGroup)
+   act('保存为新档案',()=>newProfile(pending||collectPoints(),{label:raw}),'primary-point',list);
+  else act('返回临时计算',()=>panel.close(),'',list);
+ }
+ search.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit.click()}};
+ search.oninput=()=>{pointError('');if(!search.value.trim())present(recent,false)};
+ present(recent,false);
+ if(query)await find(query);
 }
-async function pickSource(source,ticket){
- const {item,screeningId}=source;
- if(ticket!==serial||!flushDraft())return;
- const raw=by('sid').value.trim();
- let group=null;
- if(item){
-  group=await library('get',{id:item.id});
-  if(ticket!==serial||by('sid').value.trim()!==raw)return;
-  if(group.revision!==item.revision)throw Error('记录已更新，请重新查询');
- }
- if(screeningId&&!group){
-  setQuery(screeningId.slice(2));
-  return lookupScreening(source.kind==='submitted',null,source);
- }
- if(!group)return;
- const open=()=>{
-  if(ticket!==serial||!flushDraft())return;
-  if(subject){subject=null;setUsageMode('free')}
-  loadDaily(group);
-  if(screeningId)setQuery(screeningId.slice(2));
-  if(source.suggested&&screeningId&&group.points.length){
-   feedback('','核对并导入预筛取点',()=>openTarget(group,screeningId.slice(2)));
-  }
- };
- if(source.chosen){
-  if((subject?draft('free'):hasTypedPoints()||by('age').value)&&!confirm('打开所选版本将替换当前日常草稿，继续吗？'))return;
-  return open();
- }
- if(hasTypedPoints()||by('age').value){
-  if(!subject&&currentGroup?.id===group.id&&currentGroup.revision===group.revision){
-   setQuery('');feedback('已打开此记录，保留当前输入。');return;
-  }
-  return feedback('已找到 '+group.label+'。打开会替换当前日常草稿。','替换并导入',open);
- }
- open();
+function canReplace(){
+ return !!(subject||currentGroup)||!hasTypedPoints()&&!by('age').value&&!readForm().sex||
+  confirm('打开所选版本将替换未保存的临时输入。继续吗？');
+}
+async function readGroup(item){
+ const group=await library('get',{id:item.id});
+ if(group.revision!==item.revision||(item.working?.version||null)!==(group.working?.version||null))
+  throw Error('个人记录有更新，请重新查询');
+ return group;
 }
 function loadDaily(group){
+ subject=null;setUsageMode('free');
  setQuery((group.screeningId||group.target?.screeningId||'').slice(2));
- const screening=group.points.find(p=>p.kind==='screening');
- restore(null,{group:pointer(group),data:{age:group.age,sex:group.sex,...screening,history:group.points.filter(p=>p.kind==='history')},at:group.savedAt});
- invalidatePreview();
+ const ref=pointer(group),version=group.working?.version||null;
+ const cached=draft('g:'+group.id);
+ const local=cached?.group?.revision===group.revision&&cached.version===version?cached:null;
+ const saved=local||group.working;
+ beginWork({id:group.id,revision:group.revision},version);
+ restore(null,{group:ref,data:saved?.data||transferForm(group),at:saved?.at||group.savedAt});
+ info('我的记录');
+ if(local){unsaved=true;keep()}
 }
 function screeningField(title){
  const field=input(title,'6 位数字');
@@ -2669,99 +2742,70 @@ function participantFields(seed={},locked=false){
   return {siteCode,screeningId,initials,patientCode,label:screeningId||initials};
  };
 }
-function offerNew(label,manual=false){
- if(usageMode!=='free'||currentGroup){
-  feedback('未找到匹配记录，请先清空当前输入再新建患者信息。');return;
- }
- pointPage('是否新建患者信息？');
- el('p','未找到匹配记录。新建后仅本人可见，不会送审。');
- const values=participantFields({label});
- const typed=hasTypedPoints();
- act(typed?'新建并保存肌酐':'确认新建',async()=>{
-  const person=values();
-  const saved=await library(typed?'save':'register',{...person,...(typed?collectPoints():{})});
-  setQuery('');currentGroup=pointer(saved);
-  updatePointTools();invalidatePreview();panel.close();
-  if(person.screeningId)setQuery(person.screeningId.slice(2));
-  info(typed?'已保存':'已新建');by('age').focus();
- },'primary-point');
- if(manual)act('直接进入手工核查',async()=>{panel.close();setQuery(label.slice(2));await lookupScreening()});
- act('取消',()=>panel.close());
-}
-async function lookupScreening(explicit=false,selected=null,source=null){
- if(linkedSubmitting||!entryScope||by('lookup-btn').disabled)return;
+async function lookupScreening(explicit=false,source=null){
+ if(linkedSubmitting||!entryScope||by('lookup-btn').disabled)return false;
  const sid=by('sid').value.trim();
- if(!/^\d{6}$/.test(sid))return showToast('请输入CN后面的6位数字');
- if(!flushDraft())return;
- let carry=selected;
- if(!carry&&usageMode==='free'&&hasTypedPoints()&&!source?.chosen&&source?.kind!=='draft'&&!explicit){
-  try{carry={...collectPoints(),label:currentGroup?.label||'当前日常记录',source:currentGroup,dailyAt:draft('free')?.at}}
-  catch(e){return showError(e.message)}
- }
+ if(!/^\d{6}$/.test(sid)||!flushDraft())return false;
  const ticket=++serial;by('lookup-btn').disabled=true;updatePointTools();
  setEntryEnabled(false);info('查询中…');
  try{
-  let fresh;
-  try{fresh=await calcRequest('/lookup?screening='+sid)}
-  catch(e){
-   if(e.status!==404||e.message!=='未查找到相关数据')throw e;
-   fresh={manual:true,screeningId:'CN'+sid};
-  }
-  if(ticket!==serial||sid!==by('sid').value.trim()||usageMode==='single')return;
+  const fresh=await calcRequest('/lookup?screening='+sid);
+  if(ticket!==serial||sid!==by('sid').value.trim()||usageMode==='single')return false;
   if(fresh.screeningId!=='CN'+sid||(!fresh.manual&&!fresh.locked))throw Error('筛选号或取点不匹配');
-  if(source&&Object.hasOwn(source,'subjectRef')&&(source.subjectRef||null)!==(fresh.subjectRef||null))throw Error('参与者关联已变化，请重新查询');
-  const saved=draft(sid);
+  if(source&&(source.subjectRef||null)!==(fresh.subjectRef||null))throw Error('参与者关联已变化，请重新查询');
+  const target=fresh.subjectRef?{screeningId:fresh.screeningId,subjectRef:fresh.subjectRef}:null;
+  const remote=target?(await library('resume',{target})).draft:null;
+  const local=draft(sid);
+  if(ticket!==serial)return false;
   if(source?.kind==='project'&&fresh.baselineDigest!==source.baselineDigest)throw Error('项目组取点已更新，请重新查询');
   if(source?.kind==='submitted'&&fresh.current?.id!==source.submissionId)throw Error('送审版本已更新，请重新查询');
-  if(source?.kind==='draft'&&saved?.at!==source.savedAt)throw Error('本机草稿已变化，请重新查询');
-  if(!selected&&source?.kind!=='project'&&(saved&&!explicit?saved.baseline===null:fresh.current?.inputMode==='manual'))fresh={...fresh,manual:true};
-  if(source?.missing&&!saved&&!fresh.current){
-   info('');setEntryEnabled(true);offerNew('CN'+sid,true);return;
-  }
-  if(saved&&saved.ref!==(fresh.subjectRef||null))throw Error('参与者关联已变化，草稿已保留，请联系项目组核对');
-  subject={...fresh,sid};setUsageMode('audit');
-  if(explicit&&!fresh.current){restore(null,saved||null);showError('原提交记录不可用，请核对筛选号');return}
-  if(source?.kind==='project')restore(null,null,!!saved);
-  else if(saved&&!explicit)resume(saved);else restore(fresh.current,null,explicit);
-  if(selected){await showImport(selected);return}
-  if(carry)feedback('','核对并导入日常取点',()=>showImport(carry));
+  if(source?.kind==='draft'&&local?.at!==source.savedAt||source?.kind==='cloud'&&remote?.version!==source.version)throw Error('草稿已变化，请重新查询');
+  const saved=source?.kind==='draft'?local:source?.kind==='cloud'?remote:!source&&!explicit?remote||local:null;
+  if(saved&&saved.ref!==(fresh.subjectRef||null))throw Error('参与者已变化，请核对');
+  if(source?.kind!=='project'&&(saved?saved.baseline===null:fresh.current?.inputMode==='manual'))fresh.manual=true;
+  if(explicit&&!fresh.current)throw Error('提交记录已更新，请重新查询');
+  subject={...fresh,sid};setUsageMode('audit');beginWork(target?{target}:null,remote?.version||null);
+  if(source?.kind==='project'||source?.kind==='roster')restore(null,null,!!(remote||local));
+  else if(saved)resume(saved);else restore(fresh.current,null,explicit);
+  if(saved)info('个人草稿');
+  return true;
  }catch(e){
-  if(ticket===serial){info('查询未完成');showError(e.message);if(panel.open)pointError(e.message)}
- }finally{if(ticket===serial){by('lookup-btn').disabled=false;setEntryEnabled(usageMode!=='audit'||!!subject);updatePointTools()}}
+  if(ticket===serial){info('');showError(e.message)}
+  return false;
+ }finally{if(ticket===serial){by('lookup-btn').disabled=false;setEntryEnabled(true);updatePointTools()}}
 }
-function switchLocalMode(next){
- if(publicQR){if(next!==usageMode){clearSingle();setUsageMode(next);address()}return}
- if(next===usageMode||linkedSubmitting||!flushDraft())return;
- ++serial;by('lookup-btn').disabled=false;
- changing=true;
- try{subject=null;currentGroup=null;edited=false;clearDisplay();resetAll();setUsageMode(next);draftTools();address()}
- finally{changing=false}
- if(next==='free')resume();
- if(next==='audit'){
-  setEntryEnabled(false);
-  setQuery(lastDraftSid());
-  if(by('sid').value)lookupScreening();
+let suspended=null;
+async function switchLocalMode(next){
+ if(next===usageMode||linkedSubmitting)return;
+ if(publicQR){clearSingle();setUsageMode(next);address();return}
+ if(next==='single'){
+  if(!flushDraft())return;
+  void syncWork();suspended=usageMode;
+  clearSingle();setUsageMode('single');address();return;
  }
+ const mode=suspended||'free';suspended=null;
+ clearSingle();setUsageMode(mode);address();updatePointTools();
 }
-function chooseAudit(){switchLocalMode('audit')}
+function chooseAudit(){by('lookup-btn').click()}
 function clearSingle(){
  by('single-age').value='';by('single-sex').value='M';by('single-cr').value='';
  by('result-panel').style.display='none';lastReport=null;hideError();
 }
-function clearCurrent(){
+async function clearCurrent(){
  if(usageMode==='single')return clearSingle();
- if(publicQR){if(confirm('清空当前输入？'))resetInputs();return}
- if(linkedSubmitting||!confirm('清空当前输入和本机草稿？项目组取点和已提交记录会保留。'))return;
- if(!discardDraft())return;
- if(subject){restore(null);return}
- resetInputs();
-}
-function resetInputs(){
- ++serial;by('lookup-btn').disabled=false;
- subject=null;currentGroup=null;edited=false;changing=true;
+ if(linkedSubmitting)return;
  try{
-  clearDisplay();resetAll();setEntryEnabled(usageMode!=='audit');draftTools();address();
- }finally{changing=false}
+  if(subject||currentGroup){
+   if(conflict||work?.error){
+    if(!confirm('当前修改未同步。放弃这份未同步的修改并退出？云端记录保留。'))return;
+    discardDraft();
+   }else await finishWork();
+  }else if((hasTypedPoints()||by('age').value)&&!confirm('清空临时输入？'))return;
+  ++serial;by('lookup-btn').disabled=false;
+  subject=null;currentGroup=null;beginWork(null);edited=false;changing=true;
+  try{setUsageMode('free');clearDisplay();resetAll();setQuery('');draftTools();address()}
+  finally{changing=false}
+ }catch(e){showError(e.message)}
 }
 function resetV1Position(){
  by('scr-history').after(by('v1-fields'));
@@ -2784,7 +2828,7 @@ function bottomFields(){
 function clearV1Result(event){
  if(by('v1-next').hidden)return invalidatePreview(event);
  hideDecision();linkedRequestId=null;activePreview=null;
- if(publicQR)return;
+ if(!canPersist())return;
  if(!prepareEdit())return;
  shownSubmission=null;unsaved=true;edited=true;
  if(subject){info('未提交');calcButton().parentElement.hidden=false}
@@ -2837,7 +2881,8 @@ function transferForm(data){
 // the previous submission, without silently adding a different set of points.
 async function stageDailyV1(data){
  const sid=data.query.slice(2);
- if(!/^CN\d{6}$/.test(data.query)||!entryScope||!flushDraft())return;
+ if(!/^CN\d{6}$/.test(data.query)||!entryScope)return;
+ await finishWork();
  const ticket=++serial;
  one('.page').inert=true;
  let start=false;
@@ -2849,11 +2894,19 @@ async function stageDailyV1(data){
    fresh={screeningId:data.query};
   }
   if(ticket!==serial||fresh.screeningId!==data.query)throw Error('筛选号有变化，请重新核对');
-  const previous=draft(sid);
+  const archive=currentGroup,matched=fresh.subjectRef?{subjectRef:fresh.subjectRef,screeningId:fresh.screeningId}:null;
+  if(archive?.target?.subjectRef&&archive.target.subjectRef!==fresh.subjectRef)throw Error('名单关联已变化，请重新核对参与者');
+  const previous=archive&&matched?(await library('resume',{target:matched})).draft:null;
   if(previous&&previous.ref!==(fresh.subjectRef||null))throw Error('参与者关联已变化，请先核对本机草稿');
   const details=[data.query,fresh.initials,fresh.subjectRef?'项目名单已匹配':'未匹配项目名单，请核对编号'].filter(Boolean).join(' · ');
   if(!confirm(details+'\n仅用本次填写的 '+data.points.length+' 条取点预览，不合并其他版本。'+
-    (previous?'继续将替换此编号的本机 V1 草稿。':'')+(fresh.current?'已有送审记录，确认提交后会生成新版。':'')+'\n核对为同一人后继续。'))return;
+    (archive&&matched&&!archive.target?'将为当前档案补充筛选号。':'')+
+    (previous?'继续将替换此编号的个人 V1 草稿。':'')+(fresh.current?'已有送审记录，确认提交后会生成新版。':'')+'\n核对为同一人后继续。'))return;
+  if(archive&&matched&&(!archive.target||!archive.target.subjectRef)){
+   const linked=await library('link',{...pointer(archive),target:matched});
+   currentGroup=pointer(linked);
+  }
+  beginWork(archive&&matched?{target:matched}:null,previous?.version||null);
   subject={sid,screeningId:data.query,subjectRef:fresh.subjectRef,initials:fresh.initials,manual:true,current:fresh.current};
   setQuery(sid);setUsageMode('audit');
   restore(null,{ref:subject.subjectRef||null,baseline:null,data:transferForm(data),at:new Date().toISOString(),from:fresh.current?.id||null});
@@ -2962,6 +3015,8 @@ async function runPreview(focusV1=false){
 async function submitCurrent(){
  if(!activePreview||linkedSubmitting)return;
  try{
+  await finishWork();
+  if(!activePreview)return;
   if(conflict)throw Error('其他页面修改了草稿，请核对后重新保存');
   if(JSON.stringify(postBody())!==JSON.stringify(activePreview.body))throw Error('输入已变动，请先重新计算');
   if((subject.current?.id||null)!==draftBase){
@@ -2975,7 +3030,13 @@ async function submitCurrent(){
   const current={...data,id:result.id,delivery:result.delivery,savedAt:result.savedAt,ageEdited,
     age:result.demographics.age,sex:result.demographics.sex,report:result};
   subject.current=current;
-  if(!conflict&&!onlySubmitted)discardDraft();
+  if(!conflict&&!onlySubmitted&&work){
+   discardDraft();
+   if(work.identity.target&&work.version){
+    try{await library('discard',{...work.identity,version:work.version});work.version=null}
+    catch{showToast('已提交，较新的个人草稿保留')}
+   }
+  }
   linkedSubmitting=false;
   restore(current);
   showToast(deliveryText(current.delivery));
@@ -3006,26 +3067,19 @@ function handoff(action,query='',v1){
   if(new Set(data.points.map(p=>p.date)).size!==data.points.length)throw Error('请先核对同日重复记录');
   const screen=data.points.find(p=>p.kind==='screening');
   if(screen&&data.points.some(p=>p!==screen&&p.date>=screen.date))throw Error('历史取点须早于筛选日');
-  if(!confirm('带入 '+data.points.length+' 条肌酐、年龄和性别'+(v1?'及 V1 检查信息':'')+'，核对身份后继续。不会自动保存或送审。'))return;
+  if(!['save','associate'].includes(action)&&!confirm('带入 '+data.points.length+' 条肌酐、年龄和性别'+(action==='v1'?'及 V1 检查信息':'')+'，核对身份后继续。不会自动保存或送审。'))return;
  }
  const form=document.createElement('form'),field=document.createElement('input');
  form.method='POST';form.action=portalOrigin()+'/cra/portal/points-entry';
- field.type='hidden';field.name='draft';field.value=JSON.stringify({...data,action,query,v1});
+ field.type='hidden';field.name='draft';field.value=JSON.stringify({...data,action,query,v1,calculated:!!lastReport});
  form.append(field);document.body.append(form);form.submit();form.remove();
 }
 function startPublic(query){
- document.addEventListener('click',e=>{if(e.target.closest('.sex-btn'))invalidatePreview()});
+ by('store-points').onclick=()=>bookRun(saveMenu);
  by('identity-open').disabled=false;
  by('identity-open').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?identity=1'};
- by('my-points').onclick=()=>{location.href=portalOrigin()+'/cra/portal/calculator/?records=1'};
- by('store-points').onclick=()=>bookRun(()=>{
-  const label=by('sid').value.trim().toUpperCase();
-  if(label&&!/^(?:[A-Z]{4}|(?:CN[ -]?)?\d{6}|PT_CN\d{3}_\d{4})$/.test(label))throw Error('请核对筛选号或 4 位姓名缩写');
-  handoff('save',label.replace(/^CN[ -]/,'CN'));
- });
  by('daily-example').onclick=()=>{if(!hasTypedPoints()||confirm('载入示例会替换当前输入，继续吗？')){fillDemo(1);calculate()}};
- by('sid').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)findParticipant()};
- by('sid').oninput=()=>feedback();
+ document.addEventListener('click',e=>{if(e.target.closest('.sex-btn')&&usageMode!=='single')invalidatePreview()});
  if(query.get('mode')==='single')setUsageMode('single',false);
 }
 async function startEntry(){
@@ -3037,27 +3091,20 @@ async function startEntry(){
   if(!saved||saved.ref!==(subject?.subjectRef||null)||!confirm('恢复最近手动保存的内容并替换自动草稿？'))return;
   resume(saved);unsaved=true;keep();
  };
- document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
- window.addEventListener('pagehide',()=>keep());
+ const checkpoint=()=>{if(canPersist()&&keep())void syncWork()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint()});
+ window.addEventListener('pagehide',checkpoint);
  window.addEventListener('beforeunload',e=>{
-  if(unsaved&&!keep()){e.preventDefault();e.returnValue=''}
+  if(canPersist()&&((unsaved&&!keep())||work.error)){e.preventDefault();e.returnValue=''}
+  else checkpoint()
  });
  window.addEventListener('storage',e=>{
-  if(e.key!==null&&e.key!==key())return;
+  if(!canPersist()||!e.newValue||e.key!==key())return;
   if(subject||edited){conflict=true;draftStatus('草稿有变动',true)}
  });
  by('daily-example').onclick=()=>{
-  if(!flushDraft()||(draft()&&!confirm('载入示例会替换日常模式草稿，继续吗？')))return;
+  if(currentGroup||subject||hasTypedPoints()&&!confirm('载入示例会替换临时输入，继续吗？'))return;
   currentGroup=null;fillDemo(1);updatePointTools();invalidatePreview();calculate();
- };
- by('sid').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)findParticipant()};
- by('sid').onfocus=e=>e.target.select();
- by('sid').oninput=()=>{
-  feedback();
-  if(subject&&by('sid').value!==subject.sid){
-   if(!flushDraft()){setQuery(subject.sid);return}
-   const val=by('sid').value;setUsageMode('free');resetInputs();setQuery(val);
-  }
  };
  document.addEventListener('click',e=>{if(e.target.closest('.sex-btn')&&usageMode!=='single')invalidatePreview()});
  one('.reset-btn').hidden=true;
@@ -3073,42 +3120,34 @@ async function startEntry(){
   setEntryEnabled(true);updatePointTools();by('identity-open').disabled=false;by('settings-profile').textContent=registeredProfile?[registeredProfile.name,registeredProfile.role].join(' · '):'项目账号';
   if(!query.has('sid')&&query.get('mode')==='single'){switchLocalMode('single');return}
   const incoming=takeIncoming();
-  const sid=query.get('sid')||(!incoming&&!query.has('identity')&&!query.has('records')&&!query.has('mode')&&!draft('free')?lastDraftSid():'');
+  const sid=query.get('sid')||'';
   if(/^\d{6}$/.test(sid)){setQuery(sid);await lookupScreening(query.get('submitted')==='1');return}
-  resume(draft('free'));draftTools();
-  if(incoming?.action==='v1'){
-   try{await stageDailyV1(incoming)}
-   finally{
-    if(!subject){
-     const recover=()=>{
-      restore(null,{data:transferForm(incoming),at:new Date().toISOString()});
-      setQuery(incoming.query.slice(2));invalidatePreview();calculate();previewDailyV1();
-     };
-     if(!draft('free'))recover();
-     else feedback('已保留本机草稿，扫码页的取点和 V1 信息未提交。','载入扫码页输入',recover);
-    }
-   }
-   return;
-  }
-  if(incoming?.action==='lookup'){
-   if(incoming.points.length){
-    if(hasTypedPoints()||by('age').value){
-     if(!confirm('本机已有年变化率草稿，是否用扫码页输入替换后查询？取消会保留原草稿。'))return;
-    }
-    restore(null,{data:{age:incoming.age,sex:incoming.sex,...incoming.points.find(p=>p.kind==='screening'),history:incoming.points.filter(p=>p.kind==='history')},at:new Date().toISOString()});
-    invalidatePreview();
-   }
-   setQuery(incoming.query);await findParticipant();
-  }else if(incoming)saveDialog(incoming);else if(query.has('identity'))identityPage();else if(query.has('records'))await bookRun(showLibrary);
+  draftTools();
+  if(incoming){
+   restore(null,{data:transferForm(incoming),at:new Date().toISOString()});
+   if(incoming.query)setQuery(incoming.query);
+   if(incoming.calculated&&incoming.points.length>1&&incoming.age&&incoming.sex)calculate();
+   if(incoming.action==='v1'){
+    try{await stageDailyV1(incoming)}
+    finally{if(!subject){calculate();previewDailyV1()}}
+   }else if(incoming.action==='associate')await bookRun(()=>openPicker(incoming));
+   else if(incoming.action==='records'||incoming.action==='lookup')await bookRun(()=>openPicker(null,incoming.query));
+   else newProfile(incoming,{label:incoming.query});
+  }else if(query.has('identity'))identityPage();else if(query.has('records'))await bookRun(()=>openPicker());
  }catch(e){showError(e.message||'身份验证失败，请刷新页面')}
 }
 // Cloud records hold editable observations only, separately from local drafts and V1 submissions.
 const panel=by('point-dialog'),content=by('point-content');
 let currentGroup=null,bookBusy=false;
 function updatePointTools(){
- const disabled=(!entryScope&&!publicQR)||by('lookup-btn').disabled;
- by('store-points').disabled=by('my-points').disabled=disabled;
- if(!subject&&!disabled)info(currentGroup?'我的记录':'');
+ const ready=publicQR||!!entryScope;
+ const profile=currentGroup&&!subject;
+ by('store-points').disabled=!ready||by('lookup-btn').disabled;
+ by('store-points').textContent=profile?'档案信息':'保存';
+ by('store-points').classList.toggle('profile',!!profile);
+ by('reset-top').textContent=usageMode!=='single'&&(subject||currentGroup)?'退出患者':'清空重填';
+ by('daily-example').hidden=usageMode!=='free'||!!currentGroup;
+ if(!subject&&!currentGroup)info('');
 }
 function pointError(message){by('point-alert').textContent=message}
 function pointPage(title){
@@ -3139,7 +3178,7 @@ function input(label,placeholder='',type='text',parent=content){
  node.type=type;node.placeholder=placeholder;node.autocomplete='off';return node;
 }
 const library=(action,params={})=>calcRequest('/library',{action,entryScope,...params});
-const pointer=({id,revision,label,siteCode,screeningId,initials,patientCode})=>({id,revision,label,siteCode,screeningId,initials,patientCode});
+const pointer=({id,revision,label,siteCode,screeningId,initials,patientCode,target,working,workingVersion})=>({id,revision,label,siteCode,screeningId,initials,patientCode,target,workingVersion:working?.version||workingVersion||null});
 const targetOf=s=>s?{screeningId:s.screeningId,subjectRef:s.subjectRef||null}:null;
 function hasTypedPoints(){
  return all('#scr-tbody tr:not([data-import-index]) input').some(i=>i.value.trim());
@@ -3172,143 +3211,170 @@ function showRows(data){
  const list=el('div','','point-list');
  for(const p of data.points)el('div',p.date+'　'+p.creatinine+'　'+(p.kind==='screening'?'筛选期':p.status==='included'?'历史':'已排除'),'point-line',list);
 }
-function saveDialog(incoming=null){
+function selectedData(){
+ const data=collectPoints(!!subject&&!subject.manual);
+ return {...data,v1:readForm().v1,calculated:!!lastReport||!!activePreview};
+}
+function showSaved(saved,data){
+ const recalc=data.calculated;
+ panel.close();loadDaily({...saved,v1:data.v1});
+ if(data.v1&&(data.v1.uacr!==''||data.v1.cvd!=='unknown'||data.v1.planned!=='unknown')){
+  unsaved=true;keep();
+ }
+ if(recalc&&saved.age&&saved.sex&&saved.points.filter(x=>x.status==='included').length>=2)calculate();
+ info('已保存');showToast('已保存到个人档案');
+}
+async function saveMenu(){
  if(usageMode==='single')return;
- const copy=!!subject&&!subject.manual&&!incoming;
- const target=targetOf(subject),source=incoming||copy?null:currentGroup;
- const data=incoming||collectPoints(copy);
- pointPage(copy?'另存为个人版本':'保存到云端');
- const initial=source?.label||target?.screeningId||(incoming?incoming.query||'':by('sid').value.trim());
- const values=target?()=>({label:target.screeningId}):participantFields({...source,label:initial},!!source);
- showRows(data);
- el('p',(target?'关联 '+target.screeningId+'。':'暂不关联，可稍后选择参与者。')+(copy?'将上方取点另存到「我的记录」，保留项目组原版和已有的个人版。':'')+'仅保存肌酐记录，不会送审。');
- async function save(update){
-  const person=values();
-  if(update&&!confirm('用当前取点替换「'+source.label+'」的云端记录？'))return;
-  const saved=await library('save',{...(update?pointer(source):{}),...person,label:update?source.label:person.label,points:data.points,age:data.age,sex:data.sex,target});
-  if(!incoming){
-   currentGroup=pointer(saved);updatePointTools();
-   if(!shownSubmission&&!conflict){unsaved=true;if(keep(!!subject))draftStatus('云端已保存 '+stamp(saved.savedAt).slice(-5))}
-  }
-  pointPage('已保存到云端');
-  el('strong',saved.label+' · '+saved.points.length+' 条');
-  el('small',sourceDate({item:saved},'\n'),'record-time');
-  if(!target)el('p','可按筛选号、缩写或艾迪研编号查询，核对后导入 V1。');
-  showActions(saved);
+ await finishWork();
+ if(currentGroup&&!subject)return profileActions();
+ const data=selectedData();
+ if(subject){
+  const person={screeningId:subject.screeningId,siteCode:subject.screeningId.slice(0,5),label:subject.screeningId,
+   initials:/^[A-Z]{4}$/.test(subject.initials)?subject.initials:''};
+  return checkNew(data,person,targetOf(subject));
  }
- if(source)act('更新这组记录',()=>save(true),'primary-point');
- act(source?'另存为新记录':'确认保存',()=>save(false),source?'':'primary-point');
- if(!source&&!copy)act('追加到已有记录',async()=>{
+ pointPage('保存本次计算');
+ const create=act('新建档案',()=>publicQR?handoff('save','',data.v1):newProfile(data),'save-choice primary-point');
+ create.setAttribute('aria-label','新建档案');
+ el('small','首次保存这位患者的记录','',create);
+ const link=act('关联已有患者',()=>publicQR?handoff('associate','',data.v1):openPicker(data),'save-choice');
+ link.setAttribute('aria-label','关联已有患者');
+ el('small','补充到已有记录，或匹配项目组患者','',link);
+}
+function newProfile(data,seed={}){
+ pointPage('新建档案');
+ const read=participantFields(seed);
+ act('确认保存',()=>checkNew(data,read()),'primary-point');
+ act('关联已有患者',()=>openPicker(data));
+}
+function samePersonCandidate(x,person){
+ if(person.screeningId&&x.screeningId)return person.screeningId===x.screeningId;
+ if(person.patientCode&&x.patientCode)return person.patientCode===x.patientCode;
+ return x.siteCode===person.siteCode&&person.initials&&x.initials===person.initials;
+}
+async function checkNew(data,person,target=null){
+ const {items}=await library('list');
+ const matches=items.filter(x=>samePersonCandidate(x,person));
+ async function create(separate=false){
+  const saved=await library('save',{...person,age:data.age,sex:data.sex,points:data.points,target,newProfile:true,separate});
+  showSaved(saved,data);
+ }
+ if(!matches.length&&!target)return create();
+ if(!matches.length){
+  pointPage('保存为个人档案');
+  el('strong',person.screeningId);showRows(data);
+  act('确认保存',()=>create(),'primary-point');
+  return;
+ }
+ pointPage('发现已有档案');
+ const list=el('div','','point-list match-list');
+ for(const item of matches){
+  const src={item,initials:item.initials,siteCode:item.siteCode,screeningId:item.screeningId};
+  renderSource(list,src,()=>matchForSave(data,src,person,target),false);
+ }
+ if(!matches.some(x=>person.screeningId&&person.screeningId===x.screeningId||person.patientCode&&person.patientCode===x.patientCode)){
+  act('同名不同人，新建档案',()=>create(true));
+ }
+ act('返回',()=>subject?panel.close():newProfile(data,person));
+}
+function savedData(group){
+ const form=group.working?.data;
+ if(!form)return group;
+ const points=[];
+ for(const [i,r] of [form,...form.history].entries()){
+  if(!r.creatinine&&!r.parts.some(Boolean))continue;
+  const [y,m,d]=r.parts,date=y.length===2&&m&&d&&parseDateParts(r.century+y,m,d);
+  if(!date||!r.creatinine)throw Error('原草稿有未完成的取点，请先打开补齐');
+  points.push({date:date.toISOString().slice(0,10),kind:i===0?'screening':'history',creatinine:Number(r.creatinine),status:r.status});
+ }
+ return {...group,age:Number(form.age)||null,sex:form.sex,points};
+}
+async function matchForSave(data,src,person={},target=null){
+ let group=null;
+ if(src.item)group=savedData(await readGroup(src.item));
+ const sid=person.screeningId||src.screeningId||group?.screeningId||'';
+ const site=person.siteCode||group?.siteCode||sid.slice(0,5);
+ if(group?.siteCode&&site!==group.siteCode||sid&&site!==sid.slice(0,5)||group?.screeningId&&sid!==group.screeningId)
+  throw Error('中心号或筛选号不一致');
+ if(group?.sex&&data.sex&&group.sex!==data.sex)throw Error('性别不一致，请核对是否为同一人');
+ if(!group&&sid){
   const {items}=await library('list');
-  const choices=items.filter(it=>!target?!it.target:it.target?.screeningId===target.screeningId);
-  if(!choices.length)throw Error('暂无可追加的同组记录，请先填写代号保存');
-  pointPage('选择要追加的记录');
-  el('p',target?'仅显示同一筛选号的记录':'仅显示未关联记录，请核对代号和日期。');
-  const list=el('div','','point-list');
-  for(const it of choices)act([it.siteCode,it.label,sourceDate({item:it})].filter(Boolean).join(' · '),async()=>{
-   const old=await library('get',{id:it.id});
-   if(it.revision!==old.revision)throw Error('记录有变，请重新打开');
-   if(old.sex&&data.sex&&old.sex!==data.sex)throw Error('两组性别不同，请先核对');
-   const existing=new Map(old.points.map(p=>[p.date,p]));
-   const extra=[];
-   for(const p of data.points){
-    const duplicate=existing.get(p.date);
-    if(duplicate){
-     if(duplicate.creatinine!==p.creatinine||duplicate.status!==p.status)throw Error(p.date+' 的数值或纳入状态不同，请核对后再追加');
-     continue;
-    }
-    extra.push(p);
-   }
-   if(!extra.length)throw Error('这些取点已经保存');
-   if(!confirm('确认属于同一人，向「'+old.label+'」追加 '+extra.length+' 条肌酐？保留原记录的年龄和性别。'))return;
-   const merged=await library('save',{...pointer(old),target:old.target,age:old.age??data.age,sex:old.sex||data.sex,points:[...old.points,...extra]});
-   pointPage('已追加到 '+merged.label);showRows(merged);showActions(merged);
-  },'',list);
-  act('返回保存',()=>saveDialog(incoming));
- });
-}
-function connectField(item){
- const field=screeningField('关联到 V1 筛选号');
- act('查询参与者，核对后导入',async()=>{
-  if(!/^\d{6}$/.test(field.value.trim()))throw Error('请输入 CN 后的 6 位筛选号');
-  await openTarget(item,field.value);
- },'primary-point');
-}
-async function openTarget(item,sid){
- if(!flushDraft())throw Error('请先保存当前草稿');
- if(subject?.sid===sid)return showImport(item);
- if(usageMode==='single')switchLocalMode('free');
- if(subject){setUsageMode('free');resetInputs()}
- setQuery(sid);
- await lookupScreening(false,item);
-}
-function showActions(item){
- const id=pointer(item),sid=item.target?.screeningId;
- if(subject&&item.points.length&&(!sid||sid===subject.screeningId)){
-  act('核对并导入 '+subject.screeningId,()=>showImport(item),'primary-point');
- }else if(sid)act('打开 '+sid+' 并核对导入',()=>openTarget(item,sid.slice(2)),'primary-point');
- else{
-  act('打开日常计算',async()=>{
-   if(!flushDraft())throw Error('请先保存当前草稿');
-   const daily=draft('free');
-   if(daily&&!confirm('打开这组记录将替换日常草稿。要继续吗？'))return;
-   const fresh=await library('get',id);
-   if(fresh.target||fresh.revision!==id.revision)throw Error('记录已更新，请重新打开');
-   if(usageMode!=='free')switchLocalMode('free');
-   panel.close();loadDaily(fresh);
-  },'primary-point');
-  if(item.points.length)connectField(item);
+  if(items.some(x=>x.screeningId===sid))return checkNew(data,{siteCode:site,screeningId:sid,label:sid},target);
  }
- act('返回我的记录',showLibrary);
+ const title=[...new Set([site,sid,group?.initials||src.initials,group?.patientCode].filter(Boolean))].join(' · ');
+ const linked=target||group?.target||(sid&&src.subjectRef?{screeningId:sid,subjectRef:src.subjectRef}:null);
+ const map=new Map((group?.points||[]).map(x=>[x.date,x]));
+ const conflicts=[];
+ let identical=0;
+ for(const x of data.points){
+  const old=map.get(x.date);
+  if(!old)map.set(x.date,x);
+  else if(x.creatinine===old.creatinine&&x.status===old.status&&x.kind===old.kind)identical++;
+  else conflicts.push({old,x});
+ }
+ pointPage('核对并保存');
+ const head=el('div','','summary-box');
+ el('strong',title,'',head);
+ el('span',group?'原有 '+group.points.length+' 条 · 新增 '+(map.size-group.points.length)+' 条'+(identical?' · 重复 '+identical+' 条':''):'仅将本次取点存入个人档案，项目组原版保留。','',head);
+ if(group?.age&&data.age&&group.age!==data.age)el('p','当前年龄将从 '+group.age+' 岁更新为 '+data.age+' 岁。');
+ if(conflicts.length)el('p','以下日期记录不同，请逐条选择。');
+ for(const pair of conflicts){
+  el('strong',pair.x.date);
+  const choices=el('div','','choose-value');
+  for(const point of [pair.old,pair.x]){
+   const name=(point===pair.old?'原记录':'本次')+' '+point.creatinine+(point.kind==='screening'?' · 筛选期':point.status==='included'?' · 历史':' · 已排除');
+   const btn=act(name,()=>{
+    for(const other of choices.children)other.setAttribute('aria-pressed',String(other===btn));
+    pair.selected=point;
+   },'',choices);
+   btn.setAttribute('aria-pressed','false');
+  }
+ }
+ if(!group)showRows(data);
+ act('确认关联并保存',async()=>{
+  for(const pair of conflicts){
+   if(!pair.selected)throw Error('请选择 '+pair.x.date+' 使用哪条记录');
+   map.set(pair.x.date,pair.selected);
+  }
+  const points=[...map.values()].sort((a,b)=>b.date.localeCompare(a.date));
+  if(points.slice(1).some(p=>p.kind==='screening')){
+   if(!confirm('仅保留最新日期为筛选期，之前的筛选期取点改为历史点。继续吗？'))return;
+   for(const p of points.slice(1))p.kind='history';
+  }
+  const saved=await library('save',{...(group?pointer(group):{newProfile:true}),label:group?.label||sid,siteCode:site,screeningId:sid,
+   initials:group?.initials||person.initials||(/^[A-Z]{4}$/.test(src.initials)?src.initials:''),
+   patientCode:group?.patientCode||person.patientCode||'',target:linked,points,sex:data.sex||group?.sex||'',age:data.age||group?.age||null});
+  showSaved(saved,data);
+ },'primary-point');
+ act('重新选择患者',()=>openPicker(data));
+}
+async function linkNumber(group,sid){
+ if(!await syncWork())throw Error('请先同步当前修改');
+ const fresh=await calcRequest('/lookup?screening='+sid.slice(-6));
+ if(!confirm([sid,fresh.initials].filter(Boolean).join(' · ')+'\n确认是同一人？只补充筛选号，不改变当前取点。'))return;
+ const saved=await library('link',{...pointer(currentGroup),target:targetOf(fresh)});
+ currentGroup={...pointer(saved),workingVersion:work.version};work.identity.revision=saved.revision;
+ setQuery(sid.slice(2));feedback();info('已关联');
+}
+async function profileActions(){
+ const ref=pointer(currentGroup);
+ pointPage('档案信息');
+ const values=participantFields(currentGroup,true);
+ act('保存信息',async()=>{
+  const person=values(),old=await library('get',{id:ref.id});
+  if(old.revision!==ref.revision)throw Error('档案已更新，请重新查询');
+  const data=savedData(old);
+  const saved=await library('save',{...ref,...person,label:old.label,target:old.target,age:data.age,sex:data.sex,points:data.points});
+  showSaved(saved,data);
+ },'primary-point');
  act('从我的记录移除',async()=>{
-  if(!confirm('从当前身份的所有设备移除「'+item.label+'」？已提交的 V1 和项目组取点会保留。'))return;
-  await library('remove',id);
-  if(currentGroup?.id===id.id){currentGroup=null;updatePointTools();if(!shownSubmission&&!conflict){unsaved=true;keep()}}
-  await showLibrary();
+  if(!confirm('移除此个人档案及其草稿？项目组原版和已提交记录会保留。'))return;
+  await library('remove',ref);
+  discardDraft();panel.close();beginWork(null);currentGroup=null;subject=null;
+  setUsageMode('free');clearDisplay();resetAll();draftTools();address();
  },'remove');
 }
-async function openItem(id){
- const item=await library('get',{id});
- pointPage('肌酐记录');
- el('strong',[...new Set([item.siteCode,item.label,item.initials,item.screeningId,item.patientCode,item.target?.screeningId||'未关联'].filter(Boolean))].join(' · '));
- el('small',sourceDate({item},'\n'),'record-time');showRows(item);showActions(item);
-}
-async function showLibrary(query='',canRegister=false,catalog=null){
- pointPage(canRegister?'查询/导入':'我的肌酐记录');
- el('p','正在读取…');
- const {items}=catalog||await library('list');
- content.replaceChildren();
- const search=input('查找记录','筛选号、缩写或艾迪研编号','search');
- search.value=query;search.maxLength=32;
- const add=canRegister?act('登记新代号',()=>{
-  const q=search.value.trim();
-  if(/^(?:CN[ -]?)?\d{6}$/i.test(q)){
-   setQuery(q);panel.close();return findParticipant();
-  }
-  return offerNew(q);
- },'primary-point'):null;
- const list=el('div','','point-list');
- const draw=()=>{
-  list.replaceChildren();
-  const q=search.value.toUpperCase().trim();
-  if(add){
-   const isSid=/^(?:CN[ -]?)?\d{6}$/i.test(q);
-   add.hidden=!isSid&&items.some(it=>it.label.toUpperCase()===q||it.initials?.toUpperCase()===q);
-   add.textContent=isSid?'查询筛选号':q?'登记「'+search.value.trim()+'」':'登记新代号';
-   add.disabled=!q;
-  }
-  for(const it of items){
-   const sid=it.target?.screeningId||'未关联';
-   const title=[...new Set([it.siteCode,it.label,it.initials,it.screeningId,it.patientCode,sid].filter(Boolean))].join(' · ');
-   if(!title.toUpperCase().includes(q))continue;
-   const btn=act(title,()=>openItem(it.id),'',list);
-   el('small',sourceDate({item:it},'\n'),'record-time',btn);
-  }
-  if(!list.childElementCount)el('p',canRegister?'可用姓名缩写登记，稍后再补肌酐。请勿填写全名。':items.length?'没有匹配的记录':'暂无记录。填写日期和肌酐后，点击「保存到云端」。','',list);
- };
- search.oninput=draw;draw();
-}
-
 async function identityApi(action,code){
  const res=await fetch('/cra/portal/identity',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify({action,code,entryScope})});
  const value=await res.json();
@@ -3430,82 +3496,14 @@ by('identity-open').onclick=()=>{
 };
 panel.addEventListener('close',()=>{if(!panel.open)content.replaceChildren()});
 
-async function showImport(item){
- const target=targetOf(subject),source=item.id?pointer(item):item.source;
- if(!target||by('sid').value!==subject.sid)throw Error('请先查询参与者');
- pointPage('核对肌酐并导入');
- el('strong',item.label+' → '+target.screeningId+(subject.initials?' · '+subject.initials:''));
- if(item.savedAt)el('small',sourceDate({item}));
- if(!target.subjectRef)el('p','该筛选号暂无名单匹配，请仔细核对后再关联。','alert');
- if(item.target&&item.target.screeningId!==target.screeningId)throw Error('筛选号不一致，请重新打开记录');
- if(item.sex&&readForm().sex&&item.sex!==readForm().sex)el('p','性别不一致，请核对是否为同一参与者。','alert');
- const existing=new Map(),screen=one('#scr-tbody tr[data-type=screening]');
- const rows=all('#scr-tbody tr:not([hidden])');
- let screenDate='',latest='';
- for(const row of rows){
-  const p=asPoint(row);
-  if(!p)continue;
-  if(row===screen)screenDate=p.date;
-  if(p.date>latest)latest=p.date;
-  existing.set(p.date,p.creatinine);
- }
- el('small','仅勾选需要导入的取点（μmol/L）。当前记录和项目组取点会保留。');
- const list=el('div','','point-list'),checks=[];
- for(const p of item.points){
-  const wrap=el('label','','point-line',list),tick=el('input','','',wrap);
-  tick.type='checkbox';
-  const conflict=existing.has(p.date);
-  const forScreen=p.kind==='screening'&&!screenDate&&p.date>latest;
-  const reason=conflict?(Math.abs(existing.get(p.date)-p.creatinine)<1e-8?'已有同值':'同日已有 '+existing.get(p.date)+'，请核对'):screenDate&&p.date>=screenDate?'不早于筛选日':'';
-  tick.disabled=!!reason;tick.checked=!reason;
-  el('span',p.date+'　'+p.creatinine+'　'+(reason||(forScreen?'筛选期':p.status==='included'?'历史':'历史 · 已排除')),reason?'alert':'',wrap);
-  checks.push({tick,p,forScreen});
- }
- const main=checks.find(c=>c.forScreen&&!c.tick.disabled);
- let asHistory;
- if(main){
-  const label=el('label','','point-line');
-  asHistory=el('input','','',label);asHistory.type='checkbox';
-  el('span','将 '+main.p.date+' 作为历史点，留空筛选期','',label);
- }
- el('p','请确认属于同一参与者。导入后仅更新草稿，需另行预览并确认提交。');
- const importButton=act('确认关联并导入',async()=>{
-  const selected=checks.filter(c=>c.tick.checked&&!c.tick.disabled);
-  if(!selected.length)throw Error('没有可导入的取点');
-  if(conflict||subject?.screeningId!==target.screeningId||by('sid').value!==subject.sid)throw Error('草稿或参与者已变化，请重新查询');
-  if(onlySubmitted&&draft()&&!confirm('导入会替换本机该参与者的未提交草稿，继续吗？'))return;
-  const incomingScreen=selected.find(c=>c.forScreen&&!asHistory?.checked);
-  if(incomingScreen&&selected.some(c=>c!==incomingScreen&&c.p.date>=incomingScreen.p.date))throw Error('筛选期日期须晚于历史记录');
-  if(readForm().history.filter(p=>p.creatinine).length+selected.length-Number(!!incomingScreen)>100)throw Error('补充历史最多100条');
-  const linked=item.id?await library('link',{...source,target}):await library('save',{
-   ...(source?pointer(source):{}),label:source?.label||target.screeningId,
-   points:item.points,age:item.age,sex:item.sex,target});
-  if(conflict)throw Error('记录已关联，但本机草稿有变化，请重新打开后导入');
-  if(onlySubmitted){onlySubmitted=false;address()}
-  const blank=rows.filter(r=>r!==screen&&!r.hasAttribute('data-import-index')&&!field(r,'scr-inp').value);
-  for(const c of selected){
-   let row=c===incomingScreen?screen:blank.shift();
-   if(!row){addRow('history');row=by('scr-tbody').lastElementChild}
-   fillRow(row,c.p);
-  }
-  if(!by('age').value&&item.age){by('age').value=item.age;ageEdited=true}
-  if(!readForm().sex&&item.sex)setSex(item.sex==='女'?'F':'M');
-  currentGroup=pointer(linked);
-  panel.close();updatePointTools();invalidatePreview();
-  const daily=draft('free');
-  if(!unsaved&&daily&&item.dailyAt&&daily.at===item.dailyAt){
-   try{localStorage.removeItem(key('free'))}catch{}
-  }
-  feedback();info('未提交');
-  by('scr-history').scrollIntoView({block:'start'});
- },'primary-point');
- importButton.disabled=!checks.some(c=>!c.tick.disabled);
- if(importButton.disabled)el('p','没有可新增的取点。请核对当前日期和数值。','alert');
-}
 by('point-close').onclick=()=>panel.close();
 panel.addEventListener('cancel',e=>{if(bookBusy)e.preventDefault()});
-by('my-points').onclick=()=>bookRun(showLibrary);
-by('store-points').onclick=()=>bookRun(()=>saveDialog());
+by('lookup-btn').onclick=()=>bookRun(()=>{
+ if(!publicQR)return openPicker();
+ if(hasTypedPoints())return handoff('records','',readForm().v1);
+ location.href=portalOrigin()+'/cra/portal/calculator/?records=1';
+});
+by('store-points').onclick=()=>bookRun(saveMenu);
 window.addEventListener('DOMContentLoaded',startEntry);
 
   </script>
