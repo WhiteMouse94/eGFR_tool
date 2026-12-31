@@ -1023,6 +1023,10 @@
 #point-content .point-line{display:flex;align-items:center;gap:8px;min-height:42px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
 #point-content input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--teal)}
 #point-content label{cursor:pointer}
+#point-content .participant-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#point-content .participant-pair label{min-width:0}
+#point-content .participant-pair input{display:block}
+#point-content .participant-rule{display:block;color:var(--text-2);font-size:13px;line-height:1.5}
 #point-content small.record-time{white-space:pre-line;line-height:1.55}
 #point-content .point-list{display:grid;gap:6px;max-height:38dvh;overflow:auto}
 #point-content .point-list button{text-align:left;display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
@@ -2460,7 +2464,10 @@ function participantFields(seed={},locked=false){
  const number=seed.screeningId||(/^(?:CN)?\d{6}$/.test(raw)?'CN'+raw.slice(-6):'');
  const pt=seed.patientCode||(/^PT_CN\d{3}_\d{4}$/.test(raw)?raw:'');
  const inferred=entryCenters.length===1&&/^CN\d{3}$/.test(entryCenters[0])?entryCenters[0]:'';
- const site=input('中心号','如 055'),sid=screeningField('筛选号'),letters=input('4 位姓名缩写','如 XWZM');
+ const pair=el('div','','participant-pair');
+ const site=input('中心号','如 055','text',pair),letters=input('4 位姓名缩写','如 XWZM','text',pair);
+ const sid=screeningField('筛选号');
+ el('small','填齐中心号和缩写，或填写筛选号。','participant-rule');
  site.maxLength=5;site.inputMode='numeric';site.value=(seed.siteCode||number.slice(0,5)||pt.slice(3,8)||inferred).replace(/^CN/,'');
  sid.value=number.slice(2);
  letters.maxLength=4;letters.value=seed.initials||(/^[A-Z]{4}$/.test(raw)?raw:'');
@@ -2502,11 +2509,11 @@ function participantFields(seed={},locked=false){
   }
  });
  if(pt){ptSeq.value=pt.slice(-4);ptSeq.readOnly=locked;ptSite.readOnly=locked||site.readOnly}
- el('small','筛选号、4 位缩写或艾迪研编号至少填一项。预筛无需知情日期。');
+ for(const field of [site,letters,sid,ptSite,ptSeq])field.addEventListener('input',()=>pointError(''));
  return ()=>{
   const code=site.value.trim().toUpperCase().replace(/^CN/,''),digits=sid.value.trim().toUpperCase().replace(/^CN[ -]?/,'');
   const initials=letters.value.trim().toUpperCase();
-  if(!digits&&!initials&&!ptSeq.value)throw Error('请填写筛选号、4 位姓名缩写或艾迪研编号');
+  if(!digits&&(!code||!initials))throw Error('请填齐中心号和 4 位姓名缩写，或填写筛选号');
   if((ptSite.value&&ptSite.value.length!==3)||(ptSeq.value&&(!/^\d{3}$/.test(ptSite.value)||!/^\d{4}$/.test(ptSeq.value))))throw Error('请补全艾迪研编号');
   const patientCode=ptSeq.value?'PT_CN'+ptSite.value+'_'+ptSeq.value:'';
   if(initials&&!/^[A-Z]{4}$/.test(initials))throw Error('姓名缩写请填 4 个英文字母');
@@ -2517,7 +2524,7 @@ function participantFields(seed={},locked=false){
   const siteCode=code?'CN'+code:screeningId.slice(0,5)||patientCode.slice(3,8);
   if(patientCode&&patientCode.slice(3,8)!==siteCode)throw Error('艾迪研编号与中心号不一致，请核对');
   if(siteCode&&onPortal&&!entryCenters.includes('*')&&!entryCenters.includes(siteCode))throw Error('该中心不在当前登记范围内');
-  return {siteCode,screeningId,initials,patientCode,label:screeningId||initials||patientCode};
+  return {siteCode,screeningId,initials,patientCode,label:screeningId||initials};
  };
 }
 function offerNew(label,manual=false){
@@ -2875,8 +2882,8 @@ function act(title,fn,cls='',holder){
  const node=el('button',title,'mini '+cls,holder);node.type='button';
  node.onclick=()=>bookRun(fn);return node;
 }
-function input(label,placeholder='',type='text'){
- const wrap=el('label',label),node=el('input','','',wrap);
+function input(label,placeholder='',type='text',parent=content){
+ const wrap=el('label',label,'',parent),node=el('input','','',wrap);
  node.type=type;node.placeholder=placeholder;node.autocomplete='off';return node;
 }
 const library=(action,params={})=>calcRequest('/library',{action,entryScope,...params});
