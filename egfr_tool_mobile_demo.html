@@ -1180,9 +1180,6 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
 .page #scr-tbody .center{align-self:center}
 .page #scr-tbody [data-status]:not([data-status="included"]) .row-note{display:block;font-size:12px;color:var(--yellow)}
 .page #scr-history .add-btn{min-height:46px}
-.page #scr-tbody .next-point-cell{display:none;grid-column:1/-1;align-items:center;justify-content:flex-end}
-.page #scr-tbody tr:is(:has(.scr-inp:focus,.next-point:focus),.hold-next) .next-point-cell{display:flex}
-.page #scr-tbody .next-point-cell .next-point{width:auto!important;min-height:44px;height:44px;padding:0 20px;background:var(--teal-dim);border:1px solid var(--border-focus);color:var(--teal);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:425px){
  .page .scr-table{--action-width:48px;--date-gap:5px;--col-gap:8px;--cr-width:26%}
 }
@@ -1548,8 +1545,7 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
     <td class="center">
       ${isScr ? '<span class="scr-badge screening">筛选期</span>' : `<button type="button" class="del-btn" onclick="delRow(${id})">删除</button>`}
       <span class="row-note"></span>
-    </td>
-    <td class="next-point-cell"><button type="button" class="next-point" onpointerdown="event.preventDefault()" onclick="nextPoint(this.closest('tr').querySelector('.scr-inp'))">下一行 ↓</button></td>`;
+    </td>`;
       if (isScr) tbody.insertBefore(tr, tbody.firstChild);
       else tbody.appendChild(tr);
       if(lockedBaseline&&type==='history'){linkedRequestId=null;tr.dataset.supplemental='true';tr.querySelector('.scr-inp').title='补充历史肌酐，提交后同步至项目组';}
@@ -1571,21 +1567,6 @@ body:not(.light) #draft-status[data-failed]{color:#ffab9a}
       invalidatePreview();
     }
 
-    // Blur must not move the button under the user's finger before click.
-    document.addEventListener('pointerdown',()=>{
-      const row=document.querySelector('#scr-tbody .scr-inp:focus')?.closest('tr');
-      if(!row)return;
-      row.classList.add('hold-next');
-      const release=()=>{
-        window.removeEventListener('pointerup',release,true);
-        window.removeEventListener('pointercancel',release,true);
-        window.removeEventListener('blur',release);
-        setTimeout(()=>row.classList.remove('hold-next'),80);
-      };
-      window.addEventListener('pointerup',release,true);
-      window.addEventListener('pointercancel',release,true);
-      window.addEventListener('blur',release);
-    },true);
     function nextPoint(input) {
       if (!input || input.disabled || input.closest('[inert]')) return;
       const current = input.closest('tr');
